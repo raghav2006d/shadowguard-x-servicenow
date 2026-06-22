@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="incident_type" table="x_2099405_shadow_0_sec_incident">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>47bd1bbc8d95408885abd27671e0954c</sys_id>
+      <name>x_2099405_shadow_0_sec_incident</name>
+      <element>incident_type</element>
+      <label>shadow_it</label>
+      <value>shadow_it</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>291607e915024f9c8063c0477035677d</sys_id>
+      <name>x_2099405_shadow_0_sec_incident</name>
+      <element>incident_type</element>
+      <label>data_leak</label>
+      <value>data_leak</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>da1fb9e02e074b908b612cd46f9c9417</sys_id>
+      <name>x_2099405_shadow_0_sec_incident</name>
+      <element>incident_type</element>
+      <label>policy_violation</label>
+      <value>policy_violation</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>7e1b64cee06b4ab9955b083af6edc98a</sys_id>
+      <name>x_2099405_shadow_0_sec_incident</name>
+      <element>incident_type</element>
+      <label>unauthorized_access</label>
+      <value>unauthorized_access</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>4d99bfcd0b9549ee8ba6531b14502f70</sys_id>
+      <name>x_2099405_shadow_0_sec_incident</name>
+      <element>incident_type</element>
+      <label>malware</label>
+      <value>malware</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>e1036a19107f45cf9de1344e804f38ad</sys_id>
+      <name>x_2099405_shadow_0_sec_incident</name>
+      <element>incident_type</element>
+      <label>other</label>
+      <value>other</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>ecc30693393e4afa8644d45c5050d2d3</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <name>x_2099405_shadow_0_sec_incident</name>
+      <element>incident_type</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

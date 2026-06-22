@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
+  <sys_app_module action="INSERT_OR_UPDATE">
+    <sys_id>0f245607d1e84da7b50f5f86a1a47aed</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_app_module_0f245607d1e84da7b50f5f86a1a47aed</sys_update_name>
+    <active>true</active>
+    <application>5ca015c025b1487ab57d5582068fd0ff</application>
+    <hint>Security Operations Center Dashboard</hint>
+    <link_type>DIRECT</link_type>
+    <order>100</order>
+    <query>x_2099405_shadow_0_soc_dashboard.do</query>
+    <title>SOC Dashboard</title>
+  </sys_app_module>
+</record_update>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="exception_status" table="x_2099405_shadow_0_exception">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>6ff6ac9332ae475b807d2c8704b199ae</sys_id>
+      <name>x_2099405_shadow_0_exception</name>
+      <element>exception_status</element>
+      <label>pending</label>
+      <value>pending</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>4b5f7fc0c29f4a70acd02bdae0d0ddc0</sys_id>
+      <name>x_2099405_shadow_0_exception</name>
+      <element>exception_status</element>
+      <label>approved</label>
+      <value>approved</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>dfc90f1436fd4be7931f6aed62a49730</sys_id>
+      <name>x_2099405_shadow_0_exception</name>
+      <element>exception_status</element>
+      <label>denied</label>
+      <value>denied</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>370d8c3e5b934ffe819c4121025b2a27</sys_id>
+      <name>x_2099405_shadow_0_exception</name>
+      <element>exception_status</element>
+      <label>expired</label>
+      <value>expired</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>f1d4b20934234f5fa976dfa0493f9da2</sys_id>
+      <name>x_2099405_shadow_0_exception</name>
+      <element>exception_status</element>
+      <label>revoked</label>
+      <value>revoked</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>20f6fe9728604dfdad45771874d80392</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <name>x_2099405_shadow_0_exception</name>
+      <element>exception_status</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

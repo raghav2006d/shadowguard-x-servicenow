@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_section caption="General" section_id="f961bb6b8e9248688243dc947cf6dc5a" sys_domain="global" table="x_2099405_shadow_0_violation" view="Default view">
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.begin_split</element>
+      <position>0</position>
+      <sys_id>b3ac54297dae42a8b85fb38c9a6c9644</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_violation" sys_domain="global" view="Default view">f961bb6b8e9248688243dc947cf6dc5a</sys_ui_section>
+      <sys_user/>
+      <type>.begin_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>detection</element>
+      <position>1</position>
+      <sys_id>0ddd35676e5a4e1bbde4adae42e768ac</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_violation" sys_domain="global" view="Default view">f961bb6b8e9248688243dc947cf6dc5a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>framework</element>
+      <position>2</position>
+      <sys_id>131165f41dbd4870937071f18b1cb142</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_violation" sys_domain="global" view="Default view">f961bb6b8e9248688243dc947cf6dc5a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>violation_type</element>
+      <position>3</position>
+      <sys_id>4e96afe445ca445f9d841cb2d6ce4446</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_violation" sys_domain="global" view="Default view">f961bb6b8e9248688243dc947cf6dc5a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>policy_reference</element>
+      <position>4</position>
+      <sys_id>4abf791d352745a7b963cc778bc9922f</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_violation" sys_domain="global" view="Default view">f961bb6b8e9248688243dc947cf6dc5a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>severity</element>
+      <position>5</position>
+      <sys_id>0fd356a335df4beb87b53f92b2397a98</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_violation" sys_domain="global" view="Default view">f961bb6b8e9248688243dc947cf6dc5a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.split</element>
+      <position>6</position>
+      <sys_id>81800e3015e247cfacb456a7b546058c</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_violation" sys_domain="global" view="Default view">f961bb6b8e9248688243dc947cf6dc5a</sys_ui_section>
+      <sys_user/>
+      <type>.split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>remediation_required</element>
+      <position>7</position>
+      <sys_id>215f9d950fac43b2b3d5b41aa7386c90</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_violation" sys_domain="global" view="Default view">f961bb6b8e9248688243dc947cf6dc5a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>remediation_deadline</element>
+      <position>8</position>
+      <sys_id>79e2938c09a643249231864de5629dcf</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_violation" sys_domain="global" view="Default view">f961bb6b8e9248688243dc947cf6dc5a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>status</element>
+      <position>9</position>
+      <sys_id>5a5505108e82448bb7897b73b7d1fca1</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_violation" sys_domain="global" view="Default view">f961bb6b8e9248688243dc947cf6dc5a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.end_split</element>
+      <position>10</position>
+      <sys_id>6652ce009c4e4195b5deca7a4889c9eb</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_violation" sys_domain="global" view="Default view">f961bb6b8e9248688243dc947cf6dc5a</sys_ui_section>
+      <sys_user/>
+      <type>.end_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>description</element>
+      <position>11</position>
+      <sys_id>834b63c87c624f389632f696eef6f4ce</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_violation" sys_domain="global" view="Default view">f961bb6b8e9248688243dc947cf6dc5a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>evidence</element>
+      <position>12</position>
+      <sys_id>74ca569defdb4372a8acc270026715bc</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_violation" sys_domain="global" view="Default view">f961bb6b8e9248688243dc947cf6dc5a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_section action="INSERT_OR_UPDATE">
+      <caption>General</caption>
+      <header>false</header>
+      <name>x_2099405_shadow_0_violation</name>
+      <roles/>
+      <sys_domain>global</sys_domain>
+      <sys_id>f961bb6b8e9248688243dc947cf6dc5a</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <sys_user/>
+      <title>false</title>
+      <view_name/>
+      <view>Default view</view>
+    </sys_ui_section>
+  </sys_ui_section>
+</record_update>

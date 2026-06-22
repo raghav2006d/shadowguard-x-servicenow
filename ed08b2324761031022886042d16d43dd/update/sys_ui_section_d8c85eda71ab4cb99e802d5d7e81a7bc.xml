@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_section caption="General" section_id="d8c85eda71ab4cb99e802d5d7e81a7bc" sys_domain="global" table="x_2099405_shadow_0_detection" view="Default view">
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.begin_split</element>
+      <position>0</position>
+      <sys_id>6741218c4e044403a1c8b018aa76905f</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_detection" sys_domain="global" view="Default view">d8c85eda71ab4cb99e802d5d7e81a7bc</sys_ui_section>
+      <sys_user/>
+      <type>.begin_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>device</element>
+      <position>1</position>
+      <sys_id>956e24dfce314de390f5ca42237a368f</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_detection" sys_domain="global" view="Default view">d8c85eda71ab4cb99e802d5d7e81a7bc</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>user</element>
+      <position>2</position>
+      <sys_id>a361e3b3f5e34a5090deeb0747512fd8</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_detection" sys_domain="global" view="Default view">d8c85eda71ab4cb99e802d5d7e81a7bc</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>software</element>
+      <position>3</position>
+      <sys_id>a21e5882c29644a0b7f8f52e09c5fce2</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_detection" sys_domain="global" view="Default view">d8c85eda71ab4cb99e802d5d7e81a7bc</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>detection_type</element>
+      <position>4</position>
+      <sys_id>138a124852aa4281b958462a5e02cc4e</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_detection" sys_domain="global" view="Default view">d8c85eda71ab4cb99e802d5d7e81a7bc</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>detection_source</element>
+      <position>5</position>
+      <sys_id>93e2a3635cc34fbc878e3410951ebd19</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_detection" sys_domain="global" view="Default view">d8c85eda71ab4cb99e802d5d7e81a7bc</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.split</element>
+      <position>6</position>
+      <sys_id>43870d0a061548e68215d5da7d1fbea0</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_detection" sys_domain="global" view="Default view">d8c85eda71ab4cb99e802d5d7e81a7bc</sys_ui_section>
+      <sys_user/>
+      <type>.split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>detected_at</element>
+      <position>7</position>
+      <sys_id>62d10d3a485a4d11a0e99845bd9141b2</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_detection" sys_domain="global" view="Default view">d8c85eda71ab4cb99e802d5d7e81a7bc</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>status</element>
+      <position>8</position>
+      <sys_id>c3c8384d98e84a4d8b1bdb1dc160ac4e</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_detection" sys_domain="global" view="Default view">d8c85eda71ab4cb99e802d5d7e81a7bc</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>confidence</element>
+      <position>9</position>
+      <sys_id>a370ec474e484cc9b5d85fd95c688d91</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_detection" sys_domain="global" view="Default view">d8c85eda71ab4cb99e802d5d7e81a7bc</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>assigned_agent</element>
+      <position>10</position>
+      <sys_id>fbe8d5de8b364f40818e0dae1fea49d6</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_detection" sys_domain="global" view="Default view">d8c85eda71ab4cb99e802d5d7e81a7bc</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.end_split</element>
+      <position>11</position>
+      <sys_id>ca77777e6dc744ad87769ff54d53ac54</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_detection" sys_domain="global" view="Default view">d8c85eda71ab4cb99e802d5d7e81a7bc</sys_ui_section>
+      <sys_user/>
+      <type>.end_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>raw_event_data</element>
+      <position>12</position>
+      <sys_id>9d7689b2aa45433880120fcbceb3c226</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_detection" sys_domain="global" view="Default view">d8c85eda71ab4cb99e802d5d7e81a7bc</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_section action="INSERT_OR_UPDATE">
+      <caption>General</caption>
+      <header>false</header>
+      <name>x_2099405_shadow_0_detection</name>
+      <roles/>
+      <sys_domain>global</sys_domain>
+      <sys_id>d8c85eda71ab4cb99e802d5d7e81a7bc</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <sys_user/>
+      <title>false</title>
+      <view_name/>
+      <view>Default view</view>
+    </sys_ui_section>
+  </sys_ui_section>
+</record_update>

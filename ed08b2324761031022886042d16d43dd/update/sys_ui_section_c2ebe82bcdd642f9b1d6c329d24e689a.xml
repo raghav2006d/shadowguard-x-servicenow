@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_section caption="General" section_id="c2ebe82bcdd642f9b1d6c329d24e689a" sys_domain="global" table="x_2099405_shadow_0_agent_log" view="Default view">
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.begin_split</element>
+      <position>0</position>
+      <sys_id>0d79cbb7a34743c8832776af3f5d7ba9</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_agent_log" sys_domain="global" view="Default view">c2ebe82bcdd642f9b1d6c329d24e689a</sys_ui_section>
+      <sys_user/>
+      <type>.begin_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>agent_name</element>
+      <position>1</position>
+      <sys_id>3bcfdd0e66294d65b27e0264b355c288</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_agent_log" sys_domain="global" view="Default view">c2ebe82bcdd642f9b1d6c329d24e689a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>action_type</element>
+      <position>2</position>
+      <sys_id>c07896c9943e4c17b63e592600d24d04</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_agent_log" sys_domain="global" view="Default view">c2ebe82bcdd642f9b1d6c329d24e689a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>detection</element>
+      <position>3</position>
+      <sys_id>7ec7faf97dfb4a22a646bb0455f91a4f</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_agent_log" sys_domain="global" view="Default view">c2ebe82bcdd642f9b1d6c329d24e689a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>confidence_score</element>
+      <position>4</position>
+      <sys_id>b794c35c3e9b41eda9eacb1df064a84e</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_agent_log" sys_domain="global" view="Default view">c2ebe82bcdd642f9b1d6c329d24e689a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>processing_time_ms</element>
+      <position>5</position>
+      <sys_id>28d555583cf74010a28210cfcec743de</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_agent_log" sys_domain="global" view="Default view">c2ebe82bcdd642f9b1d6c329d24e689a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.split</element>
+      <position>6</position>
+      <sys_id>c7ce9ccc1c124ed3aa84a928e4078082</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_agent_log" sys_domain="global" view="Default view">c2ebe82bcdd642f9b1d6c329d24e689a</sys_ui_section>
+      <sys_user/>
+      <type>.split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>decision_made</element>
+      <position>7</position>
+      <sys_id>1ea6c9215a554b57a1c59d26d5a78da1</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_agent_log" sys_domain="global" view="Default view">c2ebe82bcdd642f9b1d6c329d24e689a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>status</element>
+      <position>8</position>
+      <sys_id>4922a2a39027448f91c0c6eea151d881</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_agent_log" sys_domain="global" view="Default view">c2ebe82bcdd642f9b1d6c329d24e689a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>executed_at</element>
+      <position>9</position>
+      <sys_id>388a9cc2a06545cb90ea9ba220052f48</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_agent_log" sys_domain="global" view="Default view">c2ebe82bcdd642f9b1d6c329d24e689a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.end_split</element>
+      <position>10</position>
+      <sys_id>3c7ad40f280a4d718bc59d9f31d876ef</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_agent_log" sys_domain="global" view="Default view">c2ebe82bcdd642f9b1d6c329d24e689a</sys_ui_section>
+      <sys_user/>
+      <type>.end_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>input_payload</element>
+      <position>11</position>
+      <sys_id>0cad621a83fc4d729b309714b4377ef6</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_agent_log" sys_domain="global" view="Default view">c2ebe82bcdd642f9b1d6c329d24e689a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>output_payload</element>
+      <position>12</position>
+      <sys_id>305f3b91441840579aab5905c7254d2a</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_agent_log" sys_domain="global" view="Default view">c2ebe82bcdd642f9b1d6c329d24e689a</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_section action="INSERT_OR_UPDATE">
+      <caption>General</caption>
+      <header>false</header>
+      <name>x_2099405_shadow_0_agent_log</name>
+      <roles/>
+      <sys_domain>global</sys_domain>
+      <sys_id>c2ebe82bcdd642f9b1d6c329d24e689a</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <sys_user/>
+      <title>false</title>
+      <view_name/>
+      <view>Default view</view>
+    </sys_ui_section>
+  </sys_ui_section>
+</record_update>

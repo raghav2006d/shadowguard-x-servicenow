@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="severity" table="x_2099405_shadow_0_violation">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>0131b7ed16f44e06971749b374ed1c19</sys_id>
+      <name>x_2099405_shadow_0_violation</name>
+      <element>severity</element>
+      <label>minor</label>
+      <value>minor</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>1dbb7fec18324cc595bd20979dbcae2f</sys_id>
+      <name>x_2099405_shadow_0_violation</name>
+      <element>severity</element>
+      <label>moderate</label>
+      <value>moderate</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>aaada1b86b97478ea9de9401d10126f5</sys_id>
+      <name>x_2099405_shadow_0_violation</name>
+      <element>severity</element>
+      <label>major</label>
+      <value>major</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>451e2ac028d34f029fe0a5a9071d643a</sys_id>
+      <name>x_2099405_shadow_0_violation</name>
+      <element>severity</element>
+      <label>critical</label>
+      <value>critical</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>48cb63c70ea94192be93419edc180a0c</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <name>x_2099405_shadow_0_violation</name>
+      <element>severity</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role_contains">
+  <sys_user_role_contains action="INSERT_OR_UPDATE">
+    <sys_id>f5e37f75ea6246f69a98e40a642f8832</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_user_role_contains_f5e37f75ea6246f69a98e40a642f8832</sys_update_name>
+    <contains name="x_2099405_shadow_0.employee">ab75cd45161d4678bf53c7319c9f5237</contains>
+    <role name="x_2099405_shadow_0.compliance_officer">ec0abdb14abf4341a09376e7062fad17</role>
+  </sys_user_role_contains>
+</record_update>

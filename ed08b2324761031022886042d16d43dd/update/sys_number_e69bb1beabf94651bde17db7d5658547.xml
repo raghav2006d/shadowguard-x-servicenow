@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_number">
+  <sys_number action="INSERT_OR_UPDATE">
+    <sys_id>e69bb1beabf94651bde17db7d5658547</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_number_e69bb1beabf94651bde17db7d5658547</sys_update_name>
+    <category>x_2099405_shadow_0_agent_log</category>
+    <maximum_digits>7</maximum_digits>
+    <number>1000</number>
+    <prefix>AGT</prefix>
+  </sys_number>
+</record_update>

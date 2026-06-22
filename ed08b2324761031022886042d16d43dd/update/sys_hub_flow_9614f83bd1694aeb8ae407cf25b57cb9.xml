@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_hub_flow action="INSERT_OR_UPDATE">
+    <sys_id>9614f83bd1694aeb8ae407cf25b57cb9</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_hub_flow_9614f83bd1694aeb8ae407cf25b57cb9</sys_update_name>
+    <access>public</access>
+    <active>false</active>
+    <annotation/>
+    <category/>
+    <description>Automatically remediates critical risk detections that do not require human review</description>
+    <flow_priority>MEDIUM</flow_priority>
+    <generation_source>fluent</generation_source>
+    <internal_name>shadowguard_high_risk_autonomous_remediation</internal_name>
+    <label_cache>[{"name":"Created_1.current.detection","label":"Trigger - Record Created➛x_2099405_shadow_0_risk Record➛Detection","type":"reference","base_type":"reference","usedInstances":{"3df7cdff-17f4-44aa-a523-9c64e631e5f1":["conditions"]},"attributes":{}},{"name":"3df7cdff-17f4-44aa-a523-9c64e631e5f1.Record","label":"3df7cdff-17f4-44aa-a523-9c64e631e5f1➛Record","type":"reference","base_type":"reference","usedInstances":{"467dc4b3-d98b-45b0-b103-afb8b48bba01":["values"]},"attributes":{}}]</label_cache>
+    <name>ShadowGuard - High Risk Autonomous Remediation</name>
+    <run_as>user</run_as>
+    <run_with_roles/>
+    <show_draft_actions>false</show_draft_actions>
+    <status>draft</status>
+    <sys_policy/>
+    <type>flow</type>
+    <version>2</version>
+  <version_record/>
+    </sys_hub_flow>
+  <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=9614f83bd1694aeb8ae407cf25b57cb9^sys_idNOT INf331f9c49b8d41aa9502832d215a51b5"/>
+  <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+    <sys_id>f331f9c49b8d41aa9502832d215a51b5</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <category/>
+    <comment/>
+    <flow>9614f83bd1694aeb8ae407cf25b57cb9</flow>
+    <name>Created</name>
+    <trigger_definition>798916a0c31322002841b63b12d3ae7c</trigger_definition>
+    <trigger_inputs>H4sIAAAAAAAAA71WUW/TMBD+K5afQCpSQfCwSjwAA6nSYBLb4GEalhtfGmvuudiXdtG0/46cJp2TpmtLsz1VtZ27777vO/uu7zk5PZ2CG6MniQlcFH6s+IjzATdyAoaP+KWcGOADrpHAoTSXxRz4iFNYFihnYU/BHFAB0urTJLM6gTPtiY+ubwZ8JlFJsq7gI3I5DLh1ChwfvR0OB7wMUcXjA76QJg//78S74cnJ++EH4TOp7FIMhdP+NiTTfm5k8Wvfg980mKomnzg9p08J6QXwUSqNh4BWG+UAV1jn0skZUIB3z6mj1hbeJk0PD4N9OP2ZIztH9vWOAm2KlR/7TZJXRO4g+J6nNReBXT7g6VmUxyJLcucAiUlUDOqcVOdMxzM5hVXg9AIMJARqzU565eN/37X3GqfVQqh2nbxc2cxuihhCTdsxSZuOqg51WMrlKCyKuuLIXDXUlpVay8cbZ63fVkQ7HSGJnJ7kBD7ElWoRLKVqrR8OMNzvDJBdgPfahl+iQOnRlptYytqip9axz5YyNg6xZclaab4fFt/EaxWaPl2IFoV+TBFDOw9erPFtgdIjkn1QXHlwrH8Yh3TIMgMUfm2HRVPXVoc0V5+nQVqA9rBwfz2SGrtkYzy+LSQWG10RYmtkEguWWCS4ox7dNpHJ7dTZHNW2vI8n2CsFqcwNve7z+rcOngbQPPFC9g7JhcbY2TFTbX937D2Pyx9xdfuvH09/sag0rS6UtqPrLX/QALed7STKVXPtYQFOU/ExcZp0Is0fB39z7cCLLJ9JFA4WGpYftzzI//l5D4rF5HTU18VvU7GlRPKCrJBKiSjcekibWQXmNOK9UlNonOfk+UOkirAYjZy5BxEJFuIdOgaU705vM0DXZWddedHlHlyPl4xFEDbtfE51yioCQLFJwSgDllpj7FLjtMTR75gRRGmDObUMLTH3InAOfuRD0o6XfqVeq/Mai8/4zrcw7TJqz9NwGb3080YPTI1WIMxqr4/rsVlyFbjWYFOA/dkvY0RV7lajUdtT8J4kbKcWN/8AbxP7zWAQAAA=</trigger_inputs>
+    <trigger_outputs/>
+    <trigger_type>record_create</trigger_type>
+  </sys_hub_trigger_instance_v2>
+  <sys_hub_action_instance_v2 action="delete_multiple" query="flow=9614f83bd1694aeb8ae407cf25b57cb9^sys_idNOT IN7e129de40cdd4fd7892fe0ffa83cc187,3df7cdff17f444aaa5239c64e631e5f1,467dc4b3d98b45b0b103afb8b48bba01,b8135ada044a4a8b91b5dfb26f9a64f3,e0750ba7fdeb422f9e06835d9895e057,777f2a167cb342d2a859e322f6892f7d"/>
+  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+    <sys_id>7e129de40cdd4fd7892fe0ffa83cc187</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <action_type>5bc1bcc6531003003bf1d9109ec587d4</action_type>
+    <action_type_parent>5bc1bcc6531003003bf1d9109ec587d4</action_type_parent>
+    <active>true</active>
+    <comment>Log critical risk detected</comment>
+    <display_text/>
+    <flow>9614f83bd1694aeb8ae407cf25b57cb9</flow>
+    <generation_source/>
+    <order>1</order>
+    <parent_ui_id/>
+    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+    <ui_id>7e129de4-0cdd-4fd7-892f-e0ffa83cc187</ui_id>
+    <updation_source/>
+    <values>H4sIAAAAAAAAA6WPSwoCMRBErxJ6HS8wO/EObkSkSXpiY36kewaGIXeX7BzcCG4fRb2q2w4ZE8EEsYRHpJUiWFgxLoNxngtY8Cw14nY9UnGNq56d8kowzRiFLFRsmEipwbSDbnXk3bOwI+jdHmSJRDDQh+7SWNlhNI3lZTwpOSVvToYzK6NyDgYXLbmksohplMgPXPL3yL+6fr4m2jgH6P3+Bn2Rm4VJAQAA</values>
+  </sys_hub_action_instance_v2>
+  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+    <sys_id>3df7cdff17f444aaa5239c64e631e5f1</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <action_type>9d09f99587003300663ca1bb36cb0ba3</action_type>
+    <action_type_parent>9d09f99587003300663ca1bb36cb0ba3</action_type_parent>
+    <active>true</active>
+    <comment>Lookup related detection</comment>
+    <display_text/>
+    <flow>9614f83bd1694aeb8ae407cf25b57cb9</flow>
+    <generation_source/>
+    <order>2</order>
+    <parent_ui_id/>
+    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+    <ui_id>3df7cdff-17f4-44aa-a523-9c64e631e5f1</ui_id>
+    <updation_source/>
+    <values>H4sIAAAAAAAAA5XRwUrEMBAG4HeZc1mq6GELHsR38CLLMCZTNpAmZWayWkrfXSxuLXTBes38yf8xeRshUcfQgGYxtKFnqOBCsSxnpA4q8EH7SMPrdqJOQm/PzsKFoWkpKlfQk1DHxgLNCPOrDbhzDo5hmqql1OXkg4WcdN06KAb/NI4vwmTs8e7giggnO3g2dt/5abph2ntvv/iXt1Ybvcf1mj7xvj4eH+pH1DP5/IE1LoVb5h/p3bhZgTNpjQstdiVa6COjsMviFUkY21ySR7rWXO1FGdsgaj/hrfdG4v9ffvoC2rXprmkCAAA=</values>
+  </sys_hub_action_instance_v2>
+  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+    <sys_id>467dc4b3d98b45b0b103afb8b48bba01</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <action_type>2de05916c31332002841b63b12d3aee1</action_type>
+    <action_type_parent>2de05916c31332002841b63b12d3aee1</action_type_parent>
+    <active>true</active>
+    <comment>Create remediation log</comment>
+    <display_text/>
+    <flow>9614f83bd1694aeb8ae407cf25b57cb9</flow>
+    <generation_source/>
+    <order>3</order>
+    <parent_ui_id/>
+    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+    <ui_id>467dc4b3-d98b-45b0-b103-afb8b48bba01</ui_id>
+    <updation_source/>
+    <values>H4sIAAAAAAAAA+VSy2rDMBD8FaNTC3bIw0mIQYdA+wEtpZdSi7W0dtVYkpHWSYzxv5c4JQ3tJfced2d2mB3mrWcWDLKMERQ1inGI2R7q9rQ8ivl0s0mnSxE+QLmDmAqPBpUG0s6ymCkdmhq611v5QXrd0FaS3iPLSqgDxqwBDwYJPct6Rl3zy84wxBeXo7Fw5VAhoTyJ875fqHItVVkms3WZJmkKkMByvkg2cpXiajHDZTmbPKN0Xg1DDuOZINih5UXt5E5A0+R4RNmOiHEKObTkrDOuDd8IKlF0HLSACi3loZUSQ+DkW/xhAPFP2MP526wKE+sOD0D4og3e3efWEQa+vUhHVyFF5HVVoUcVFV0kvSYtoY68DrsoSOcxf3z6G/x/jeH2PqFpaiAU5+IMw/sXjQtoSfsCAAA=</values>
+  </sys_hub_action_instance_v2>
+  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+    <sys_id>b8135ada044a4a8b91b5dfb26f9a64f3</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <action_type>2de05916c31332002841b63b12d3aee1</action_type>
+    <action_type_parent>2de05916c31332002841b63b12d3aee1</action_type_parent>
+    <active>true</active>
+    <comment>Create security incident</comment>
+    <display_text/>
+    <flow>9614f83bd1694aeb8ae407cf25b57cb9</flow>
+    <generation_source/>
+    <order>4</order>
+    <parent_ui_id/>
+    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+    <ui_id>b8135ada-044a-4a8b-91b5-dfb26f9a64f3</ui_id>
+    <updation_source/>
+    <values>H4sIAAAAAAAAA+VSS0sDMRD+KyHnLbSihxb2UFTEow9EEDeMybQNZpMwmayWsv9dsu1K0UvvvWUy8z3m8baTHlqUC8nw4VANQSU7cLl8fquL6Xx+Ob1SaQMmfKmpSqiV9doa9CwraWyKDrYvJwOSJht5qdl2KBcrcAkrGYGgRUaSi53kbfxjqO+rX5+DtXTkMW0CsTK4J7bB19dk2Wpw4mnwIO6fxQ0y6pIUE7HMHHxoQ07iEVMMPmFzDC/5yRo9EjAakVBnsrwVYxNiRaE9cN9lICNehR4lyaZPYUa1ZsSo0lR9mInlJmGHhVQ57NDVcaZGhgYyB0XYorFFv2bK2ESyodTXsybTGr0ur9uH/ws482mcfl3YRgeMan9Gff/+AxZpxiULAwAA</values>
+  </sys_hub_action_instance_v2>
+  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+    <sys_id>e0750ba7fdeb422f9e06835d9895e057</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <action_type>2de05916c31332002841b63b12d3aee1</action_type>
+    <action_type_parent>2de05916c31332002841b63b12d3aee1</action_type_parent>
+    <active>true</active>
+    <comment>Create agent log</comment>
+    <display_text/>
+    <flow>9614f83bd1694aeb8ae407cf25b57cb9</flow>
+    <generation_source/>
+    <order>5</order>
+    <parent_ui_id/>
+    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+    <ui_id>e0750ba7-fdeb-422f-9e06-835d9895e057</ui_id>
+    <updation_source/>
+    <values>H4sIAAAAAAAAA9WRz0rEQAzGX2WYk0KVInrYQg8L+gCCeBE7ZGdid3T+Mcl0d1n67tJWZdHLXj0m+b7kl+TlKAN4lI1k2DhUc1DJAVyZknt1U69Wt/Wdoi2YuFO1gh4DKxd7WUljKTk4PJ+nJp1t4rVmO6Bs3sARVjJBBo+MWTZHyYf0C2Ucqx/CGYpO6JbmU7XN6NFYYBvDMrMDPQdTyxb3qAtjZ1BbmrIeDLbrwjFEHwuJE7v4EhtxJSAlsXFRf6CphA3aGgwsdEZgNB0xcKGWitZI1H37FHD7DgMs6zY9XYe4uwfGJ+vx4rJ7ePx7uX+8yflfRZ8cMKrlfeP4+glZX6m9fQIAAA==</values>
+  </sys_hub_action_instance_v2>
+  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+    <sys_id>777f2a167cb342d2a859e322f6892f7d</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <action_type>5bc1bcc6531003003bf1d9109ec587d4</action_type>
+    <action_type_parent>5bc1bcc6531003003bf1d9109ec587d4</action_type_parent>
+    <active>true</active>
+    <comment>Log remediation complete</comment>
+    <display_text/>
+    <flow>9614f83bd1694aeb8ae407cf25b57cb9</flow>
+    <generation_source/>
+    <order>6</order>
+    <parent_ui_id/>
+    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+    <ui_id>777f2a16-7cb3-42d2-a859-e322f6892f7d</ui_id>
+    <updation_source/>
+    <values>H4sIAAAAAAAAA6WPOwrDMBBEryK2Vi7gzpdIE0JYpImzoB/SymCM7h7cxaQJpH0M82ZuOyWOoIlCXh4BKwJZWjn0g0l6ZrLkpZXA2/VMm6tSdHYqK2h6cmiwVLhyhKLStJNu5ci7VxYHGsOeZBGt8YIP3dw1pxxzb6Yiwgur5GRcjiVAYS6mwfUquhlJTjySGlfBCv+98r+yn881rZIWGuP+BhND8ZBLAQAA</values>
+  </sys_hub_action_instance_v2>
+  <sys_hub_alias_mapping action="delete_multiple" query="source_id=7e129de40cdd4fd7892fe0ffa83cc187"/>
+  <sys_hub_alias_mapping action="delete_multiple" query="source_id=3df7cdff17f444aaa5239c64e631e5f1"/>
+  <sys_hub_alias_mapping action="delete_multiple" query="source_id=467dc4b3d98b45b0b103afb8b48bba01"/>
+  <sys_hub_alias_mapping action="delete_multiple" query="source_id=b8135ada044a4a8b91b5dfb26f9a64f3"/>
+  <sys_hub_alias_mapping action="delete_multiple" query="source_id=e0750ba7fdeb422f9e06835d9895e057"/>
+  <sys_hub_alias_mapping action="delete_multiple" query="source_id=777f2a167cb342d2a859e322f6892f7d"/>
+</record_update>

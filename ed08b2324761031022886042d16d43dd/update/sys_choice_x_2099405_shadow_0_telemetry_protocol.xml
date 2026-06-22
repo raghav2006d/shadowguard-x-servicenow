@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="protocol" table="x_2099405_shadow_0_telemetry">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>f3aabccc1b21497bab350e84a29331f7</sys_id>
+      <name>x_2099405_shadow_0_telemetry</name>
+      <element>protocol</element>
+      <label>http</label>
+      <value>http</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>ad72f50296c94de0844acae1db110d65</sys_id>
+      <name>x_2099405_shadow_0_telemetry</name>
+      <element>protocol</element>
+      <label>https</label>
+      <value>https</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>b981ed0f5bc74b3db14358bf768b61f3</sys_id>
+      <name>x_2099405_shadow_0_telemetry</name>
+      <element>protocol</element>
+      <label>ftp</label>
+      <value>ftp</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>043842d7525f43b788daa69c8b488dd8</sys_id>
+      <name>x_2099405_shadow_0_telemetry</name>
+      <element>protocol</element>
+      <label>ssh</label>
+      <value>ssh</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>1d0dfb592fb249d9aa61922e2abec6c3</sys_id>
+      <name>x_2099405_shadow_0_telemetry</name>
+      <element>protocol</element>
+      <label>dns</label>
+      <value>dns</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>e89ec23c649a4bb9a4e7d567b40aa550</sys_id>
+      <name>x_2099405_shadow_0_telemetry</name>
+      <element>protocol</element>
+      <label>smtp</label>
+      <value>smtp</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>d01014543f6342ea9022e3ec5d279d3d</sys_id>
+      <name>x_2099405_shadow_0_telemetry</name>
+      <element>protocol</element>
+      <label>custom</label>
+      <value>custom</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>f4ff652243ea4a4a925fec9d29ae49ec</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <name>x_2099405_shadow_0_telemetry</name>
+      <element>protocol</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

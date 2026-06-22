@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="assigned_agent" table="x_2099405_shadow_0_detection">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>c608729af22647bfb34d657f8fd7198b</sys_id>
+      <name>x_2099405_shadow_0_detection</name>
+      <element>assigned_agent</element>
+      <label>detection_agent</label>
+      <value>detection_agent</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>16c8689a31f14599946b78e489bdc365</sys_id>
+      <name>x_2099405_shadow_0_detection</name>
+      <element>assigned_agent</element>
+      <label>risk_agent</label>
+      <value>risk_agent</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>5884dfbd38b44d6f871a51781fbc5aa6</sys_id>
+      <name>x_2099405_shadow_0_detection</name>
+      <element>assigned_agent</element>
+      <label>compliance_agent</label>
+      <value>compliance_agent</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>4b1bc304271f4d0299f14f6b8427fe0c</sys_id>
+      <name>x_2099405_shadow_0_detection</name>
+      <element>assigned_agent</element>
+      <label>remediation_agent</label>
+      <value>remediation_agent</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>3909a68c06484fe292f56d44599f3763</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <name>x_2099405_shadow_0_detection</name>
+      <element>assigned_agent</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

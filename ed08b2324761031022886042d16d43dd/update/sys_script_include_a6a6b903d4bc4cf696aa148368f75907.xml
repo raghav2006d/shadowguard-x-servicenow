@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+  <sys_script_include action="INSERT_OR_UPDATE">
+    <sys_id>a6a6b903d4bc4cf696aa148368f75907</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_script_include_a6a6b903d4bc4cf696aa148368f75907</sys_update_name>
+    <access>public</access>
+    <active>true</active>
+    <api_name>x_2099405_shadow_0.ComplianceAgent</api_name>
+    <caller_access/>
+    <client_callable>false</client_callable>
+    <description>AI Compliance Agent for ShadowGuard X. Checks detections against GDPR, HIPAA, ISO 27001, SOC 2, and internal policy frameworks to identify violations.</description>
+    <mobile_callable>false</mobile_callable>
+    <name>ComplianceAgent</name>
+    <sandbox_callable>false</sandbox_callable>
+    <script><![CDATA[var ComplianceAgent = Class.create();
+ComplianceAgent.prototype = {
+    initialize: function() {
+        this.TABLE_DETECTION = 'x_2099405_shadow_0_detection';
+        this.TABLE_SOFTWARE = 'x_2099405_shadow_0_software';
+        this.TABLE_VIOLATION = 'x_2099405_shadow_0_violation';
+        this.TABLE_AGENT_LOG = 'x_2099405_shadow_0_agent_log';
+        this.AGENT_NAME = 'ComplianceAgent';
+    },
+
+    /**
+     * Main method. Checks a detection against all compliance frameworks.
+     * @param {string} detectionId - sys_id of the detection record
+     * @returns {Object} Compliance check results with any violations found
+     */
+    checkCompliance: function(detectionId) {
+        try {
+            if (!detectionId) {
+                gs.error(this.AGENT_NAME + '.checkCompliance: No detectionId provided');
+                return { violations: [], checked: false };
+            }
+
+            // Get detection details
+            var detGr = new GlideRecord(this.TABLE_DETECTION);
+            if (!detGr.get(detectionId)) {
+                gs.error(this.AGENT_NAME + '.checkCompliance: Detection not found - ' + detectionId);
+                return { violations: [], checked: false };
+            }
+
+            var softwareId = detGr.getValue('software') || '';
+            var userId = detGr.getValue('user') || '';
+            var deviceId = detGr.getValue('device') || '';
+
+            // Resolve user's department
+            var departmentId = '';
+            if (userId) {
+                var userGr = new GlideRecord('sys_user');
+                if (userGr.get(userId)) {
+                    departmentId = userGr.getValue('department') || '';
+                }
+            }
+
+            // Get telemetry data if available
+            var telemetryData = {};
+            var telGr = new GlideRecord('x_2099405_shadow_0_telemetry');
+            telGr.addQuery('detection', detectionId);
+            telGr.setLimit(1);
+            telGr.query();
+            if (telGr.next()) {
+                telemetryData = {
+                    data_destinations: telGr.getValue('data_destinations') || '',
+                    encryption_status: telGr.getValue('encryption_status') || '',
+                    data_volume: telGr.getValue('data_volume') || '',
+                    protocols: telGr.getValue('protocols') || ''
+                };
+            }
+
+            var violations = [];
+            var frameworks = [];
+
+            // Check each framework
+            var gdprResult = this.checkGDPR(softwareId, userId);
+            if (gdprResult) {
+                violations.push(gdprResult);
+                this.createViolation(detectionId, 'GDPR', gdprResult.violationType,
+                    gdprResult.policyRef, gdprResult.description, gdprResult.severity);
+            }
+            frameworks.push('GDPR');
+
+            var hipaaResult = this.checkHIPAA(softwareId, departmentId);
+            if (hipaaResult) {
+                violations.push(hipaaResult);
+                this.createViolation(detectionId, 'HIPAA', hipaaResult.violationType,
+                    hipaaResult.policyRef, hipaaResult.description, hipaaResult.severity);
+            }
+            frameworks.push('HIPAA');
+
+            var isoResult = this.checkISO27001(softwareId);
+            if (isoResult) {
+                violations.push(isoResult);
+                this.createViolation(detectionId, 'ISO27001', isoResult.violationType,
+                    isoResult.policyRef, isoResult.description, isoResult.severity);
+            }
+            frameworks.push('ISO27001');
+
+            var soc2Result = this.checkSOC2(softwareId, telemetryData);
+            if (soc2Result) {
+                violations.push(soc2Result);
+                this.createViolation(detectionId, 'SOC2', soc2Result.violationType,
+                    soc2Result.policyRef, soc2Result.description, soc2Result.severity);
+            }
+            frameworks.push('SOC2');
+
+            var policyResult = this.checkInternalPolicy(softwareId, departmentId);
+            if (policyResult) {
+                violations.push(policyResult);
+                this.createViolation(detectionId, 'InternalPolicy', policyResult.violationType,
+                    policyResult.policyRef, policyResult.description, policyResult.severity);
+            }
+            frameworks.push('InternalPolicy');
+
+            var result = {
+                detectionId: detectionId,
+                checked: true,
+                frameworksChecked: frameworks,
+                violationCount: violations.length,
+                violations: violations
+            };
+
+            this.logAgentAction(detectionId,
+                JSON.stringify({ detectionId: detectionId, softwareId: softwareId, frameworks: frameworks }),
+                JSON.stringify({ violationCount: violations.length, violations: violations }),
+                violations.length > 0 ? 'violations_found' : 'compliant');
+
+            gs.info(this.AGENT_NAME + '.checkCompliance: Checked ' + frameworks.length +
+                ' frameworks, found ' + violations.length + ' violations for detection ' + detectionId);
+
+            return result;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.checkCompliance: Error - ' + e.message);
+            return { violations: [], checked: false, error: e.message };
+        }
+    },
+
+    /**
+     * Checks for GDPR data processing violations.
+     * @param {string} softwareId - sys_id of the software record
+     * @param {string} userId - sys_id of the user
+     * @returns {Object|null} Violation object or null if compliant
+     */
+    checkGDPR: function(softwareId, userId) {
+        try {
+            if (!softwareId) {
+                return null;
+            }
+
+            var swGr = new GlideRecord(this.TABLE_SOFTWARE);
+            if (!swGr.get(softwareId)) {
+                return null;
+            }
+
+            var dataHandling = (swGr.getValue('data_handling') || '').toLowerCase();
+            var dataLocation = (swGr.getValue('data_location') || '').toLowerCase();
+            var hasConsent = swGr.getValue('has_data_consent') === '1' || swGr.getValue('has_data_consent') === 'true';
+            var hasPrivacyPolicy = swGr.getValue('has_privacy_policy') === '1' || swGr.getValue('has_privacy_policy') === 'true';
+
+            // Check for personal data processing without consent
+            if ((dataHandling === 'pii' || dataHandling === 'personal_data') && !hasConsent) {
+                return {
+                    framework: 'GDPR',
+                    violationType: 'processing_without_consent',
+                    policyRef: 'GDPR Art. 6 - Lawfulness of processing',
+                    description: 'Software processes personal data without documented legal basis or user consent.',
+                    severity: 'high'
+                };
+            }
+
+            // Check for data export to non-EU/non-adequate servers
+            if (dataLocation && dataLocation !== 'eu' && dataLocation !== 'eea' && dataLocation !== 'adequate') {
+                if (dataHandling === 'pii' || dataHandling === 'personal_data') {
+                    return {
+                        framework: 'GDPR',
+                        violationType: 'cross_border_transfer',
+                        policyRef: 'GDPR Art. 44-49 - Transfers to third countries',
+                        description: 'Personal data transferred to non-EU/EEA servers (' + dataLocation + ') without adequate safeguards.',
+                        severity: 'high'
+                    };
+                }
+            }
+
+            // Check for lack of privacy policy
+            if ((dataHandling === 'pii' || dataHandling === 'personal_data') && !hasPrivacyPolicy) {
+                return {
+                    framework: 'GDPR',
+                    violationType: 'transparency_violation',
+                    policyRef: 'GDPR Art. 13-14 - Information obligations',
+                    description: 'Software handles personal data but has no documented privacy policy or data processing notice.',
+                    severity: 'medium'
+                };
+            }
+
+            return null;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.checkGDPR: Error - ' + e.message);
+            return null;
+        }
+    },
+
+    /**
+     * Checks for HIPAA PHI exposure violations.
+     * @param {string} softwareId - sys_id of the software record
+     * @param {string} departmentId - sys_id of the user's department
+     * @returns {Object|null} Violation object or null if compliant
+     */
+    checkHIPAA: function(softwareId, departmentId) {
+        try {
+            if (!softwareId) {
+                return null;
+            }
+
+            var swGr = new GlideRecord(this.TABLE_SOFTWARE);
+            if (!swGr.get(softwareId)) {
+                return null;
+            }
+
+            var dataHandling = (swGr.getValue('data_handling') || '').toLowerCase();
+            var hasBaa = swGr.getValue('has_baa') === '1' || swGr.getValue('has_baa') === 'true';
+            var isHipaaCompliant = swGr.getValue('hipaa_compliant') === '1' || swGr.getValue('hipaa_compliant') === 'true';
+
+            // Determine if department handles healthcare data
+            var isHealthcareDept = false;
+            if (departmentId) {
+                var deptGr = new GlideRecord('cmn_department');
+                if (deptGr.get(departmentId)) {
+                    var deptName = (deptGr.getValue('name') || '').toLowerCase();
+                    isHealthcareDept = (deptName.indexOf('health') > -1 || deptName.indexOf('medical') > -1 ||
+                        deptName.indexOf('clinical') > -1 || deptName.indexOf('pharmacy') > -1 ||
+                        deptName.indexOf('nursing') > -1);
+                }
+            }
+
+            // Check for PHI in unapproved tools
+            if (dataHandling === 'phi' || dataHandling === 'health_data') {
+                if (!hasBaa) {
+                    return {
+                        framework: 'HIPAA',
+                        violationType: 'missing_baa',
+                        policyRef: 'HIPAA 45 CFR 164.502(e) - Business Associate Agreements',
+                        description: 'Software handles PHI/health data but no Business Associate Agreement (BAA) is in place.',
+                        severity: 'critical'
+                    };
+                }
+
+                if (!isHipaaCompliant) {
+                    return {
+                        framework: 'HIPAA',
+                        violationType: 'non_compliant_tool',
+                        policyRef: 'HIPAA 45 CFR 164.312 - Technical Safeguards',
+                        description: 'Software handles PHI but is not HIPAA-compliant. Missing required technical safeguards.',
+                        severity: 'high'
+                    };
+                }
+            }
+
+            // Healthcare department using unapproved software
+            if (isHealthcareDept && !isHipaaCompliant && (dataHandling === 'pii' || dataHandling === 'personal_data' || dataHandling === 'phi')) {
+                return {
+                    framework: 'HIPAA',
+                    violationType: 'healthcare_dept_exposure',
+                    policyRef: 'HIPAA 45 CFR 164.308 - Administrative Safeguards',
+                    description: 'Healthcare department using unapproved software that may expose PHI.',
+                    severity: 'high'
+                };
+            }
+
+            return null;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.checkHIPAA: Error - ' + e.message);
+            return null;
+        }
+    },
+
+    /**
+     * Checks information security controls per ISO 27001.
+     * Evaluates access control, cryptography, and operations security.
+     * @param {string} softwareId - sys_id of the software record
+     * @returns {Object|null} Violation object or null if compliant
+     */
+    checkISO27001: function(softwareId) {
+        try {
+            if (!softwareId) {
+                return null;
+            }
+
+            var swGr = new GlideRecord(this.TABLE_SOFTWARE);
+            if (!swGr.get(softwareId)) {
+                return null;
+            }
+
+            var hasEncryption = swGr.getValue('has_encryption') === '1' || swGr.getValue('has_encryption') === 'true';
+            var hasAccessControl = swGr.getValue('has_access_control') === '1' || swGr.getValue('has_access_control') === 'true';
+            var hasAuditLogging = swGr.getValue('has_audit_logging') === '1' || swGr.getValue('has_audit_logging') === 'true';
+            var approvalStatus = (swGr.getValue('approval_status') || '').toLowerCase();
+
+            // A.10 Cryptography - Check for data handling without encryption
+            var dataHandling = (swGr.getValue('data_handling') || '').toLowerCase();
+            if ((dataHandling === 'pii' || dataHandling === 'financial' || dataHandling === 'phi' || dataHandling === 'confidential') && !hasEncryption) {
+                return {
+                    framework: 'ISO27001',
+                    violationType: 'missing_cryptography',
+                    policyRef: 'ISO 27001 A.10.1 - Cryptographic controls',
+                    description: 'Software handles sensitive data (' + dataHandling + ') without encryption at rest or in transit.',
+                    severity: 'high'
+                };
+            }
+
+            // A.9 Access Control - Check for lack of access controls
+            if (!hasAccessControl && approvalStatus !== 'approved') {
+                return {
+                    framework: 'ISO27001',
+                    violationType: 'missing_access_control',
+                    policyRef: 'ISO 27001 A.9.1 - Business requirements of access control',
+                    description: 'Software lacks proper access control mechanisms. No authentication or authorization controls documented.',
+                    severity: 'medium'
+                };
+            }
+
+            // A.12 Operations Security - Check for lack of audit logging
+            if (!hasAuditLogging && (dataHandling === 'pii' || dataHandling === 'financial' || dataHandling === 'phi')) {
+                return {
+                    framework: 'ISO27001',
+                    violationType: 'missing_audit_logging',
+                    policyRef: 'ISO 27001 A.12.4 - Logging and monitoring',
+                    description: 'Software processes sensitive data without audit logging capabilities.',
+                    severity: 'medium'
+                };
+            }
+
+            return null;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.checkISO27001: Error - ' + e.message);
+            return null;
+        }
+    },
+
+    /**
+     * Checks SOC 2 Trust Service Criteria compliance.
+     * Evaluates security, availability, processing integrity, confidentiality, privacy.
+     * @param {string} softwareId - sys_id of the software record
+     * @param {Object} telemetryData - Telemetry data from the detection
+     * @returns {Object|null} Violation object or null if compliant
+     */
+    checkSOC2: function(softwareId, telemetryData) {
+        try {
+            if (!softwareId) {
+                return null;
+            }
+
+            var swGr = new GlideRecord(this.TABLE_SOFTWARE);
+            if (!swGr.get(softwareId)) {
+                return null;
+            }
+
+            var hasSoc2Cert = swGr.getValue('soc2_certified') === '1' || swGr.getValue('soc2_certified') === 'true';
+            var hasEncryption = swGr.getValue('has_encryption') === '1' || swGr.getValue('has_encryption') === 'true';
+            var dataHandling = (swGr.getValue('data_handling') || '').toLowerCase();
+            var category = (swGr.getValue('category') || '').toLowerCase();
+
+            // CC6 - Security: Unencrypted data transmission
+            if (telemetryData && telemetryData.encryption_status) {
+                var encStatus = telemetryData.encryption_status.toLowerCase();
+                if (encStatus === 'none' || encStatus === 'unencrypted' || encStatus === 'plaintext') {
+                    return {
+                        framework: 'SOC2',
+                        violationType: 'security_unencrypted_transmission',
+                        policyRef: 'SOC 2 CC6.1 - Logical and Physical Access Controls',
+                        description: 'Data transmitted without encryption. Telemetry indicates unencrypted communications.',
+                        severity: 'high'
+                    };
+                }
+            }
+
+            // CC7 - Processing Integrity: Data without validation
+            if (telemetryData && telemetryData.data_volume) {
+                var volume = telemetryData.data_volume.toLowerCase();
+                if (volume === 'high' || volume === 'excessive') {
+                    if (!hasSoc2Cert) {
+                        return {
+                            framework: 'SOC2',
+                            violationType: 'processing_integrity_risk',
+                            policyRef: 'SOC 2 CC7.1 - System Operations',
+                            description: 'High data volume processing through non-SOC2-certified tool. Processing integrity cannot be verified.',
+                            severity: 'medium'
+                        };
+                    }
+                }
+            }
+
+            // CC6 - Confidentiality: Sensitive data in uncertified tools
+            if ((dataHandling === 'confidential' || dataHandling === 'financial' || dataHandling === 'pii') && !hasSoc2Cert) {
+                if (category === 'file_sharing' || category === 'cloud_storage' || category === 'communication') {
+                    return {
+                        framework: 'SOC2',
+                        violationType: 'confidentiality_risk',
+                        policyRef: 'SOC 2 C1.1 - Confidentiality Commitments',
+                        description: 'Confidential data handled by non-SOC2-certified ' + category + ' tool.',
+                        severity: 'high'
+                    };
+                }
+            }
+
+            // Privacy - Personal data without privacy controls
+            if ((dataHandling === 'pii' || dataHandling === 'personal_data') && !hasSoc2Cert && !hasEncryption) {
+                return {
+                    framework: 'SOC2',
+                    violationType: 'privacy_controls_missing',
+                    policyRef: 'SOC 2 P1.1 - Privacy Commitments',
+                    description: 'Personal data processed by tool lacking SOC2 certification and encryption.',
+                    severity: 'high'
+                };
+            }
+
+            return null;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.checkSOC2: Error - ' + e.message);
+            return null;
+        }
+    },
+
+    /**
+     * Checks against internal software policies including registry approval and department restrictions.
+     * @param {string} softwareId - sys_id of the software record
+     * @param {string} departmentId - sys_id of the user's department
+     * @returns {Object|null} Violation object or null if compliant
+     */
+    checkInternalPolicy: function(softwareId, departmentId) {
+        try {
+            if (!softwareId) {
+                // Software not in registry at all = policy violation
+                return {
+                    framework: 'InternalPolicy',
+                    violationType: 'unregistered_software',
+                    policyRef: 'IT-POL-001 - Approved Software Policy',
+                    description: 'Software is not registered in the approved software registry.',
+                    severity: 'medium'
+                };
+            }
+
+            var swGr = new GlideRecord(this.TABLE_SOFTWARE);
+            if (!swGr.get(softwareId)) {
+                return {
+                    framework: 'InternalPolicy',
+                    violationType: 'unregistered_software',
+                    policyRef: 'IT-POL-001 - Approved Software Policy',
+                    description: 'Software record not found in registry.',
+                    severity: 'medium'
+                };
+            }
+
+            var approvalStatus = (swGr.getValue('approval_status') || '').toLowerCase();
+            var restrictedDepts = swGr.getValue('restricted_departments') || '';
+
+            // Check approval status
+            if (approvalStatus === 'denied' || approvalStatus === 'blocked') {
+                return {
+                    framework: 'InternalPolicy',
+                    violationType: 'blocked_software',
+                    policyRef: 'IT-POL-002 - Prohibited Software Policy',
+                    description: 'Software has been explicitly ' + approvalStatus + ' by IT security policy.',
+                    severity: 'high'
+                };
+            }
+
+            if (approvalStatus === 'pending_review' || approvalStatus === 'under_review') {
+                return {
+                    framework: 'InternalPolicy',
+                    violationType: 'unapproved_software',
+                    policyRef: 'IT-POL-001 - Approved Software Policy',
+                    description: 'Software is pending security review and not yet approved for use.',
+                    severity: 'low'
+                };
+            }
+
+            // Check department restrictions
+            if (departmentId && restrictedDepts) {
+                var restrictedList = restrictedDepts.split(',');
+                for (var i = 0; i < restrictedList.length; i++) {
+                    if (restrictedList[i].trim() === departmentId) {
+                        return {
+                            framework: 'InternalPolicy',
+                            violationType: 'department_restriction',
+                            policyRef: 'IT-POL-003 - Department Software Restrictions',
+                            description: 'Software is restricted for this department per departmental security policy.',
+                            severity: 'medium'
+                        };
+                    }
+                }
+            }
+
+            return null;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.checkInternalPolicy: Error - ' + e.message);
+            return null;
+        }
+    },
+
+    /**
+     * Creates a compliance violation record.
+     * @param {string} detectionId - sys_id of the detection
+     * @param {string} framework - Compliance framework name
+     * @param {string} violationType - Type of violation
+     * @param {string} policyRef - Policy reference identifier
+     * @param {string} description - Human-readable description
+     * @param {string} severity - Severity level
+     * @returns {string|null} sys_id of the created violation record
+     */
+    createViolation: function(detectionId, framework, violationType, policyRef, description, severity) {
+        try {
+            var gr = new GlideRecord(this.TABLE_VIOLATION);
+            gr.initialize();
+            gr.setValue('detection', detectionId);
+            gr.setValue('framework', framework);
+            gr.setValue('violation_type', violationType);
+            gr.setValue('policy_reference', policyRef);
+            gr.setValue('description', description);
+            gr.setValue('severity', severity);
+            gr.setValue('state', 'open');
+            gr.setValue('identified_at', new GlideDateTime().getDisplayValue());
+
+            var sysId = gr.insert();
+            if (sysId) {
+                gs.info(this.AGENT_NAME + '.createViolation: Created violation ' + sysId +
+                    ' [' + framework + '/' + violationType + ']');
+            } else {
+                gs.error(this.AGENT_NAME + '.createViolation: Failed to insert violation record');
+            }
+            return sysId;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.createViolation: Error - ' + e.message);
+            return null;
+        }
+    },
+
+    /**
+     * Logs an agent action to the agent_log table.
+     * @param {string} detectionId - sys_id of the related detection
+     * @param {string} input - JSON string describing the input
+     * @param {string} output - JSON string describing the output
+     * @param {string} decision - The decision or action taken
+     */
+    logAgentAction: function(detectionId, input, output, decision) {
+        try {
+            var gr = new GlideRecord(this.TABLE_AGENT_LOG);
+            gr.initialize();
+            gr.setValue('agent_name', this.AGENT_NAME);
+            gr.setValue('detection', detectionId || '');
+            gr.setValue('input', input || '');
+            gr.setValue('output', output || '');
+            gr.setValue('decision', decision || '');
+            gr.setValue('executed_at', new GlideDateTime().getDisplayValue());
+            gr.insert();
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.logAgentAction: Error logging action - ' + e.message);
+        }
+    },
+
+    type: 'ComplianceAgent'
+};
+]]></script>
+  </sys_script_include>
+</record_update>

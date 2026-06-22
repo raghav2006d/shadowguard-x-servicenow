@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="action_type" table="x_2099405_shadow_0_agent_log">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>1ab6079e1ace43c6997ffd5b4be24c8a</sys_id>
+      <name>x_2099405_shadow_0_agent_log</name>
+      <element>action_type</element>
+      <label>analyze</label>
+      <value>analyze</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>7c3c9fa0465541cabd0bd0faafdd4be3</sys_id>
+      <name>x_2099405_shadow_0_agent_log</name>
+      <element>action_type</element>
+      <label>score</label>
+      <value>score</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>13cebac4602a4384bb08dc310ba77c22</sys_id>
+      <name>x_2099405_shadow_0_agent_log</name>
+      <element>action_type</element>
+      <label>recommend</label>
+      <value>recommend</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>100029d096e14d99a64a0a4da8fc288e</sys_id>
+      <name>x_2099405_shadow_0_agent_log</name>
+      <element>action_type</element>
+      <label>execute</label>
+      <value>execute</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>8f714359ffb847229fedad451918a51e</sys_id>
+      <name>x_2099405_shadow_0_agent_log</name>
+      <element>action_type</element>
+      <label>escalate</label>
+      <value>escalate</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>b70433144c5e497fb0f03c62d9734836</sys_id>
+      <name>x_2099405_shadow_0_agent_log</name>
+      <element>action_type</element>
+      <label>communicate</label>
+      <value>communicate</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>b9a969e1cea641dbbf5071b261b6b523</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <name>x_2099405_shadow_0_agent_log</name>
+      <element>action_type</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

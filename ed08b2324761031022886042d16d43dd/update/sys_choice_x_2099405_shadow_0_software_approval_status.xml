@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="approval_status" table="x_2099405_shadow_0_software">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>09f01764ca3446eb85123c267a997121</sys_id>
+      <name>x_2099405_shadow_0_software</name>
+      <element>approval_status</element>
+      <label>approved</label>
+      <value>approved</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>d5a51efd3a0c4543a0653f95242f9fb3</sys_id>
+      <name>x_2099405_shadow_0_software</name>
+      <element>approval_status</element>
+      <label>pending</label>
+      <value>pending</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>b9701b67ffaa42d699b413bb3fc4022e</sys_id>
+      <name>x_2099405_shadow_0_software</name>
+      <element>approval_status</element>
+      <label>denied</label>
+      <value>denied</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>41757118cab94192a914f22f6d3bd4c9</sys_id>
+      <name>x_2099405_shadow_0_software</name>
+      <element>approval_status</element>
+      <label>banned</label>
+      <value>banned</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>25db146ad29f421fad394db26bf51942</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <name>x_2099405_shadow_0_software</name>
+      <element>approval_status</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

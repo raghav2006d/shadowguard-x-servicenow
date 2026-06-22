@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_form_sections form_id="e890a0aa6ad74931b089ee88f4280b5d" sys_domain="global" table="x_2099405_shadow_0_device">
+    <sys_ui_form_section action="INSERT_OR_UPDATE">
+      <position>0</position>
+      <sys_id>4c3201fd58ca44b6afb164e97c36137f</sys_id>
+      <sys_ui_form display_value="x_2099405_shadow_0_device" name="x_2099405_shadow_0_device" sys_domain="global" view="Default view">e890a0aa6ad74931b089ee88f4280b5d</sys_ui_form>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_device" sys_domain="global" view="Default view">bf2542f1b2644bea930ade3cc0cc601b</sys_ui_section>
+    </sys_ui_form_section>
+    <sys_ui_form action="INSERT_OR_UPDATE">
+      <name>x_2099405_shadow_0_device</name>
+      <roles/>
+      <sys_id>e890a0aa6ad74931b089ee88f4280b5d</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <sys_user/>
+      <view>Default view</view>
+      <view_name/>
+    </sys_ui_form>
+  </sys_ui_form_sections>
+</record_update>

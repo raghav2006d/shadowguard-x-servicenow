@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_section caption="General" section_id="65e784205fff4fe989d2c241ceda9db6" sys_domain="global" table="x_2099405_shadow_0_fingerprint" view="Default view">
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.begin_split</element>
+      <position>0</position>
+      <sys_id>dcb527b9d4c449ae8a97248659e3f20e</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_fingerprint" sys_domain="global" view="Default view">65e784205fff4fe989d2c241ceda9db6</sys_ui_section>
+      <sys_user/>
+      <type>.begin_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>software</element>
+      <position>1</position>
+      <sys_id>753b5a20bab044debd5f158d82addf06</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_fingerprint" sys_domain="global" view="Default view">65e784205fff4fe989d2c241ceda9db6</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>hash_sha256</element>
+      <position>2</position>
+      <sys_id>e527f580599a40b684ccee8fc5cb21fd</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_fingerprint" sys_domain="global" view="Default view">65e784205fff4fe989d2c241ceda9db6</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>binary_signature</element>
+      <position>3</position>
+      <sys_id>98a32a2706364fb79ccdd7715f5de8c7</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_fingerprint" sys_domain="global" view="Default view">65e784205fff4fe989d2c241ceda9db6</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>certificate_issuer</element>
+      <position>4</position>
+      <sys_id>0b1a09be121c4221903b3a37619ca3ae</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_fingerprint" sys_domain="global" view="Default view">65e784205fff4fe989d2c241ceda9db6</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.split</element>
+      <position>5</position>
+      <sys_id>2aaa3c8311de4e40a390cbd0c5ea9031</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_fingerprint" sys_domain="global" view="Default view">65e784205fff4fe989d2c241ceda9db6</sys_ui_section>
+      <sys_user/>
+      <type>.split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>reputation_score</element>
+      <position>6</position>
+      <sys_id>78233ada29f1414e9ab77206e21f4f59</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_fingerprint" sys_domain="global" view="Default view">65e784205fff4fe989d2c241ceda9db6</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>is_signed</element>
+      <position>7</position>
+      <sys_id>0d86fcb1ede74320b6ebe1abc66fa81b</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_fingerprint" sys_domain="global" view="Default view">65e784205fff4fe989d2c241ceda9db6</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>first_seen</element>
+      <position>8</position>
+      <sys_id>22637b57ea8c4c7c86ba7cbc266ecdf5</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_fingerprint" sys_domain="global" view="Default view">65e784205fff4fe989d2c241ceda9db6</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>known_malicious</element>
+      <position>9</position>
+      <sys_id>afa2b466cd4349c28a025db55356ca48</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_fingerprint" sys_domain="global" view="Default view">65e784205fff4fe989d2c241ceda9db6</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.end_split</element>
+      <position>10</position>
+      <sys_id>4087fc11b9e74164b84db225816ae2e8</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_fingerprint" sys_domain="global" view="Default view">65e784205fff4fe989d2c241ceda9db6</sys_ui_section>
+      <sys_user/>
+      <type>.end_split</type>
+    </sys_ui_element>
+    <sys_ui_section action="INSERT_OR_UPDATE">
+      <caption>General</caption>
+      <header>false</header>
+      <name>x_2099405_shadow_0_fingerprint</name>
+      <roles/>
+      <sys_domain>global</sys_domain>
+      <sys_id>65e784205fff4fe989d2c241ceda9db6</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <sys_user/>
+      <title>false</title>
+      <view_name/>
+      <view>Default view</view>
+    </sys_ui_section>
+  </sys_ui_section>
+</record_update>

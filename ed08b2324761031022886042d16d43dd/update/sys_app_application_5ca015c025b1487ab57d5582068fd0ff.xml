@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_application">
+  <sys_app_application action="INSERT_OR_UPDATE">
+    <sys_id>5ca015c025b1487ab57d5582068fd0ff</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_app_application_5ca015c025b1487ab57d5582068fd0ff</sys_update_name>
+    <active>true</active>
+    <category>4bc01a05b7114048a90c593ec3acbdb2</category>
+    <description>Detect. Reason. Predict. Remediate.</description>
+    <device_type>browser</device_type>
+    <hint>Autonomous Shadow IT Governance Platform</hint>
+    <name/>
+    <order>100</order>
+    <roles/>
+    <title>ShadowGuard X</title>
+  </sys_app_application>
+</record_update>

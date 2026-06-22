@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="status" table="x_2099405_shadow_0_agent_log">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>116baf7e7dab4b179dff4db207c5a534</sys_id>
+      <name>x_2099405_shadow_0_agent_log</name>
+      <element>status</element>
+      <label>success</label>
+      <value>success</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>c6b8ee06c57f488bb43899a89298ccc6</sys_id>
+      <name>x_2099405_shadow_0_agent_log</name>
+      <element>status</element>
+      <label>failed</label>
+      <value>failed</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>227f1c1e9ab3485d96ea4b00ebeb20a6</sys_id>
+      <name>x_2099405_shadow_0_agent_log</name>
+      <element>status</element>
+      <label>timeout</label>
+      <value>timeout</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>d3564a86219b4fe4a2b42aafd4a3bf40</sys_id>
+      <name>x_2099405_shadow_0_agent_log</name>
+      <element>status</element>
+      <label>pending_review</label>
+      <value>pending_review</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>5baafb3d245b4ca2ba9dfb81c92c6fff</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <name>x_2099405_shadow_0_agent_log</name>
+      <element>status</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

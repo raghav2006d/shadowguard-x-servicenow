@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+  <sys_script_include action="INSERT_OR_UPDATE">
+    <sys_id>dd5c2fe3fc554af38ad5f33b54d8cb71</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_script_include_dd5c2fe3fc554af38ad5f33b54d8cb71</sys_update_name>
+    <access>public</access>
+    <active>true</active>
+    <api_name>x_2099405_shadow_0.AgentOrchestrator</api_name>
+    <caller_access/>
+    <client_callable>false</client_callable>
+    <description>AI Agent Orchestrator for ShadowGuard X. Coordinates the Detection, Risk Intelligence, Compliance, and Remediation agents in sequence to process shadow IT events end-to-end.</description>
+    <mobile_callable>false</mobile_callable>
+    <name>AgentOrchestrator</name>
+    <sandbox_callable>false</sandbox_callable>
+    <script><![CDATA[var AgentOrchestrator = Class.create();
+AgentOrchestrator.prototype = {
+    initialize: function() {
+        this.TABLE_DETECTION = 'x_2099405_shadow_0_detection';
+        this.TABLE_RISK = 'x_2099405_shadow_0_risk';
+        this.TABLE_REMEDIATION = 'x_2099405_shadow_0_remediation';
+        this.TABLE_AGENT_LOG = 'x_2099405_shadow_0_agent_log';
+        this.AGENT_NAME = 'AgentOrchestrator';
+    },
+
+    /**
+     * Main orchestration method. Processes a raw event through the full agent pipeline:
+     * Detection → Risk Assessment → Compliance Check → Remediation
+     * @param {Object} eventData - Raw event JSON from telemetry sources
+     * @returns {Object} Complete pipeline result with all agent outputs
+     */
+    processEvent: function(eventData) {
+        try {
+            var startTime = new GlideDateTime();
+            gs.info(this.AGENT_NAME + '.processEvent: Starting pipeline for event');
+
+            if (!eventData) {
+                gs.error(this.AGENT_NAME + '.processEvent: No eventData provided');
+                return { success: false, error: 'No event data provided' };
+            }
+
+            // Step 1: Detection
+            var detectionAgent = new DetectionAgent();
+            var analysisResult = detectionAgent.analyze(eventData);
+
+            if (!analysisResult || !analysisResult.isShadowIT) {
+                gs.info(this.AGENT_NAME + '.processEvent: Event is not shadow IT - ' +
+                    (analysisResult ? analysisResult.reason : 'analysis failed'));
+
+                this.logAgentAction(null,
+                    JSON.stringify(eventData),
+                    JSON.stringify({ isShadowIT: false, reason: analysisResult ? analysisResult.reason : 'analysis failed' }),
+                    'event_dismissed');
+
+                return {
+                    success: true,
+                    isShadowIT: false,
+                    reason: analysisResult ? analysisResult.reason : 'analysis failed',
+                    pipeline: 'stopped_at_detection'
+                };
+            }
+
+            // Classify and create detection record
+            var detectionType = detectionAgent.classifyDetection(analysisResult.softwareName, analysisResult.eventType);
+            var detectionId = detectionAgent.createDetection(
+                eventData.device_id || '',
+                eventData.user_id || '',
+                analysisResult.softwareName,
+                detectionType,
+                eventData
+            );
+
+            if (!detectionId) {
+                gs.error(this.AGENT_NAME + '.processEvent: Failed to create detection record');
+                return { success: false, error: 'Failed to create detection record' };
+            }
+
+            // Run the rest of the pipeline
+            var pipelineResult = this.orchestrate(detectionId);
+
+            // Calculate processing time
+            var endTime = new GlideDateTime();
+            var processingMs = endTime.getNumericValue() - startTime.getNumericValue();
+
+            var result = {
+                success: true,
+                isShadowIT: true,
+                detectionId: detectionId,
+                detectionType: detectionType,
+                softwareName: analysisResult.softwareName,
+                confidence: analysisResult.confidence,
+                processingTimeMs: processingMs,
+                pipeline: pipelineResult
+            };
+
+            this.logAgentAction(detectionId,
+                JSON.stringify({ eventSource: eventData.source || 'unknown', softwareName: analysisResult.softwareName }),
+                JSON.stringify({ detectionId: detectionId, processingTimeMs: processingMs }),
+                'pipeline_complete');
+
+            gs.info(this.AGENT_NAME + '.processEvent: Pipeline complete in ' + processingMs + 'ms for detection ' + detectionId);
+
+            return result;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.processEvent: Pipeline error - ' + e.message);
+            return { success: false, error: e.message };
+        }
+    },
+
+    /**
+     * Given an existing detection, runs the full pipeline: Risk → Compliance → Remediation.
+     * @param {string} detectionId - sys_id of an existing detection record
+     * @returns {Object} Pipeline results from all subsequent agents
+     */
+    orchestrate: function(detectionId) {
+        try {
+            if (!detectionId) {
+                gs.error(this.AGENT_NAME + '.orchestrate: No detectionId provided');
+                return null;
+            }
+
+            var result = {
+                detectionId: detectionId,
+                riskAssessment: null,
+                complianceCheck: null,
+                remediation: null,
+                errors: []
+            };
+
+            // Step 2: Risk Assessment
+            try {
+                var riskAgent = new RiskIntelligenceAgent();
+                result.riskAssessment = riskAgent.assessRisk(detectionId);
+                gs.info(this.AGENT_NAME + '.orchestrate: Risk assessment complete - severity=' +
+                    (result.riskAssessment ? result.riskAssessment.severity : 'N/A'));
+            } catch (riskError) {
+                gs.error(this.AGENT_NAME + '.orchestrate: Risk assessment failed - ' + riskError.message);
+                result.errors.push({ agent: 'RiskIntelligenceAgent', error: riskError.message });
+            }
+
+            // Step 3: Compliance Check
+            try {
+                var complianceAgent = new ComplianceAgent();
+                result.complianceCheck = complianceAgent.checkCompliance(detectionId);
+                gs.info(this.AGENT_NAME + '.orchestrate: Compliance check complete - violations=' +
+                    (result.complianceCheck ? result.complianceCheck.violationCount : 0));
+            } catch (compError) {
+                gs.error(this.AGENT_NAME + '.orchestrate: Compliance check failed - ' + compError.message);
+                result.errors.push({ agent: 'ComplianceAgent', error: compError.message });
+            }
+
+            // Step 4: Remediation (only if risk assessment succeeded)
+            if (result.riskAssessment && result.riskAssessment.riskId) {
+                try {
+                    var remediationAgent = new RemediationAgent();
+                    result.remediation = remediationAgent.determineAction(result.riskAssessment.riskId);
+                    gs.info(this.AGENT_NAME + '.orchestrate: Remediation complete - action=' +
+                        (result.remediation ? result.remediation.action : 'N/A'));
+                } catch (remError) {
+                    gs.error(this.AGENT_NAME + '.orchestrate: Remediation failed - ' + remError.message);
+                    result.errors.push({ agent: 'RemediationAgent', error: remError.message });
+                }
+            } else {
+                gs.warn(this.AGENT_NAME + '.orchestrate: Skipping remediation - no risk assessment available');
+                result.errors.push({ agent: 'RemediationAgent', error: 'Skipped - no risk assessment' });
+            }
+
+            // Update detection state
+            var detGr = new GlideRecord(this.TABLE_DETECTION);
+            if (detGr.get(detectionId)) {
+                detGr.setValue('state', 'processed');
+                detGr.update();
+            }
+
+            return result;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.orchestrate: Error - ' + e.message);
+            return null;
+        }
+    },
+
+    /**
+     * Returns the current status of all AI agents.
+     * @returns {Object} Status of each agent (active/idle/error)
+     */
+    getAgentStatus: function() {
+        try {
+            var agents = ['DetectionAgent', 'RiskIntelligenceAgent', 'ComplianceAgent', 'RemediationAgent'];
+            var status = {};
+
+            for (var i = 0; i < agents.length; i++) {
+                var agentName = agents[i];
+                var logGr = new GlideRecord(this.TABLE_AGENT_LOG);
+                logGr.addQuery('agent_name', agentName);
+                logGr.orderByDesc('sys_created_on');
+                logGr.setLimit(1);
+                logGr.query();
+
+                if (logGr.next()) {
+                    var lastExecution = logGr.getValue('executed_at') || logGr.getValue('sys_created_on');
+                    var decision = logGr.getValue('decision') || '';
+
+                    // Check if the last execution was recent (within 5 minutes)
+                    var lastTime = new GlideDateTime(lastExecution);
+                    var now = new GlideDateTime();
+                    var diffMs = now.getNumericValue() - lastTime.getNumericValue();
+                    var diffMinutes = diffMs / 60000;
+
+                    if (decision.indexOf('error') > -1 || decision.indexOf('failed') > -1) {
+                        status[agentName] = {
+                            state: 'error',
+                            lastExecution: lastExecution,
+                            lastDecision: decision
+                        };
+                    } else if (diffMinutes < 5) {
+                        status[agentName] = {
+                            state: 'active',
+                            lastExecution: lastExecution,
+                            lastDecision: decision
+                        };
+                    } else {
+                        status[agentName] = {
+                            state: 'idle',
+                            lastExecution: lastExecution,
+                            lastDecision: decision
+                        };
+                    }
+                } else {
+                    status[agentName] = {
+                        state: 'idle',
+                        lastExecution: null,
+                        lastDecision: null
+                    };
+                }
+            }
+
+            status.orchestrator = {
+                state: 'active',
+                agentCount: agents.length
+            };
+
+            return status;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.getAgentStatus: Error - ' + e.message);
+            return { error: e.message };
+        }
+    },
+
+    /**
+     * Returns platform KPIs: MTTD, MTTR, false positive rate, total detections, total remediations.
+     * @returns {Object} KPI metrics for the ShadowGuard X platform
+     */
+    getKPIs: function() {
+        try {
+            var kpis = {
+                totalDetections: 0,
+                totalRemediations: 0,
+                totalIncidents: 0,
+                falsePositiveRate: 0,
+                mttd: 0, // Mean Time to Detect (minutes)
+                mttr: 0  // Mean Time to Remediate (minutes)
+            };
+
+            // Total detections
+            var detGa = new GlideAggregate(this.TABLE_DETECTION);
+            detGa.addAggregate('COUNT');
+            detGa.query();
+            if (detGa.next()) {
+                kpis.totalDetections = parseInt(detGa.getAggregate('COUNT'), 10) || 0;
+            }
+
+            // Total remediations
+            var remGa = new GlideAggregate(this.TABLE_REMEDIATION);
+            remGa.addAggregate('COUNT');
+            remGa.query();
+            if (remGa.next()) {
+                kpis.totalRemediations = parseInt(remGa.getAggregate('COUNT'), 10) || 0;
+            }
+
+            // Total security incidents
+            var incGa = new GlideAggregate('x_2099405_shadow_0_sec_incident');
+            incGa.addAggregate('COUNT');
+            incGa.query();
+            if (incGa.next()) {
+                kpis.totalIncidents = parseInt(incGa.getAggregate('COUNT'), 10) || 0;
+            }
+
+            // False positive rate (detections marked as false_positive / total detections)
+            if (kpis.totalDetections > 0) {
+                var fpGa = new GlideAggregate(this.TABLE_DETECTION);
+                fpGa.addQuery('state', 'false_positive');
+                fpGa.addAggregate('COUNT');
+                fpGa.query();
+                var falsePositives = 0;
+                if (fpGa.next()) {
+                    falsePositives = parseInt(fpGa.getAggregate('COUNT'), 10) || 0;
+                }
+                kpis.falsePositiveRate = Math.round((falsePositives / kpis.totalDetections) * 100 * 10) / 10;
+            }
+
+            // MTTD - Average time between event occurrence and detection creation (last 30 days)
+            var mttdGr = new GlideRecord(this.TABLE_DETECTION);
+            mttdGr.addQuery('sys_created_on', '>=', 'javascript:gs.daysAgoStart(30)');
+            mttdGr.addNotNullQuery('detected_at');
+            mttdGr.setLimit(100);
+            mttdGr.query();
+
+            var totalDetectTime = 0;
+            var detectCount = 0;
+            while (mttdGr.next()) {
+                var createdOn = new GlideDateTime(mttdGr.getValue('sys_created_on'));
+                var detectedAt = new GlideDateTime(mttdGr.getValue('detected_at'));
+                var diffMs = createdOn.getNumericValue() - detectedAt.getNumericValue();
+                if (diffMs >= 0) {
+                    totalDetectTime += diffMs;
+                    detectCount++;
+                }
+            }
+            if (detectCount > 0) {
+                kpis.mttd = Math.round((totalDetectTime / detectCount) / 60000 * 10) / 10; // in minutes
+            }
+
+            // MTTR - Average time between detection and remediation execution (last 30 days)
+            var mttrGr = new GlideRecord(this.TABLE_REMEDIATION);
+            mttrGr.addQuery('sys_created_on', '>=', 'javascript:gs.daysAgoStart(30)');
+            mttrGr.addNotNullQuery('executed_at');
+            mttrGr.addNotNullQuery('detection');
+            mttrGr.setLimit(100);
+            mttrGr.query();
+
+            var totalRemTime = 0;
+            var remCount = 0;
+            while (mttrGr.next()) {
+                var remDetectionId = mttrGr.getValue('detection');
+                var remExecutedAt = new GlideDateTime(mttrGr.getValue('executed_at'));
+
+                var detRecord = new GlideRecord(this.TABLE_DETECTION);
+                if (detRecord.get(remDetectionId)) {
+                    var detCreated = new GlideDateTime(detRecord.getValue('sys_created_on'));
+                    var timeDiff = remExecutedAt.getNumericValue() - detCreated.getNumericValue();
+                    if (timeDiff >= 0) {
+                        totalRemTime += timeDiff;
+                        remCount++;
+                    }
+                }
+            }
+            if (remCount > 0) {
+                kpis.mttr = Math.round((totalRemTime / remCount) / 60000 * 10) / 10; // in minutes
+            }
+
+            gs.info(this.AGENT_NAME + '.getKPIs: Detections=' + kpis.totalDetections +
+                ', Remediations=' + kpis.totalRemediations +
+                ', FP Rate=' + kpis.falsePositiveRate + '%' +
+                ', MTTD=' + kpis.mttd + 'min' +
+                ', MTTR=' + kpis.mttr + 'min');
+
+            return kpis;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.getKPIs: Error - ' + e.message);
+            return { error: e.message };
+        }
+    },
+
+    /**
+     * Logs an agent action to the agent_log table.
+     * @param {string} detectionId - sys_id of the related detection
+     * @param {string} input - JSON string describing the input
+     * @param {string} output - JSON string describing the output
+     * @param {string} decision - The decision or action taken
+     */
+    logAgentAction: function(detectionId, input, output, decision) {
+        try {
+            var gr = new GlideRecord(this.TABLE_AGENT_LOG);
+            gr.initialize();
+            gr.setValue('agent_name', this.AGENT_NAME);
+            gr.setValue('detection', detectionId || '');
+            gr.setValue('input', input || '');
+            gr.setValue('output', output || '');
+            gr.setValue('decision', decision || '');
+            gr.setValue('executed_at', new GlideDateTime().getDisplayValue());
+            gr.insert();
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.logAgentAction: Error logging action - ' + e.message);
+        }
+    },
+
+    type: 'AgentOrchestrator'
+};
+]]></script>
+  </sys_script_include>
+</record_update>

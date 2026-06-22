@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+  <sys_script_include action="INSERT_OR_UPDATE">
+    <sys_id>07fb84b822db45e6968d0eecf5c90a2d</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_script_include_07fb84b822db45e6968d0eecf5c90a2d</sys_update_name>
+    <access>public</access>
+    <active>true</active>
+    <api_name>x_2099405_shadow_0.DetectionAgent</api_name>
+    <caller_access/>
+    <client_callable>false</client_callable>
+    <description>AI Detection Agent for ShadowGuard X. Analyzes raw event data, classifies shadow IT detections, computes confidence scores, and creates detection records.</description>
+    <mobile_callable>false</mobile_callable>
+    <name>DetectionAgent</name>
+    <sandbox_callable>false</sandbox_callable>
+    <script><![CDATA[var DetectionAgent = Class.create();
+DetectionAgent.prototype = {
+    initialize: function() {
+        this.TABLE_DETECTION = 'x_2099405_shadow_0_detection';
+        this.TABLE_SOFTWARE = 'x_2099405_shadow_0_software';
+        this.TABLE_AGENT_LOG = 'x_2099405_shadow_0_agent_log';
+        this.AGENT_NAME = 'DetectionAgent';
+    },
+
+    /**
+     * Analyzes raw event data to determine if it represents shadow IT activity.
+     * Checks against the software registry's approval status.
+     * @param {Object} eventData - Raw event JSON containing software info, device, user, etc.
+     * @returns {Object} Analysis result with isShadowIT flag, software info, and confidence
+     */
+    analyze: function(eventData) {
+        try {
+            if (!eventData) {
+                gs.error(this.AGENT_NAME + ': eventData is null or undefined');
+                return { isShadowIT: false, reason: 'No event data provided' };
+            }
+
+            var softwareName = eventData.software_name || eventData.process_name || '';
+            var eventType = eventData.event_type || 'unknown';
+
+            if (!softwareName) {
+                gs.info(this.AGENT_NAME + ': No software name found in event data');
+                return { isShadowIT: false, reason: 'No software identified in event' };
+            }
+
+            // Check software registry for approval status
+            var softwareGr = new GlideRecord(this.TABLE_SOFTWARE);
+            softwareGr.addQuery('name', softwareName);
+            softwareGr.query();
+
+            var result = {
+                isShadowIT: false,
+                softwareName: softwareName,
+                eventType: eventType,
+                approvalStatus: 'unknown',
+                softwareId: null,
+                confidence: 0,
+                reason: ''
+            };
+
+            if (softwareGr.next()) {
+                result.softwareId = softwareGr.getUniqueValue();
+                result.approvalStatus = softwareGr.getValue('approval_status') || 'unknown';
+
+                if (result.approvalStatus === 'approved') {
+                    result.isShadowIT = false;
+                    result.reason = 'Software is approved in registry';
+                    result.confidence = this.getConfidenceScore(softwareGr, eventData);
+                } else if (result.approvalStatus === 'denied' || result.approvalStatus === 'blocked') {
+                    result.isShadowIT = true;
+                    result.reason = 'Software is explicitly ' + result.approvalStatus + ' in registry';
+                    result.confidence = 95;
+                } else if (result.approvalStatus === 'pending_review') {
+                    result.isShadowIT = true;
+                    result.reason = 'Software is pending review - not yet approved';
+                    result.confidence = 70;
+                } else {
+                    result.isShadowIT = true;
+                    result.reason = 'Software has unknown/unapproved status in registry';
+                    result.confidence = this.getConfidenceScore(softwareGr, eventData);
+                }
+            } else {
+                // Software not in registry at all - high likelihood of shadow IT
+                result.isShadowIT = true;
+                result.reason = 'Software not found in registry';
+                result.confidence = 85;
+            }
+
+            gs.info(this.AGENT_NAME + ': Analysis complete for ' + softwareName +
+                ' - isShadowIT: ' + result.isShadowIT + ', confidence: ' + result.confidence);
+
+            return result;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.analyze: Error - ' + e.message);
+            return { isShadowIT: false, reason: 'Error during analysis: ' + e.message, error: true };
+        }
+    },
+
+    /**
+     * Classifies the type of shadow IT detection based on software and event context.
+     * @param {string} softwareName - Name of the detected software
+     * @param {string} eventType - Type of event that triggered detection
+     * @returns {string} Detection type classification
+     */
+    classifyDetection: function(softwareName, eventType) {
+        try {
+            var detectionType = 'unknown';
+
+            if (!eventType) {
+                eventType = 'unknown';
+            }
+
+            var eventTypeLower = eventType.toLowerCase();
+
+            if (eventTypeLower.indexOf('install') > -1 || eventTypeLower === 'software_install' || eventTypeLower === 'msi_install') {
+                detectionType = 'installation';
+            } else if (eventTypeLower.indexOf('saas') > -1 || eventTypeLower === 'oauth_login' || eventTypeLower === 'web_app_access') {
+                detectionType = 'saas_login';
+            } else if (eventTypeLower.indexOf('extension') > -1 || eventTypeLower === 'browser_plugin' || eventTypeLower === 'addon_install') {
+                detectionType = 'browser_extension';
+            } else if (eventTypeLower.indexOf('api') > -1 || eventTypeLower === 'cloud_service' || eventTypeLower === 'external_api_call') {
+                detectionType = 'cloud_api';
+            } else if (eventTypeLower.indexOf('unauthorized') > -1 || eventTypeLower === 'policy_violation' || eventTypeLower === 'access_denied_override') {
+                detectionType = 'unauthorized_access';
+            } else {
+                // Fallback classification based on software name patterns
+                var nameLower = (softwareName || '').toLowerCase();
+                if (nameLower.indexOf('chrome') > -1 || nameLower.indexOf('firefox') > -1 || nameLower.indexOf('extension') > -1) {
+                    detectionType = 'browser_extension';
+                } else if (nameLower.indexOf('dropbox') > -1 || nameLower.indexOf('slack') > -1 || nameLower.indexOf('zoom') > -1 || nameLower.indexOf('notion') > -1) {
+                    detectionType = 'saas_login';
+                } else if (nameLower.indexOf('aws') > -1 || nameLower.indexOf('azure') > -1 || nameLower.indexOf('gcp') > -1) {
+                    detectionType = 'cloud_api';
+                } else {
+                    detectionType = 'installation';
+                }
+            }
+
+            gs.info(this.AGENT_NAME + '.classifyDetection: ' + softwareName + ' / ' + eventType + ' -> ' + detectionType);
+            return detectionType;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.classifyDetection: Error - ' + e.message);
+            return 'unknown';
+        }
+    },
+
+    /**
+     * Creates a detection record in the detection table.
+     * @param {string} deviceId - sys_id of the device
+     * @param {string} userId - sys_id of the user
+     * @param {string} softwareName - Name of the software detected
+     * @param {string} detectionType - Classification of the detection
+     * @param {Object} rawEvent - Raw event data for audit trail
+     * @returns {string|null} sys_id of the created detection record, or null on failure
+     */
+    createDetection: function(deviceId, userId, softwareName, detectionType, rawEvent) {
+        try {
+            var gr = new GlideRecord(this.TABLE_DETECTION);
+            gr.initialize();
+            gr.setValue('device', deviceId || '');
+            gr.setValue('user', userId || '');
+            gr.setValue('software_name', softwareName || '');
+            gr.setValue('detection_type', detectionType || 'unknown');
+            gr.setValue('raw_event', JSON.stringify(rawEvent || {}));
+            gr.setValue('detected_at', new GlideDateTime().getDisplayValue());
+            gr.setValue('state', 'new');
+
+            var sysId = gr.insert();
+
+            if (sysId) {
+                gs.info(this.AGENT_NAME + '.createDetection: Created detection ' + sysId + ' for ' + softwareName);
+                this.logAgentAction(sysId, JSON.stringify({ softwareName: softwareName, detectionType: detectionType }),
+                    JSON.stringify({ detectionId: sysId }), 'detection_created');
+            } else {
+                gs.error(this.AGENT_NAME + '.createDetection: Failed to insert detection record');
+            }
+
+            return sysId;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.createDetection: Error - ' + e.message);
+            return null;
+        }
+    },
+
+    /**
+     * Computes a confidence score (0-100) for how certain the detection is.
+     * @param {GlideRecord|Object} software - Software GlideRecord or object with software data
+     * @param {Object} eventData - Event data providing context
+     * @returns {number} Confidence score between 0 and 100
+     */
+    getConfidenceScore: function(software, eventData) {
+        try {
+            var score = 50; // Base confidence
+
+            // Factor 1: Event source reliability
+            var eventSource = eventData.source || '';
+            if (eventSource === 'endpoint_agent' || eventSource === 'edr') {
+                score += 20; // High-fidelity source
+            } else if (eventSource === 'network_monitor' || eventSource === 'proxy') {
+                score += 15;
+            } else if (eventSource === 'user_report') {
+                score += 5;
+            }
+
+            // Factor 2: Multiple corroborating signals
+            if (eventData.corroborating_events && eventData.corroborating_events > 1) {
+                score += Math.min(eventData.corroborating_events * 5, 15);
+            }
+
+            // Factor 3: Software registry completeness
+            if (software && typeof software.getValue === 'function') {
+                var vendor = software.getValue('vendor') || '';
+                var category = software.getValue('category') || '';
+                if (!vendor && !category) {
+                    score += 10; // Unknown software is more suspicious
+                }
+            }
+
+            // Factor 4: Recency and freshness of event
+            if (eventData.timestamp) {
+                var eventTime = new GlideDateTime(eventData.timestamp);
+                var now = new GlideDateTime();
+                var diffMs = now.getNumericValue() - eventTime.getNumericValue();
+                var diffMinutes = diffMs / 60000;
+                if (diffMinutes < 5) {
+                    score += 5; // Very recent event
+                }
+            }
+
+            // Cap the score
+            score = Math.max(0, Math.min(100, score));
+
+            return score;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.getConfidenceScore: Error - ' + e.message);
+            return 50; // Default confidence on error
+        }
+    },
+
+    /**
+     * Logs an agent action to the agent_log table for audit and observability.
+     * @param {string} detectionId - sys_id of the related detection
+     * @param {string} input - JSON string describing the input to the action
+     * @param {string} output - JSON string describing the output/result
+     * @param {string} decision - The decision or action taken
+     */
+    logAgentAction: function(detectionId, input, output, decision) {
+        try {
+            var gr = new GlideRecord(this.TABLE_AGENT_LOG);
+            gr.initialize();
+            gr.setValue('agent_name', this.AGENT_NAME);
+            gr.setValue('detection', detectionId || '');
+            gr.setValue('input', input || '');
+            gr.setValue('output', output || '');
+            gr.setValue('decision', decision || '');
+            gr.setValue('executed_at', new GlideDateTime().getDisplayValue());
+            gr.insert();
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.logAgentAction: Error logging action - ' + e.message);
+        }
+    },
+
+    type: 'DetectionAgent'
+};
+]]></script>
+  </sys_script_include>
+</record_update>

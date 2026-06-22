@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="action_taken" table="x_2099405_shadow_0_remediation">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>efdb0c8c799f485a8adc52be12fb5753</sys_id>
+      <name>x_2099405_shadow_0_remediation</name>
+      <element>action_taken</element>
+      <label>monitor</label>
+      <value>monitor</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>2380c297db0c425fb62563a9fb4c4018</sys_id>
+      <name>x_2099405_shadow_0_remediation</name>
+      <element>action_taken</element>
+      <label>notify_user</label>
+      <value>notify_user</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>267f910b265a4eea96e3e4b23dc2c9c2</sys_id>
+      <name>x_2099405_shadow_0_remediation</name>
+      <element>action_taken</element>
+      <label>notify_manager</label>
+      <value>notify_manager</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>c22a02948b2043c8b7f9ab1da0f4cff6</sys_id>
+      <name>x_2099405_shadow_0_remediation</name>
+      <element>action_taken</element>
+      <label>block_app</label>
+      <value>block_app</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>2c9b25ea0bd348f4824c63cbce8dab25</sys_id>
+      <name>x_2099405_shadow_0_remediation</name>
+      <element>action_taken</element>
+      <label>revoke_token</label>
+      <value>revoke_token</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>13d0e96bbb9441c197bc63d2588ca66d</sys_id>
+      <name>x_2099405_shadow_0_remediation</name>
+      <element>action_taken</element>
+      <label>isolate_device</label>
+      <value>isolate_device</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>a6da2fb2d033463fb63ee98ea786a8b0</sys_id>
+      <name>x_2099405_shadow_0_remediation</name>
+      <element>action_taken</element>
+      <label>disable_account</label>
+      <value>disable_account</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>56ed8adb70b54061b928470a96604db0</sys_id>
+      <name>x_2099405_shadow_0_remediation</name>
+      <element>action_taken</element>
+      <label>kill_process</label>
+      <value>kill_process</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>232798b6857544dfb4eb209be9403aff</sys_id>
+      <name>x_2099405_shadow_0_remediation</name>
+      <element>action_taken</element>
+      <label>block_domain</label>
+      <value>block_domain</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>61d4f85db8634627bd16e80e35909862</sys_id>
+      <name>x_2099405_shadow_0_remediation</name>
+      <element>action_taken</element>
+      <label>create_incident</label>
+      <value>create_incident</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>2e31c1d278964435bc7a6feadce3473e</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <name>x_2099405_shadow_0_remediation</name>
+      <element>action_taken</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

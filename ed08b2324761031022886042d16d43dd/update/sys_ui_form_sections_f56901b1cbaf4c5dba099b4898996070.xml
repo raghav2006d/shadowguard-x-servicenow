@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_form_sections form_id="f56901b1cbaf4c5dba099b4898996070" sys_domain="global" table="x_2099405_shadow_0_sec_incident">
+    <sys_ui_form_section action="INSERT_OR_UPDATE">
+      <position>0</position>
+      <sys_id>cd937b012f35485a8357d8452f6cfa4d</sys_id>
+      <sys_ui_form display_value="x_2099405_shadow_0_sec_incident" name="x_2099405_shadow_0_sec_incident" sys_domain="global" view="Default view">f56901b1cbaf4c5dba099b4898996070</sys_ui_form>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_sec_incident" sys_domain="global" view="Default view">c45c838856e64353bc10c1072e3209db</sys_ui_section>
+    </sys_ui_form_section>
+    <sys_ui_form action="INSERT_OR_UPDATE">
+      <name>x_2099405_shadow_0_sec_incident</name>
+      <roles/>
+      <sys_id>f56901b1cbaf4c5dba099b4898996070</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <sys_user/>
+      <view>Default view</view>
+      <view_name/>
+    </sys_ui_form>
+  </sys_ui_form_sections>
+</record_update>

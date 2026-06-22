@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_choice_set field="detection_source" table="x_2099405_shadow_0_detection">
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>6653b407d50e4291ab3658ef1e4a0225</sys_id>
+      <name>x_2099405_shadow_0_detection</name>
+      <element>detection_source</element>
+      <label>endpoint_agent</label>
+      <value>endpoint_agent</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>33144882a04d4a48bd48b963c486b48a</sys_id>
+      <name>x_2099405_shadow_0_detection</name>
+      <element>detection_source</element>
+      <label>network_monitor</label>
+      <value>network_monitor</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>b33b77625e6d4afbb32b8796bf1e71f0</sys_id>
+      <name>x_2099405_shadow_0_detection</name>
+      <element>detection_source</element>
+      <label>siem</label>
+      <value>siem</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>44cc9322074d407c931871b55ec68b54</sys_id>
+      <name>x_2099405_shadow_0_detection</name>
+      <element>detection_source</element>
+      <label>cmdb_scan</label>
+      <value>cmdb_scan</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice action="INSERT_OR_UPDATE">
+      <sys_id>aecdd2b712a747a68aa6792d72402e1b</sys_id>
+      <name>x_2099405_shadow_0_detection</name>
+      <element>detection_source</element>
+      <label>user_report</label>
+      <value>user_report</value>
+      <inactive>false</inactive>
+      <inactive_on_update>false</inactive_on_update>
+      <language>en</language>
+    </sys_choice>
+    <sys_choice_set action="INSERT_OR_UPDATE">
+      <sys_id>e9184c05089a49309dada496b62e383b</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <name>x_2099405_shadow_0_detection</name>
+      <element>detection_source</element>
+    </sys_choice_set>
+  </sys_choice_set>
+</record_update>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role_contains">
+  <sys_user_role_contains action="INSERT_OR_UPDATE">
+    <sys_id>be294fd07389432bb070bbdabb5ae8a1</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_user_role_contains_be294fd07389432bb070bbdabb5ae8a1</sys_update_name>
+    <contains name="x_2099405_shadow_0.soc_analyst">8f552aeaad4843f58bae089069feaa2b</contains>
+    <role name="x_2099405_shadow_0.soc_manager">a32ef1cef6804060862612d5cece0b40</role>
+  </sys_user_role_contains>
+</record_update>

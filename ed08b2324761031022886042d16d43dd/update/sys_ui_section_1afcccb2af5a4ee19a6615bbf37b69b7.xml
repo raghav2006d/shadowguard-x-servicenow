@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_section caption="General" section_id="1afcccb2af5a4ee19a6615bbf37b69b7" sys_domain="global" table="x_2099405_shadow_0_behavior" view="Default view">
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.begin_split</element>
+      <position>0</position>
+      <sys_id>fba8acc33ea945af884b35ba89992904</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_behavior" sys_domain="global" view="Default view">1afcccb2af5a4ee19a6615bbf37b69b7</sys_ui_section>
+      <sys_user/>
+      <type>.begin_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>user</element>
+      <position>1</position>
+      <sys_id>4de8ac59bcaf421dbb6b585e0a7fcfa8</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_behavior" sys_domain="global" view="Default view">1afcccb2af5a4ee19a6615bbf37b69b7</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>avg_daily_upload_mb</element>
+      <position>2</position>
+      <sys_id>ea55127c2ede49279b5ecfc4f30cd999</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_behavior" sys_domain="global" view="Default view">1afcccb2af5a4ee19a6615bbf37b69b7</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>avg_sessions_per_day</element>
+      <position>3</position>
+      <sys_id>1c1bf9c5fccd488aa4ffb6599a43016d</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_behavior" sys_domain="global" view="Default view">1afcccb2af5a4ee19a6615bbf37b69b7</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>normal_tools_count</element>
+      <position>4</position>
+      <sys_id>4d20efa890724a44837b5ccbd1fa562e</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_behavior" sys_domain="global" view="Default view">1afcccb2af5a4ee19a6615bbf37b69b7</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>typical_work_hours</element>
+      <position>5</position>
+      <sys_id>2f2a3d866e4d4cf487e8fdbdc4f6ee60</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_behavior" sys_domain="global" view="Default view">1afcccb2af5a4ee19a6615bbf37b69b7</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.split</element>
+      <position>6</position>
+      <sys_id>49915b1eb20848b5b2a5e8115e8c51e1</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_behavior" sys_domain="global" view="Default view">1afcccb2af5a4ee19a6615bbf37b69b7</sys_ui_section>
+      <sys_user/>
+      <type>.split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>baseline_apps</element>
+      <position>7</position>
+      <sys_id>72a550a4f8294d858cf30d8526e4a8c3</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_behavior" sys_domain="global" view="Default view">1afcccb2af5a4ee19a6615bbf37b69b7</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>anomaly_threshold</element>
+      <position>8</position>
+      <sys_id>f0588445e51e482e9f2f4da46b7481d7</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_behavior" sys_domain="global" view="Default view">1afcccb2af5a4ee19a6615bbf37b69b7</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>last_baseline_update</element>
+      <position>9</position>
+      <sys_id>a203323475fb41e483516e1d21e80752</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_behavior" sys_domain="global" view="Default view">1afcccb2af5a4ee19a6615bbf37b69b7</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>deviation_score</element>
+      <position>10</position>
+      <sys_id>8783f0c466e14b71a57c6e1d3112478b</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_behavior" sys_domain="global" view="Default view">1afcccb2af5a4ee19a6615bbf37b69b7</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>profile_status</element>
+      <position>11</position>
+      <sys_id>8222cdff14fa41eeb723d0eab73a1dd2</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_behavior" sys_domain="global" view="Default view">1afcccb2af5a4ee19a6615bbf37b69b7</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE">
+      <element>.end_split</element>
+      <position>12</position>
+      <sys_id>d8984cf6eaa749b6a60c117b11323f9b</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_behavior" sys_domain="global" view="Default view">1afcccb2af5a4ee19a6615bbf37b69b7</sys_ui_section>
+      <sys_user/>
+      <type>.end_split</type>
+    </sys_ui_element>
+    <sys_ui_section action="INSERT_OR_UPDATE">
+      <caption>General</caption>
+      <header>false</header>
+      <name>x_2099405_shadow_0_behavior</name>
+      <roles/>
+      <sys_domain>global</sys_domain>
+      <sys_id>1afcccb2af5a4ee19a6615bbf37b69b7</sys_id>
+      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+      <sys_user/>
+      <title>false</title>
+      <view_name/>
+      <view>Default view</view>
+    </sys_ui_section>
+  </sys_ui_section>
+</record_update>

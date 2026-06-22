@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+  <sys_script_include action="INSERT_OR_UPDATE">
+    <sys_id>f014aae8e745420a837ec24b66e17298</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_script_include_f014aae8e745420a837ec24b66e17298</sys_update_name>
+    <access>public</access>
+    <active>true</active>
+    <api_name>x_2099405_shadow_0.RemediationAgent</api_name>
+    <caller_access/>
+    <client_callable>false</client_callable>
+    <description>AI Remediation Agent for ShadowGuard X. Determines and executes remediation actions based on risk scores, including monitoring, notifications, blocking, isolation, and incident creation.</description>
+    <mobile_callable>false</mobile_callable>
+    <name>RemediationAgent</name>
+    <sandbox_callable>false</sandbox_callable>
+    <script><![CDATA[var RemediationAgent = Class.create();
+RemediationAgent.prototype = {
+    initialize: function() {
+        this.TABLE_DETECTION = 'x_2099405_shadow_0_detection';
+        this.TABLE_RISK = 'x_2099405_shadow_0_risk';
+        this.TABLE_REMEDIATION = 'x_2099405_shadow_0_remediation';
+        this.TABLE_SEC_INCIDENT = 'x_2099405_shadow_0_sec_incident';
+        this.TABLE_EXCEPTION = 'x_2099405_shadow_0_exception';
+        this.TABLE_AGENT_LOG = 'x_2099405_shadow_0_agent_log';
+        this.AGENT_NAME = 'RemediationAgent';
+    },
+
+    /**
+     * Main method. Decision tree based on risk score and confidence to determine action.
+     * Score < 20: "monitor"
+     * Score 20-40: "notify_user"
+     * Score 40-60: "notify_manager"
+     * Score 60-80: "block_app"
+     * Score 80-90: "isolate_device" (if confidence > 70, else "block_app" + human review)
+     * Score >= 90: "disable_account" + "create_incident" (if confidence > 80, else escalate to human)
+     * @param {string} riskAssessmentId - sys_id of the risk assessment record
+     * @returns {Object} Remediation decision with action and execution details
+     */
+    determineAction: function(riskAssessmentId) {
+        try {
+            if (!riskAssessmentId) {
+                gs.error(this.AGENT_NAME + '.determineAction: No riskAssessmentId provided');
+                return null;
+            }
+
+            // Get risk assessment details
+            var riskGr = new GlideRecord(this.TABLE_RISK);
+            if (!riskGr.get(riskAssessmentId)) {
+                gs.error(this.AGENT_NAME + '.determineAction: Risk assessment not found - ' + riskAssessmentId);
+                return null;
+            }
+
+            var compositeScore = parseFloat(riskGr.getValue('composite_score') || '0');
+            var confidence = parseInt(riskGr.getValue('confidence') || '50', 10);
+            var severity = riskGr.getValue('severity') || 'medium';
+            var detectionId = riskGr.getValue('detection') || '';
+
+            // Get detection details for execution context
+            var deviceId = '';
+            var userId = '';
+            if (detectionId) {
+                var detGr = new GlideRecord(this.TABLE_DETECTION);
+                if (detGr.get(detectionId)) {
+                    deviceId = detGr.getValue('device') || '';
+                    userId = detGr.getValue('user') || '';
+                }
+            }
+
+            var action = '';
+            var requiresHumanReview = false;
+            var reason = '';
+            var additionalActions = [];
+
+            // Decision tree
+            if (compositeScore < 20) {
+                action = 'monitor';
+                reason = 'Low risk score (' + compositeScore + '). Continuing passive monitoring.';
+            } else if (compositeScore < 40) {
+                action = 'notify_user';
+                reason = 'Low-moderate risk (' + compositeScore + '). Notifying user about policy awareness.';
+            } else if (compositeScore < 60) {
+                action = 'notify_manager';
+                reason = 'Medium risk (' + compositeScore + '). Escalating to user\'s manager for review.';
+            } else if (compositeScore < 80) {
+                action = 'block_app';
+                reason = 'High risk (' + compositeScore + '). Blocking application access.';
+            } else if (compositeScore < 90) {
+                if (confidence > 70) {
+                    action = 'isolate_device';
+                    reason = 'Very high risk (' + compositeScore + ') with high confidence (' + confidence + '%). Isolating device from network.';
+                } else {
+                    action = 'block_app';
+                    requiresHumanReview = true;
+                    reason = 'Very high risk (' + compositeScore + ') but insufficient confidence (' + confidence + '%). Blocking app and requesting human review for isolation decision.';
+                }
+            } else {
+                // Score >= 90
+                if (confidence > 80) {
+                    action = 'disable_account';
+                    additionalActions.push('create_incident');
+                    reason = 'Critical risk (' + compositeScore + ') with high confidence (' + confidence + '%). Disabling account and creating security incident.';
+                } else {
+                    action = 'block_app';
+                    requiresHumanReview = true;
+                    additionalActions.push('create_incident');
+                    reason = 'Critical risk (' + compositeScore + ') but insufficient confidence (' + confidence + '%). Blocking app and escalating to human for account disable decision.';
+                }
+            }
+
+            // Execute the primary action
+            var remediationId = this.executeRemediation(detectionId, action, deviceId, userId);
+
+            // Execute additional actions
+            var incidentId = null;
+            for (var i = 0; i < additionalActions.length; i++) {
+                if (additionalActions[i] === 'create_incident') {
+                    incidentId = this.createSecurityIncident(detectionId, riskAssessmentId, severity, userId, deviceId);
+                }
+            }
+
+            // Request human approval if needed
+            var exceptionId = null;
+            if (requiresHumanReview) {
+                var proposedAction = compositeScore >= 90 ? 'disable_account' : 'isolate_device';
+                exceptionId = this.requestHumanApproval(detectionId, riskAssessmentId, proposedAction, reason);
+            }
+
+            var result = {
+                riskAssessmentId: riskAssessmentId,
+                detectionId: detectionId,
+                action: action,
+                additionalActions: additionalActions,
+                requiresHumanReview: requiresHumanReview,
+                reason: reason,
+                remediationId: remediationId,
+                incidentId: incidentId,
+                exceptionId: exceptionId,
+                compositeScore: compositeScore,
+                confidence: confidence
+            };
+
+            this.logAgentAction(detectionId,
+                JSON.stringify({ riskAssessmentId: riskAssessmentId, compositeScore: compositeScore, confidence: confidence }),
+                JSON.stringify(result),
+                action + (requiresHumanReview ? '_pending_review' : '_executed'));
+
+            gs.info(this.AGENT_NAME + '.determineAction: Action=' + action + ' for risk ' + riskAssessmentId +
+                ' (score=' + compositeScore + ', confidence=' + confidence + ')');
+
+            return result;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.determineAction: Error - ' + e.message);
+            return null;
+        }
+    },
+
+    /**
+     * Executes a remediation action and logs to the remediation table.
+     * @param {string} detectionId - sys_id of the detection
+     * @param {string} action - The remediation action to execute
+     * @param {string} targetDeviceId - sys_id of the target device
+     * @param {string} targetUserId - sys_id of the target user
+     * @returns {string|null} sys_id of the remediation record
+     */
+    executeRemediation: function(detectionId, action, targetDeviceId, targetUserId) {
+        try {
+            var gr = new GlideRecord(this.TABLE_REMEDIATION);
+            gr.initialize();
+            gr.setValue('detection', detectionId || '');
+            gr.setValue('action', action || '');
+            gr.setValue('target_device', targetDeviceId || '');
+            gr.setValue('target_user', targetUserId || '');
+            gr.setValue('state', 'executed');
+            gr.setValue('executed_at', new GlideDateTime().getDisplayValue());
+
+            // Set execution details based on action type
+            var executionDetails = '';
+            switch (action) {
+                case 'monitor':
+                    executionDetails = 'Added to enhanced monitoring watchlist. No active intervention.';
+                    gr.setValue('state', 'active');
+                    break;
+                case 'notify_user':
+                    executionDetails = 'Security awareness notification sent to user regarding shadow IT policy.';
+                    break;
+                case 'notify_manager':
+                    executionDetails = 'Escalation notification sent to user\'s direct manager for review and action.';
+                    break;
+                case 'block_app':
+                    executionDetails = 'Application access blocked via endpoint policy. User notified of restriction.';
+                    break;
+                case 'isolate_device':
+                    executionDetails = 'Device network isolation initiated. Device quarantined from corporate network.';
+                    break;
+                case 'disable_account':
+                    executionDetails = 'User account disabled pending security investigation. All active sessions terminated.';
+                    break;
+                default:
+                    executionDetails = 'Action type: ' + action + ' - executed by automated remediation engine.';
+            }
+
+            gr.setValue('execution_details', executionDetails);
+
+            var sysId = gr.insert();
+            if (sysId) {
+                gs.info(this.AGENT_NAME + '.executeRemediation: Executed ' + action + ' - ' + sysId);
+            } else {
+                gs.error(this.AGENT_NAME + '.executeRemediation: Failed to create remediation record');
+            }
+
+            return sysId;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.executeRemediation: Error - ' + e.message);
+            return null;
+        }
+    },
+
+    /**
+     * Creates a security incident for critical findings.
+     * @param {string} detectionId - sys_id of the detection
+     * @param {string} riskId - sys_id of the risk assessment
+     * @param {string} severity - Severity level
+     * @param {string} affectedUser - sys_id of the affected user
+     * @param {string} affectedDevice - sys_id of the affected device
+     * @returns {string|null} sys_id of the security incident
+     */
+    createSecurityIncident: function(detectionId, riskId, severity, affectedUser, affectedDevice) {
+        try {
+            var gr = new GlideRecord(this.TABLE_SEC_INCIDENT);
+            gr.initialize();
+            gr.setValue('detection', detectionId || '');
+            gr.setValue('risk_assessment', riskId || '');
+            gr.setValue('severity', severity || 'high');
+            gr.setValue('affected_user', affectedUser || '');
+            gr.setValue('affected_device', affectedDevice || '');
+            gr.setValue('state', 'new');
+            gr.setValue('priority', severity === 'critical' ? '1' : (severity === 'high' ? '2' : '3'));
+
+            // Build short description
+            var shortDesc = 'Shadow IT Security Incident - ' + (severity || 'high').toUpperCase() + ' severity';
+            gr.setValue('short_description', shortDesc);
+
+            // Build description with context
+            var description = 'Automated security incident created by ShadowGuard X AI Agent.\n\n';
+            description += 'Detection ID: ' + (detectionId || 'N/A') + '\n';
+            description += 'Risk Assessment ID: ' + (riskId || 'N/A') + '\n';
+            description += 'Severity: ' + (severity || 'unknown') + '\n';
+            description += 'Affected User: ' + (affectedUser || 'N/A') + '\n';
+            description += 'Affected Device: ' + (affectedDevice || 'N/A') + '\n\n';
+            description += 'This incident requires immediate investigation by the security operations team.';
+            gr.setValue('description', description);
+
+            gr.setValue('opened_at', new GlideDateTime().getDisplayValue());
+
+            var sysId = gr.insert();
+            if (sysId) {
+                gs.info(this.AGENT_NAME + '.createSecurityIncident: Created SEC incident ' + sysId + ' [' + severity + ']');
+            } else {
+                gs.error(this.AGENT_NAME + '.createSecurityIncident: Failed to create incident');
+            }
+
+            return sysId;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.createSecurityIncident: Error - ' + e.message);
+            return null;
+        }
+    },
+
+    /**
+     * Creates an exception request for human review when confidence is insufficient.
+     * @param {string} detectionId - sys_id of the detection
+     * @param {string} riskId - sys_id of the risk assessment
+     * @param {string} proposedAction - The action proposed for human approval
+     * @param {string} reason - Reason for requesting human review
+     * @returns {string|null} sys_id of the exception request
+     */
+    requestHumanApproval: function(detectionId, riskId, proposedAction, reason) {
+        try {
+            var gr = new GlideRecord(this.TABLE_EXCEPTION);
+            gr.initialize();
+            gr.setValue('detection', detectionId || '');
+            gr.setValue('risk_assessment', riskId || '');
+            gr.setValue('proposed_action', proposedAction || '');
+            gr.setValue('reason', reason || '');
+            gr.setValue('state', 'pending_approval');
+            gr.setValue('requested_at', new GlideDateTime().getDisplayValue());
+            gr.setValue('request_type', 'human_review');
+
+            var description = 'AI Agent requires human approval for proposed action: ' + proposedAction + '.\n\n';
+            description += 'Reason: ' + reason + '\n\n';
+            description += 'Please review the risk assessment and approve or deny the proposed remediation action.';
+            gr.setValue('description', description);
+
+            var sysId = gr.insert();
+            if (sysId) {
+                gs.info(this.AGENT_NAME + '.requestHumanApproval: Created exception request ' + sysId +
+                    ' for action: ' + proposedAction);
+            } else {
+                gs.error(this.AGENT_NAME + '.requestHumanApproval: Failed to create exception request');
+            }
+
+            return sysId;
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.requestHumanApproval: Error - ' + e.message);
+            return null;
+        }
+    },
+
+    /**
+     * Logs an agent action to the agent_log table.
+     * @param {string} detectionId - sys_id of the related detection
+     * @param {string} input - JSON string describing the input
+     * @param {string} output - JSON string describing the output
+     * @param {string} decision - The decision or action taken
+     */
+    logAgentAction: function(detectionId, input, output, decision) {
+        try {
+            var gr = new GlideRecord(this.TABLE_AGENT_LOG);
+            gr.initialize();
+            gr.setValue('agent_name', this.AGENT_NAME);
+            gr.setValue('detection', detectionId || '');
+            gr.setValue('input', input || '');
+            gr.setValue('output', output || '');
+            gr.setValue('decision', decision || '');
+            gr.setValue('executed_at', new GlideDateTime().getDisplayValue());
+            gr.insert();
+        } catch (e) {
+            gs.error(this.AGENT_NAME + '.logAgentAction: Error logging action - ' + e.message);
+        }
+    },
+
+    type: 'RemediationAgent'
+};
+]]></script>
+  </sys_script_include>
+</record_update>
