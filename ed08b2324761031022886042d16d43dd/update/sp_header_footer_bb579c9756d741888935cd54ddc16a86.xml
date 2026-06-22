@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_header_footer">
+  <sp_header_footer action="INSERT_OR_UPDATE">
+    <sys_id>bb579c9756d741888935cd54ddc16a86</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_header_footer_bb579c9756d741888935cd54ddc16a86</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function($scope, $location) {
+  var c = this;
+  c.data = c.data || {};
+  c.collapsed = true;
+
+  c.toggleMenu = function() {
+    c.collapsed = !c.collapsed;
+  };
+
+  c.goHome = function() {
+    $location.search('id', 'sgx_home');
+  };
+
+  c.logout = function() {
+    window.location.href = '/logout.do';
+  };
+
+  c.login = function() {
+    window.location.href = '?id=login';
+  };
+};
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[.sgx-navbar { background: #0d1117; border: none; border-bottom: 1px solid #30363d; margin-bottom: 0; min-height: 56px; }
+.sgx-brand { color: #e6edf3; font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 15px 15px; }
+.sgx-brand:hover { color: #58a6ff; text-decoration: none; }
+.brand-icon { color: #58a6ff; font-size: 20px; }
+.brand-text { letter-spacing: 0.5px; }
+.sgx-menu-container { margin-left: 20px; }
+.sgx-user-nav > li > a { color: #e6edf3; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 15px; }
+.sgx-user-nav > li > a:hover { color: #58a6ff; background: transparent; }
+.user-avatar { width: 30px; height: 30px; border-radius: 50%; background: #58a6ff; color: #0d1117; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+.user-name { font-size: 13px; }
+.sgx-login-btn { color: #58a6ff; font-weight: 600; }
+.navbar-toggle { border-color: #30363d; margin-top: 12px; }
+.navbar-toggle .icon-bar { background-color: #e6edf3; }
+@media (max-width: 767px) {
+  .navbar-collapse.in { background: #0d1117; border-top: 1px solid #30363d; }
+}
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description>ShadowGuard X dark cybersecurity portal header</description>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>x_2099405_shadow_0_header</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>SGX Portal Header</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.portalTitle = 'ShadowGuard X';
+  data.menu = $sp.getValue("sp_rectangle_menu");
+  data.user = {};
+  var session = GlideSession.get();
+  data.isLoggedIn = session.isLoggedIn();
+  if (data.isLoggedIn) {
+    data.user.name = session.getSessionToken() ? gs.getUserName() : '';
+    data.user.initials = data.user.name ? data.user.name.charAt(0).toUpperCase() : 'U';
+  }
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <static>true</static>
+    <template><![CDATA[<nav class="navbar sgx-navbar">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" ng-click="c.toggleMenu()">
+        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand sgx-brand" ng-click="c.goHome()">
+        <span class="brand-icon glyphicon glyphicon-shield"></span>
+        <span class="brand-text">{{c.data.portalTitle}}</span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse" ng-class="{'in': !c.collapsed}">
+      <div class="nav navbar-nav sgx-menu-container" ng-bind-html="c.data.menu"></div>
+      <ul class="nav navbar-nav navbar-right sgx-user-nav">
+        <li ng-if="c.data.isLoggedIn">
+          <a class="sgx-user-btn" ng-click="c.logout()">
+            <span class="user-avatar">{{c.data.user.initials}}</span>
+            <span class="user-name hidden-xs">Logout</span>
+          </a>
+        </li>
+        <li ng-if="!c.data.isLoggedIn">
+          <a class="sgx-login-btn" ng-click="c.login()">Login</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+]]></template>
+  </sp_header_footer>
+</record_update>

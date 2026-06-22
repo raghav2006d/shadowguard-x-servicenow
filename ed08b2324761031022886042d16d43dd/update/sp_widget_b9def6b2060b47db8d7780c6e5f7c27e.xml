@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+  <sp_widget action="INSERT_OR_UPDATE">
+    <sys_id>b9def6b2060b47db8d7780c6e5f7c27e</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_widget_b9def6b2060b47db8d7780c6e5f7c27e</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.data = c.data || {};
+  c.form = { employee_name: '', department: '', app_name: '', business_need: '', duration: '30' };
+  c.submitting = false;
+  c.showForm = true;
+
+  c.submitRequest = function() {
+    if (!c.form.app_name || !c.form.business_need) return;
+    c.submitting = true;
+    c.server.get({ action: 'submit', app_name: c.form.app_name, business_need: c.form.business_need }).then(function(r) {
+      c.submitting = false;
+      if (r.data.submitted) {
+        c.data.message = r.data.message;
+        c.showForm = false;
+        c.server.refresh();
+      }
+    });
+  };
+
+  c.resetForm = function() {
+    c.form = { employee_name: '', department: '', app_name: '', business_need: '', duration: '30' };
+    c.showForm = true;
+    c.data.message = '';
+  };
+};
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[.sgx-exceptions { padding: 10px 0; }
+.sgx-panel { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; margin-bottom: 15px; }
+.sgx-panel-heading { background: #161b22; border-bottom: 1px solid #30363d; border-radius: 8px 8px 0 0; padding: 14px 18px; }
+.sgx-panel-heading .panel-title { color: #e6edf3; font-size: 15px; font-weight: 600; margin: 0; }
+.sgx-panel-body { padding: 18px; }
+.sgx-form label { color: #e6edf3; font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.sgx-input { background: #0d1117; border: 1px solid #30363d; color: #e6edf3; border-radius: 6px; font-size: 13px; }
+.sgx-input:focus { border-color: #58a6ff; box-shadow: 0 0 0 3px rgba(88,166,255,0.1); }
+.sgx-btn-primary { background: #58a6ff; color: #0d1117; border: none; border-radius: 6px; font-weight: 600; padding: 10px 24px; width: 100%; margin-top: 8px; }
+.sgx-btn-primary:hover { background: #79b8ff; }
+.sgx-btn-link { color: #58a6ff; background: transparent; border: none; text-decoration: underline; }
+.alert-box { padding: 14px; border-radius: 6px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+.success-box { background: rgba(63,185,80,0.1); border: 1px solid #3fb950; color: #3fb950; }
+.req-item { padding: 12px 0; border-bottom: 1px solid #21262d; }
+.req-item:last-child { border-bottom: none; }
+.req-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.req-number { color: #58a6ff; font-weight: 500; font-size: 13px; }
+.req-state { color: #8b949e; font-size: 11px; padding: 2px 8px; background: #21262d; border-radius: 10px; }
+.req-desc { color: #e6edf3; font-size: 13px; margin-bottom: 3px; }
+.req-meta { color: #8b949e; font-size: 11px; }
+.empty-state { text-align: center; padding: 30px; color: #8b949e; }
+.empty-state .glyphicon { font-size: 32px; margin-bottom: 10px; display: block; }
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description>Self-service exception request form and history</description>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>x_2099405_shadow_0_exceptions</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>SGX Exception Requests</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.requests = [];
+  data.formData = {};
+  data.submitted = false;
+
+  try {
+    if (input && input.action === 'submit') {
+      var gr = new GlideRecord('x_2099405_shadow_0_exception');
+      gr.initialize();
+      gr.setValue('short_description', input.app_name + ' - Exception Request');
+      gr.setValue('description', 'Business Need: ' + input.business_need);
+      gr.query();
+      var id = gr.insert();
+      data.submitted = !!id;
+      data.message = id ? 'Exception request submitted successfully.' : 'Submission failed.';
+      return;
+    }
+
+    var grReq = new GlideRecord('x_2099405_shadow_0_exception');
+    grReq.orderByDesc('sys_created_on');
+    grReq.setLimit(20);
+    grReq.query();
+    while (grReq.next()) {
+      data.requests.push({
+        sys_id: grReq.getUniqueValue(),
+        number: grReq.getValue('number') + '',
+        short_description: grReq.getValue('short_description') + '',
+        state: grReq.getDisplayValue('state') + '',
+        created: grReq.getDisplayValue('sys_created_on') + '',
+        priority: grReq.getValue('priority') + ''
+      });
+    }
+  } catch (e) {
+    gs.error('SGX Exceptions: ' + e.message);
+  }
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <template><![CDATA[<div class="sgx-exceptions">
+  <div class="row">
+    <div class="col-md-5 col-xs-12">
+      <div class="panel panel-default sgx-panel">
+        <div class="panel-heading sgx-panel-heading"><h4 class="panel-title">Request an Exception</h4></div>
+        <div class="panel-body sgx-panel-body">
+          <div ng-if="c.data.message" class="alert-box success-box">
+            <span class="glyphicon glyphicon-ok-circle"></span> {{c.data.message}}
+            <button type="button" class="btn btn-sm sgx-btn-link" ng-click="c.resetForm()">New Request</button>
+          </div>
+          <form ng-if="c.showForm" class="sgx-form" ng-submit="c.submitRequest()">
+            <div class="form-group">
+              <label for="empName">Employee Name</label>
+              <input type="text" id="empName" class="form-control sgx-input" ng-model="c.form.employee_name" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="dept">Department</label>
+              <input type="text" id="dept" class="form-control sgx-input" ng-model="c.form.department" placeholder="Department">
+            </div>
+            <div class="form-group">
+              <label for="appName">Requested Application</label>
+              <input type="text" id="appName" class="form-control sgx-input" ng-model="c.form.app_name" placeholder="Application name" required>
+            </div>
+            <div class="form-group">
+              <label for="bizNeed">Business Need</label>
+              <textarea id="bizNeed" class="form-control sgx-input" ng-model="c.form.business_need" rows="3" placeholder="Explain why you need this application" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="duration">Duration (days)</label>
+              <select id="duration" class="form-control sgx-input" ng-model="c.form.duration">
+                <option value="30">30 days</option>
+                <option value="60">60 days</option>
+                <option value="90">90 days</option>
+                <option value="permanent">Permanent</option>
+              </select>
+            </div>
+            <button type="submit" class="btn sgx-btn-primary" ng-disabled="c.submitting">
+              <span ng-if="!c.submitting">Submit Request</span>
+              <span ng-if="c.submitting">Submitting...</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-7 col-xs-12">
+      <div class="panel panel-default sgx-panel">
+        <div class="panel-heading sgx-panel-heading"><h4 class="panel-title">Request History</h4></div>
+        <div class="panel-body sgx-panel-body">
+          <div class="req-item" ng-repeat="req in c.data.requests track by req.sys_id">
+            <div class="req-header">
+              <span class="req-number">{{req.number}}</span>
+              <span class="req-state">{{req.state}}</span>
+            </div>
+            <div class="req-desc">{{req.short_description}}</div>
+            <div class="req-meta">{{req.created}}</div>
+          </div>
+          <div ng-if="!c.data.requests.length" class="empty-state">
+            <span class="glyphicon glyphicon-inbox"></span>
+            <p>No exception requests yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+  </sp_widget>
+</record_update>

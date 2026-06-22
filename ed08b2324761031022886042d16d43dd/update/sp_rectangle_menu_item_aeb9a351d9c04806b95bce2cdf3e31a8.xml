@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_rectangle_menu_item">
+  <sp_rectangle_menu_item action="INSERT_OR_UPDATE">
+    <sys_id>aeb9a351d9c04806b95bce2cdf3e31a8</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_rectangle_menu_item_aeb9a351d9c04806b95bce2cdf3e31a8</sys_update_name>
+    <active>true</active>
+    <color>default</color>
+    <condition/>
+    <display_1/>
+    <display_2/>
+    <display_date/>
+    <filter/>
+    <glyph>empty</glyph>
+    <hint/>
+    <kb_article/>
+    <kb_category/>
+    <kb_topic/>
+    <label>Security Incidents</label>
+    <order>200</order>
+    <record_script/>
+    <roles/>
+    <sc_cat_item/>
+    <sc_category/>
+    <short_description/>
+    <sp_page id="sgx_incidents">8439bbf8dac54a45aa26ca254f0c3ccd</sp_page>
+    <sp_rectangle_menu/>
+    <sp_rectangle_menu_item>ff5a8425335b46fb95812fe0ac46d461</sp_rectangle_menu_item>
+    <table/>
+    <type>page</type>
+    <url/>
+    <url_target/>
+  </sp_rectangle_menu_item>
+</record_update>

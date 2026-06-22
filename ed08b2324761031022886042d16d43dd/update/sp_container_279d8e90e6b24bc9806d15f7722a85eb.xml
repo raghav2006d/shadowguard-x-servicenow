@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+  <sp_container action="INSERT_OR_UPDATE">
+    <sys_id>279d8e90e6b24bc9806d15f7722a85eb</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_container_279d8e90e6b24bc9806d15f7722a85eb</sys_update_name>
+    <background_color/>
+    <background_image/>
+    <background_style>default</background_style>
+    <bootstrap_alt>false</bootstrap_alt>
+    <class_name/>
+    <container_class_name>container</container_class_name>
+    <name>Knowledge Base</name>
+    <order>1</order>
+    <semantic_tag/>
+    <sp_page id="sgx_knowledge">cf29aab117044122b59c958635aef426</sp_page>
+    <subheader>false</subheader>
+    <title/>
+    <width>container</width>
+  </sp_container>
+</record_update>

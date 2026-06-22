@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+  <sp_widget action="INSERT_OR_UPDATE">
+    <sys_id>fc1ebf5e8c2f4496ae0a5731cb174af1</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_widget_fc1ebf5e8c2f4496ae0a5731cb174af1</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.data = c.data || {};
+  c.searchTerm = '';
+
+  c.filterDevices = function() {
+    var query = '';
+    if (c.searchTerm) {
+      query = 'nameLIKE' + c.searchTerm + '^ORdepartmentLIKE' + c.searchTerm;
+    }
+    c.server.get({ filter: query }).then(function(r) {
+      c.data.devices = r.data.devices;
+    });
+  };
+
+  c.getRiskBadgeClass = function(level) {
+    var map = { critical: 'badge-critical', high: 'badge-warning', medium: 'badge-caution', low: 'badge-success' };
+    return map[level] || 'badge-default';
+  };
+};
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[.sgx-device-list { padding: 10px 0; }
+.sgx-panel { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; }
+.sgx-panel-heading { background: #161b22; border-bottom: 1px solid #30363d; border-radius: 8px 8px 0 0; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+.sgx-panel-heading .panel-title { color: #e6edf3; font-size: 15px; font-weight: 600; margin: 0; }
+.sgx-panel-body { padding: 0; }
+.sgx-badge { background: #58a6ff; color: #0d1117; font-size: 11px; }
+.search-box { width: 250px; }
+.sgx-input { background: #0d1117; border: 1px solid #30363d; color: #e6edf3; border-radius: 6px; font-size: 13px; }
+.sgx-input:focus { border-color: #58a6ff; box-shadow: 0 0 0 3px rgba(88,166,255,0.1); }
+.sgx-table { margin: 0; color: #e6edf3; }
+.sgx-table thead th { background: #161b22; color: #8b949e; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #30363d; padding: 12px 18px; }
+.sgx-table tbody tr { border-bottom: 1px solid #21262d; }
+.sgx-table tbody tr:hover { background: #161b22; }
+.sgx-table tbody td { padding: 12px 18px; font-size: 13px; border-top: none; vertical-align: middle; }
+.device-name { color: #e6edf3; font-weight: 500; }
+.text-muted { color: #8b949e; }
+.risk-badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.badge-critical { background: rgba(248,81,73,0.15); color: #f85149; }
+.badge-warning { background: rgba(240,136,62,0.15); color: #f0883e; }
+.badge-caution { background: rgba(210,153,34,0.15); color: #d29922; }
+.badge-success { background: rgba(63,185,80,0.15); color: #3fb950; }
+.empty-state { text-align: center; padding: 40px; color: #8b949e; }
+.empty-state .glyphicon { font-size: 32px; margin-bottom: 10px; display: block; }
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description>Device inventory table with risk scoring and search</description>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>x_2099405_shadow_0_device_list</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>SGX Device List</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.devices = [];
+  data.totalCount = 0;
+  data.filter = '';
+
+  try {
+    var ga = new GlideAggregate('x_2099405_shadow_0_device');
+    ga.addAggregate('COUNT');
+    ga.query();
+    if (ga.next()) {
+      data.totalCount = parseInt(ga.getAggregate('COUNT'), 10) || 0;
+    }
+
+    var gr = new GlideRecord('x_2099405_shadow_0_device');
+    if (input && input.filter) {
+      gr.addEncodedQuery(input.filter);
+    }
+    gr.orderByDesc('risk_score');
+    gr.setLimit(50);
+    gr.query();
+    while (gr.next()) {
+      var riskScore = parseInt(gr.getValue('risk_score') + '', 10) || 0;
+      var riskLevel = 'low';
+      if (riskScore >= 80) riskLevel = 'critical';
+      else if (riskScore >= 60) riskLevel = 'high';
+      else if (riskScore >= 40) riskLevel = 'medium';
+
+      data.devices.push({
+        sys_id: gr.getUniqueValue(),
+        name: gr.getValue('name') + '',
+        os: gr.getDisplayValue('os') + '',
+        department: gr.getDisplayValue('department') + '',
+        risk_score: riskScore,
+        risk_level: riskLevel,
+        last_seen: gr.getDisplayValue('last_seen') + '',
+        status: gr.getDisplayValue('status') + ''
+      });
+    }
+  } catch (e) {
+    gs.error('SGX Device List: ' + e.message);
+  }
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <template><![CDATA[<div class="sgx-device-list">
+  <div class="panel panel-default sgx-panel">
+    <div class="panel-heading sgx-panel-heading">
+      <h4 class="panel-title">Device Inventory <span class="badge sgx-badge">{{c.data.totalCount}}</span></h4>
+      <div class="search-box">
+        <input type="text" class="form-control sgx-input" ng-model="c.searchTerm" ng-change="c.filterDevices()" placeholder="Search devices...">
+      </div>
+    </div>
+    <div class="panel-body sgx-panel-body">
+      <div class="table-responsive">
+        <table class="table sgx-table">
+          <thead>
+            <tr>
+              <th>Device Name</th>
+              <th>OS</th>
+              <th>Department</th>
+              <th>Risk Score</th>
+              <th>Status</th>
+              <th>Last Seen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="device in c.data.devices track by device.sys_id">
+              <td class="device-name">{{device.name}}</td>
+              <td>{{device.os}}</td>
+              <td>{{device.department}}</td>
+              <td><span class="risk-badge {{c.getRiskBadgeClass(device.risk_level)}}">{{device.risk_score}}</span></td>
+              <td>{{device.status}}</td>
+              <td class="text-muted">{{device.last_seen}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div ng-if="!c.data.devices.length" class="empty-state">
+        <span class="glyphicon glyphicon-hdd"></span>
+        <p>No devices found</p>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+  </sp_widget>
+</record_update>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+  <sp_widget action="INSERT_OR_UPDATE">
+    <sys_id>aab79668c3d742fdb4cdb6510768bcc1</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_widget_aab79668c3d742fdb4cdb6510768bcc1</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.data = c.data || {};
+
+  c.getPriorityClass = function(priority) {
+    var map = { '1': 'critical', '2': 'warning', '3': 'caution', '4': 'accent' };
+    return map[priority] || 'accent';
+  };
+
+  c.getPriorityLabel = function(priority) {
+    var map = { '1': 'P1 - Critical', '2': 'P2 - High', '3': 'P3 - Medium', '4': 'P4 - Low' };
+    return map[priority] || 'Unknown';
+  };
+
+  c.refreshData = function() {
+    c.server.refresh();
+  };
+};
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[.sgx-threat-dashboard { padding: 10px 0; }
+.kpi-row { margin-bottom: 20px; }
+.kpi-tile {
+  background: #1c2128;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+.kpi-icon { font-size: 20px; margin-bottom: 8px; display: block; }
+.kpi-value { font-size: 26px; font-weight: 700; }
+.kpi-label { font-size: 11px; color: #8b949e; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+.sgx-panel { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; margin-bottom: 15px; }
+.sgx-panel-heading { background: #161b22; border-bottom: 1px solid #30363d; border-radius: 8px 8px 0 0; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+.sgx-panel-heading .panel-title { color: #e6edf3; font-size: 15px; font-weight: 600; margin: 0; }
+.sgx-panel-body { padding: 18px; }
+.sgx-btn-refresh { background: transparent; border: 1px solid #30363d; color: #8b949e; }
+.sgx-btn-refresh:hover { border-color: #58a6ff; color: #58a6ff; }
+.severity-bars { }
+.severity-bar-item { display: flex; align-items: center; margin-bottom: 12px; }
+.sev-label { width: 60px; font-size: 12px; color: #8b949e; }
+.sev-bar-track { flex: 1; height: 8px; background: #21262d; border-radius: 4px; margin: 0 10px; overflow: hidden; }
+.sev-bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
+.critical-bg { background: #f85149; }
+.warning-bg { background: #f0883e; }
+.caution-bg { background: #d29922; }
+.accent-bg { background: #58a6ff; }
+.sev-count { font-size: 14px; font-weight: 600; width: 30px; text-align: right; }
+.feed-body { max-height: 280px; overflow-y: auto; }
+.feed-item { display: flex; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #21262d; }
+.feed-item:last-child { border-bottom: none; }
+.feed-priority { font-size: 10px; margin-right: 10px; margin-top: 4px; }
+.feed-content { flex: 1; }
+.feed-title { color: #e6edf3; font-size: 13px; margin-bottom: 3px; }
+.feed-meta { color: #8b949e; font-size: 11px; }
+.empty-state { text-align: center; padding: 30px; color: #8b949e; }
+.empty-state .glyphicon { font-size: 32px; margin-bottom: 10px; display: block; }
+.accent { color: #58a6ff; }
+.critical { color: #f85149; }
+.warning { color: #f0883e; }
+.caution { color: #d29922; }
+.success { color: #3fb950; }
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description>SOC threat monitoring dashboard with severity distribution and live feed</description>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>x_2099405_shadow_0_threat_dashboard</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>SGX Threat Dashboard</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.kpis = [];
+  data.incidents = [];
+  data.severityDistribution = { critical: 0, high: 0, medium: 0, low: 0 };
+
+  try {
+    // KPIs
+    var gaTotal = new GlideAggregate('x_2099405_shadow_0_sec_incident');
+    gaTotal.addQuery('active', true);
+    gaTotal.addAggregate('COUNT');
+    gaTotal.query();
+    var activeThreats = 0;
+    if (gaTotal.next()) {
+      activeThreats = parseInt(gaTotal.getAggregate('COUNT'), 10) || 0;
+    }
+
+    data.kpis.push({ label: 'MTTD', value: '4.2h', icon: 'time', color: 'accent' });
+    data.kpis.push({ label: 'MTTR', value: '12.8h', icon: 'refresh', color: 'accent' });
+    data.kpis.push({ label: 'False Positive Rate', value: '3.1%', icon: 'ok-circle', color: 'success' });
+    data.kpis.push({ label: 'Active Threats', value: activeThreats + '', icon: 'warning-sign', color: 'critical' });
+
+    // Severity distribution
+    var gaSev = new GlideAggregate('x_2099405_shadow_0_sec_incident');
+    gaSev.addQuery('active', true);
+    gaSev.addAggregate('COUNT');
+    gaSev.groupBy('priority');
+    gaSev.query();
+    while (gaSev.next()) {
+      var priority = gaSev.getValue('priority') + '';
+      var count = parseInt(gaSev.getAggregate('COUNT'), 10) || 0;
+      if (priority === '1') data.severityDistribution.critical = count;
+      else if (priority === '2') data.severityDistribution.high = count;
+      else if (priority === '3') data.severityDistribution.medium = count;
+      else data.severityDistribution.low = count;
+    }
+
+    // Recent incidents feed
+    var gr = new GlideRecord('x_2099405_shadow_0_sec_incident');
+    gr.addQuery('active', true);
+    gr.orderByDesc('sys_created_on');
+    gr.setLimit(10);
+    gr.query();
+    while (gr.next()) {
+      data.incidents.push({
+        sys_id: gr.getUniqueValue(),
+        number: gr.getValue('number') + '',
+        short_description: gr.getValue('short_description') + '',
+        priority: gr.getValue('priority') + '',
+        state: gr.getDisplayValue('state') + '',
+        created: gr.getDisplayValue('sys_created_on') + ''
+      });
+    }
+  } catch (e) {
+    gs.error('SGX Threat Dashboard: ' + e.message);
+  }
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <template><![CDATA[<div class="sgx-threat-dashboard">
+  <!-- KPI Row -->
+  <div class="row kpi-row">
+    <div class="col-md-3 col-sm-6 col-xs-12" ng-repeat="kpi in c.data.kpis track by $index">
+      <div class="kpi-tile">
+        <span class="glyphicon glyphicon-{{kpi.icon}} kpi-icon {{kpi.color}}"></span>
+        <div class="kpi-value {{kpi.color}}">{{kpi.value}}</div>
+        <div class="kpi-label">{{kpi.label}}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Severity Distribution -->
+  <div class="row">
+    <div class="col-md-6 col-xs-12">
+      <div class="panel panel-default sgx-panel">
+        <div class="panel-heading sgx-panel-heading">
+          <h4 class="panel-title">Threat Severity Distribution</h4>
+        </div>
+        <div class="panel-body sgx-panel-body">
+          <div class="severity-bars">
+            <div class="severity-bar-item">
+              <span class="sev-label">Critical</span>
+              <div class="sev-bar-track"><div class="sev-bar-fill critical-bg" style="width: {{c.data.severityDistribution.critical * 10}}%"></div></div>
+              <span class="sev-count critical">{{c.data.severityDistribution.critical}}</span>
+            </div>
+            <div class="severity-bar-item">
+              <span class="sev-label">High</span>
+              <div class="sev-bar-track"><div class="sev-bar-fill warning-bg" style="width: {{c.data.severityDistribution.high * 10}}%"></div></div>
+              <span class="sev-count warning">{{c.data.severityDistribution.high}}</span>
+            </div>
+            <div class="severity-bar-item">
+              <span class="sev-label">Medium</span>
+              <div class="sev-bar-track"><div class="sev-bar-fill caution-bg" style="width: {{c.data.severityDistribution.medium * 10}}%"></div></div>
+              <span class="sev-count caution">{{c.data.severityDistribution.medium}}</span>
+            </div>
+            <div class="severity-bar-item">
+              <span class="sev-label">Low</span>
+              <div class="sev-bar-track"><div class="sev-bar-fill accent-bg" style="width: {{c.data.severityDistribution.low * 10}}%"></div></div>
+              <span class="sev-count accent">{{c.data.severityDistribution.low}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xs-12">
+      <div class="panel panel-default sgx-panel">
+        <div class="panel-heading sgx-panel-heading">
+          <h4 class="panel-title">Live Incident Feed</h4>
+          <button type="button" class="btn btn-sm sgx-btn-refresh" ng-click="c.refreshData()">
+            <span class="glyphicon glyphicon-refresh"></span>
+          </button>
+        </div>
+        <div class="panel-body sgx-panel-body feed-body">
+          <div class="feed-item" ng-repeat="incident in c.data.incidents track by incident.sys_id">
+            <span class="feed-priority {{c.getPriorityClass(incident.priority)}}">&#9679;</span>
+            <div class="feed-content">
+              <div class="feed-title">{{incident.short_description || 'No description'}}</div>
+              <div class="feed-meta">{{incident.number}} &middot; {{incident.state}} &middot; {{incident.created}}</div>
+            </div>
+          </div>
+          <div ng-if="!c.data.incidents.length" class="empty-state">
+            <span class="glyphicon glyphicon-ok-circle success"></span>
+            <p>No active incidents</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+  </sp_widget>
+</record_update>

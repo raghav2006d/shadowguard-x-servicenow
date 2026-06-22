@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+  <sp_container action="INSERT_OR_UPDATE">
+    <sys_id>3d88b7d872974b2abb2b3749074c5ace</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_container_3d88b7d872974b2abb2b3749074c5ace</sys_update_name>
+    <background_color/>
+    <background_image/>
+    <background_style>default</background_style>
+    <bootstrap_alt>false</bootstrap_alt>
+    <class_name/>
+    <container_class_name>container</container_class_name>
+    <name>AI Agent Console</name>
+    <order>1</order>
+    <semantic_tag/>
+    <sp_page id="sgx_ai_agents">5fe55409166b4ad88762eab545e9f022</sp_page>
+    <subheader>false</subheader>
+    <title/>
+    <width>container</width>
+  </sp_container>
+</record_update>

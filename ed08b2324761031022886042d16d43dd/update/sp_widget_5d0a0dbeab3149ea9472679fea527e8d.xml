@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+  <sp_widget action="INSERT_OR_UPDATE">
+    <sys_id>5d0a0dbeab3149ea9472679fea527e8d</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_widget_5d0a0dbeab3149ea9472679fea527e8d</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.data = c.data || {};
+  c.activeFilter = 'all';
+
+  c.filterByStatus = function(status) {
+    c.activeFilter = status;
+    var query = status === 'all' ? '' : 'state=' + status;
+    c.server.get({ filter: query }).then(function(r) {
+      c.data.incidents = r.data.incidents;
+    });
+  };
+
+  c.getPriorityClass = function(priority) {
+    var map = { '1': 'priority-p1', '2': 'priority-p2', '3': 'priority-p3', '4': 'priority-p4' };
+    return map[priority] || 'priority-p4';
+  };
+
+  c.getPriorityLabel = function(priority) {
+    var map = { '1': 'P1', '2': 'P2', '3': 'P3', '4': 'P4' };
+    return map[priority] || 'P4';
+  };
+};
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[.sgx-incidents { padding: 10px 0; }
+.sgx-panel { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; }
+.sgx-panel-heading { background: #161b22; border-bottom: 1px solid #30363d; border-radius: 8px 8px 0 0; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.sgx-panel-heading .panel-title { color: #e6edf3; font-size: 15px; font-weight: 600; margin: 0; }
+.sgx-panel-body { padding: 0; }
+.filter-tabs { display: flex; gap: 4px; }
+.sgx-filter-btn { background: transparent; border: 1px solid #30363d; color: #8b949e; border-radius: 6px; font-size: 12px; padding: 4px 12px; }
+.sgx-filter-btn:hover { border-color: #58a6ff; color: #e6edf3; }
+.sgx-filter-btn.active { background: #58a6ff; color: #0d1117; border-color: #58a6ff; }
+.sgx-table { margin: 0; color: #e6edf3; }
+.sgx-table thead th { background: #161b22; color: #8b949e; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #30363d; padding: 12px 18px; }
+.sgx-table tbody tr { border-bottom: 1px solid #21262d; }
+.sgx-table tbody tr:hover { background: #161b22; }
+.sgx-table tbody td { padding: 12px 18px; font-size: 13px; border-top: none; vertical-align: middle; }
+.inc-number { color: #58a6ff; font-weight: 500; }
+.priority-badge { padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+.priority-p1 { background: rgba(248,81,73,0.2); color: #f85149; }
+.priority-p2 { background: rgba(240,136,62,0.2); color: #f0883e; }
+.priority-p3 { background: rgba(210,153,34,0.2); color: #d29922; }
+.priority-p4 { background: rgba(88,166,255,0.2); color: #58a6ff; }
+.state-badge { color: #8b949e; font-size: 12px; }
+.text-muted { color: #8b949e; }
+.empty-state { text-align: center; padding: 40px; color: #8b949e; }
+.empty-state .glyphicon { font-size: 32px; margin-bottom: 10px; display: block; }
+.success { color: #3fb950; }
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description>Security incident management with priority and status filtering</description>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>x_2099405_shadow_0_incidents</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>SGX Security Incidents</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.incidents = [];
+  data.totalCount = 0;
+  data.statusCounts = { open: 0, investigating: 0, escalated: 0, mitigated: 0, closed: 0 };
+
+  try {
+    var gr = new GlideRecord('x_2099405_shadow_0_sec_incident');
+    if (input && input.filter) {
+      gr.addEncodedQuery(input.filter);
+    }
+    gr.orderByDesc('priority');
+    gr.orderByDesc('sys_created_on');
+    gr.setLimit(50);
+    gr.query();
+    data.totalCount = gr.getRowCount();
+    while (gr.next()) {
+      data.incidents.push({
+        sys_id: gr.getUniqueValue(),
+        number: gr.getValue('number') + '',
+        short_description: gr.getValue('short_description') + '',
+        priority: gr.getValue('priority') + '',
+        state: gr.getDisplayValue('state') + '',
+        assigned_to: gr.getDisplayValue('assigned_to') + '',
+        created: gr.getDisplayValue('sys_created_on') + '',
+        sla_due: gr.getDisplayValue('due_date') + ''
+      });
+    }
+
+    // Status counts
+    var states = ['open', 'investigating', 'escalated', 'mitigated', 'closed'];
+    for (var i = 0; i < states.length; i++) {
+      var gaState = new GlideAggregate('x_2099405_shadow_0_sec_incident');
+      gaState.addQuery('state', states[i]);
+      gaState.addAggregate('COUNT');
+      gaState.query();
+      if (gaState.next()) {
+        data.statusCounts[states[i]] = parseInt(gaState.getAggregate('COUNT'), 10) || 0;
+      }
+    }
+  } catch (e) {
+    gs.error('SGX Incidents: ' + e.message);
+  }
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <template><![CDATA[<div class="sgx-incidents">
+  <div class="panel panel-default sgx-panel">
+    <div class="panel-heading sgx-panel-heading">
+      <h4 class="panel-title">Security Incidents</h4>
+      <div class="filter-tabs">
+        <button type="button" class="btn btn-sm sgx-filter-btn" ng-class="{'active': c.activeFilter === 'all'}" ng-click="c.filterByStatus('all')">All</button>
+        <button type="button" class="btn btn-sm sgx-filter-btn" ng-class="{'active': c.activeFilter === 'open'}" ng-click="c.filterByStatus('open')">Open</button>
+        <button type="button" class="btn btn-sm sgx-filter-btn" ng-class="{'active': c.activeFilter === 'investigating'}" ng-click="c.filterByStatus('investigating')">Investigating</button>
+        <button type="button" class="btn btn-sm sgx-filter-btn" ng-class="{'active': c.activeFilter === 'escalated'}" ng-click="c.filterByStatus('escalated')">Escalated</button>
+        <button type="button" class="btn btn-sm sgx-filter-btn" ng-class="{'active': c.activeFilter === 'mitigated'}" ng-click="c.filterByStatus('mitigated')">Mitigated</button>
+      </div>
+    </div>
+    <div class="panel-body sgx-panel-body">
+      <div class="table-responsive">
+        <table class="table sgx-table">
+          <thead>
+            <tr>
+              <th>Priority</th>
+              <th>Number</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Assigned To</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="inc in c.data.incidents track by inc.sys_id">
+              <td><span class="priority-badge {{c.getPriorityClass(inc.priority)}}">{{c.getPriorityLabel(inc.priority)}}</span></td>
+              <td class="inc-number">{{inc.number}}</td>
+              <td>{{inc.short_description}}</td>
+              <td><span class="state-badge">{{inc.state}}</span></td>
+              <td>{{inc.assigned_to}}</td>
+              <td class="text-muted">{{inc.created}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div ng-if="!c.data.incidents.length" class="empty-state">
+        <span class="glyphicon glyphicon-ok-circle success"></span>
+        <p>No incidents match the current filter</p>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+  </sp_widget>
+</record_update>

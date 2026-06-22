@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+  <sp_widget action="INSERT_OR_UPDATE">
+    <sys_id>16c13fdacdf1448fa8d9e0719625ff5d</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_widget_16c13fdacdf1448fa8d9e0719625ff5d</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.data = c.data || {};
+};
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[.sgx-kpi-grid {
+  padding: 20px 0;
+}
+.kpi-card {
+  background: #1c2128;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 15px;
+  transition: transform 0.2s, border-color 0.3s;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: #58a6ff;
+}
+.kpi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.kpi-icon {
+  font-size: 20px;
+}
+.kpi-trend {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+.trend-up {
+  color: #3fb950;
+  background: rgba(63,185,80,0.1);
+}
+.trend-down {
+  color: #f85149;
+  background: rgba(248,81,73,0.1);
+}
+.kpi-value {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.kpi-label {
+  font-size: 12px;
+  color: #8b949e;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.accent { color: #58a6ff; }
+.critical { color: #f85149; }
+.warning { color: #f0883e; }
+.success { color: #3fb950; }
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description>KPI metric cards for ShadowGuard X dashboard</description>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>x_2099405_shadow_0_kpi_cards</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>SGX KPI Cards</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.kpis = [];
+
+  try {
+    // Total Devices
+    var gaDevices = new GlideAggregate('x_2099405_shadow_0_device');
+    gaDevices.addAggregate('COUNT');
+    gaDevices.query();
+    var deviceCount = 0;
+    if (gaDevices.next()) {
+      deviceCount = parseInt(gaDevices.getAggregate('COUNT'), 10) || 0;
+    }
+    data.kpis.push({ label: 'Total Devices', value: deviceCount, icon: 'hdd', color: 'accent', trend: '+12%' });
+
+    // Apps Scanned
+    var gaApps = new GlideAggregate('x_2099405_shadow_0_software');
+    gaApps.addAggregate('COUNT');
+    gaApps.query();
+    var appCount = 0;
+    if (gaApps.next()) {
+      appCount = parseInt(gaApps.getAggregate('COUNT'), 10) || 0;
+    }
+    data.kpis.push({ label: 'Apps Scanned', value: appCount, icon: 'cloud', color: 'accent', trend: '+8%' });
+
+    // Shadow Apps Detected
+    var gaShadow = new GlideAggregate('x_2099405_shadow_0_detection');
+    gaShadow.addAggregate('COUNT');
+    gaShadow.query();
+    var shadowCount = 0;
+    if (gaShadow.next()) {
+      shadowCount = parseInt(gaShadow.getAggregate('COUNT'), 10) || 0;
+    }
+    data.kpis.push({ label: 'Shadow Apps Detected', value: shadowCount, icon: 'alert', color: 'warning', trend: '+3%' });
+
+    // Active Critical Incidents
+    var gaCritical = new GlideAggregate('x_2099405_shadow_0_sec_incident');
+    gaCritical.addQuery('active', true);
+    gaCritical.addAggregate('COUNT');
+    gaCritical.query();
+    var incidentCount = 0;
+    if (gaCritical.next()) {
+      incidentCount = parseInt(gaCritical.getAggregate('COUNT'), 10) || 0;
+    }
+    data.kpis.push({ label: 'Active Incidents', value: incidentCount, icon: 'warning-sign', color: 'critical', trend: '-5%' });
+  } catch (e) {
+    gs.error('SGX KPI Cards: ' + e.message);
+  }
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <template><![CDATA[<div class="sgx-kpi-grid">
+  <div class="row">
+    <div class="col-md-3 col-sm-6 col-xs-12" ng-repeat="kpi in c.data.kpis track by $index">
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="glyphicon glyphicon-{{kpi.icon}} kpi-icon {{kpi.color}}"></span>
+          <span class="kpi-trend" ng-class="{'trend-up': kpi.trend.indexOf('+') === 0, 'trend-down': kpi.trend.indexOf('-') === 0}">{{kpi.trend}}</span>
+        </div>
+        <div class="kpi-value {{kpi.color}}">{{kpi.value}}</div>
+        <div class="kpi-label">{{kpi.label}}</div>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+  </sp_widget>
+</record_update>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+  <sp_widget action="INSERT_OR_UPDATE">
+    <sys_id>11e7aec6e8394f09b8bf6c4d8e3889c6</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_widget_11e7aec6e8394f09b8bf6c4d8e3889c6</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function() { var c = this; c.data = c.data || {}; c.getStatusClass = function(status) { return status === 'active' ? 'status-active' : 'status-idle'; }; };
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[.sgx-ai-agents { padding: 10px 0; }
+.section-title { color: #e6edf3; font-size: 22px; font-weight: 600; margin-bottom: 20px; }
+.agent-card { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 18px; margin-bottom: 15px; }
+.agent-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.agent-icon { font-size: 20px; }
+.agent-status { font-size: 11px; padding: 2px 10px; border-radius: 10px; font-weight: 600; }
+.status-active { background: rgba(63,185,80,0.15); color: #3fb950; }
+.status-idle { background: rgba(139,148,158,0.15); color: #8b949e; }
+.agent-name { color: #e6edf3; font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+.agent-task, .agent-conf, .agent-last { color: #8b949e; font-size: 12px; margin-bottom: 6px; }
+.agent-task strong, .agent-last strong { color: #e6edf3; }
+.sgx-panel { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; }
+.sgx-panel-heading { background: #161b22; border-bottom: 1px solid #30363d; border-radius: 8px 8px 0 0; padding: 14px 18px; }
+.sgx-panel-heading .panel-title { color: #e6edf3; font-size: 15px; font-weight: 600; margin: 0; }
+.sgx-panel-body { padding: 18px; }
+.log-item { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #21262d; font-size: 12px; align-items: center; }
+.log-item:last-child { border-bottom: none; }
+.log-agent { color: #58a6ff; font-weight: 600; min-width: 120px; }
+.log-action { color: #e6edf3; flex: 1; }
+.log-result { color: #8b949e; min-width: 80px; }
+.log-time { color: #484f58; min-width: 120px; }
+.accent { color: #58a6ff; }
+.empty-state { text-align: center; padding: 20px; color: #8b949e; }
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description>Multi-agent AI console showing agent status and activity</description>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>x_2099405_shadow_0_ai_agents</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>SGX AI Agent Console</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.agents = [
+    { name: 'Detection Agent', status: 'active', task: 'Scanning network traffic for anomalies', confidence: 94, lastAction: 'Flagged suspicious outbound connection to unknown IP', icon: 'eye-open' },
+    { name: 'Risk Intelligence Agent', status: 'active', task: 'Correlating threat feeds with internal telemetry', confidence: 88, lastAction: 'Updated risk score for 3 shadow applications', icon: 'flash' },
+    { name: 'Compliance Agent', status: 'idle', task: 'Awaiting next scheduled policy scan', confidence: 91, lastAction: 'Completed SOC 2 control verification', icon: 'check' },
+    { name: 'Remediation Agent', status: 'active', task: 'Executing automated response playbook', confidence: 86, lastAction: 'Quarantined compromised endpoint ENGW-0412', icon: 'wrench' }
+  ];
+  data.recentLogs = [];
+
+  try {
+    var gr = new GlideRecord('x_2099405_shadow_0_agent_log');
+    gr.orderByDesc('sys_created_on');
+    gr.setLimit(10);
+    gr.query();
+    while (gr.next()) {
+      data.recentLogs.push({
+        sys_id: gr.getUniqueValue(),
+        agent: gr.getDisplayValue('agent_type') + '',
+        action: gr.getValue('action') + '',
+        result: gr.getDisplayValue('result') + '',
+        created: gr.getDisplayValue('sys_created_on') + ''
+      });
+    }
+  } catch (e) {
+    gs.error('SGX AI Agents: ' + e.message);
+  }
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <template><![CDATA[<div class="sgx-ai-agents">
+  <h3 class="section-title">AI Agent Console</h3>
+  <div class="row">
+    <div class="col-md-3 col-sm-6 col-xs-12" ng-repeat="agent in c.data.agents track by $index">
+      <div class="agent-card">
+        <div class="agent-header">
+          <span class="glyphicon glyphicon-{{agent.icon}} agent-icon accent"></span>
+          <span class="agent-status {{c.getStatusClass(agent.status)}}">{{agent.status}}</span>
+        </div>
+        <h4 class="agent-name">{{agent.name}}</h4>
+        <div class="agent-task"><strong>Current:</strong> {{agent.task}}</div>
+        <div class="agent-conf">Confidence: <span class="accent">{{agent.confidence}}%</span></div>
+        <div class="agent-last"><strong>Last:</strong> {{agent.lastAction}}</div>
+      </div>
+    </div>
+  </div>
+  <div class="panel panel-default sgx-panel">
+    <div class="panel-heading sgx-panel-heading"><h4 class="panel-title">Agent Activity Log</h4></div>
+    <div class="panel-body sgx-panel-body">
+      <div class="log-item" ng-repeat="log in c.data.recentLogs track by log.sys_id">
+        <span class="log-agent">{{log.agent}}</span>
+        <span class="log-action">{{log.action}}</span>
+        <span class="log-result">{{log.result}}</span>
+        <span class="log-time">{{log.created}}</span>
+      </div>
+      <div ng-if="!c.data.recentLogs.length" class="empty-state"><p>No agent activity recorded yet</p></div>
+    </div>
+  </div>
+</div>
+]]></template>
+  </sp_widget>
+</record_update>

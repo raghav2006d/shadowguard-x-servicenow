@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_theme">
+  <sp_theme action="INSERT_OR_UPDATE">
+    <sys_id>fcae7146cf964abb90b0a8c126a05e1a</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_theme_fcae7146cf964abb90b0a8c126a05e1a</sys_update_name>
+    <css_variables>
+    // ShadowGuard X - Dark Cybersecurity Theme
+    // Background colors
+    $brand-primary:         #58a6ff !default;
+    $brand-primary-dark:    #1f6feb !default;
+    $brand-success:         #3fb950 !default;
+    $brand-warning:         #f0883e !default;
+    $brand-danger:          #f85149 !default;
+    $brand-info:            #58a6ff !default;
+
+    $body-bg:               #0d1117 !default;
+    $text-color:            #e6edf3 !default;
+    $link-color:            #58a6ff !default;
+    $link-hover-color:      #79b8ff !default;
+
+    $background-primary:    #1c2128 !default;
+    $background-secondary:  #161b22 !default;
+    $background-tertiary:   #21262d !default;
+    $sp-page-bg:            #0d1117 !default;
+
+    $border-primary:        #484f58 !default;
+    $border-secondary:      #30363d !default;
+    $border-tertiary:       #30363d !default;
+
+    $text-secondary:        #8b949e !default;
+    $text-muted:            #8b949e !default;
+    $btn-primary-color:     #0d1117 !default;
+
+    $panel-bg:              #1c2128 !default;
+    $panel-default-border:  #30363d !default;
+    $panel-default-heading-bg: #161b22 !default;
+    $panel-default-text:    #e6edf3 !default;
+
+    $input-bg:              #0d1117 !default;
+    $input-color:           #e6edf3 !default;
+    $input-border:          #30363d !default;
+    $input-border-focus:    #58a6ff !default;
+
+    $sp-form-field--background-color: #0d1117 !default;
+
+    $table-bg:              transparent !default;
+    $table-border-color:    #21262d !default;
+
+    // Navbar alignment for dark theme
+    $navbar-inverse-bg:                  #0d1117 !default;
+    $navbar-inverse-border:              #30363d !default;
+    $navbar-inverse-link-color:          #e6edf3 !default;
+    $navbar-inverse-link-hover-color:    #58a6ff !default;
+    $navbar-inverse-link-active-color:   #58a6ff !default;
+    $navbar-inverse-brand-color:         #e6edf3 !default;
+    $navbar-inverse-toggle-icon-bar-bg:  #e6edf3 !default;
+    $navbar-inverse-toggle-border-color: #30363d !default;
+
+    $navbar-default-bg:     #0d1117 !default;
+    $navbar-default-border: #30363d !default;
+    $navbar-default-link-color: #e6edf3 !default;
+    $navbar-default-link-hover-color: #58a6ff !default;
+    $navbar-default-brand-color: #e6edf3 !default;
+
+    // Dropdown menus
+    $dropdown-bg:           #1c2128 !default;
+    $dropdown-border:       #30363d !default;
+    $dropdown-link-color:   #e6edf3 !default;
+    $dropdown-link-hover-color: #e6edf3 !default;
+    $dropdown-link-hover-bg: #161b22 !default;
+    $dropdown-divider-bg:   #30363d !default;
+  </css_variables>
+    <footer/>
+    <footer_fixed>true</footer_fixed>
+    <header>bb579c9756d741888935cd54ddc16a86</header>
+    <icon/>
+    <logo/>
+    <logo_alt_text/>
+    <matching_now_experience_theme/>
+    <name>ShadowGuard X Dark Theme</name>
+    <navbar_fixed>true</navbar_fixed>
+    <turn_off_scss_compilation>false</turn_off_scss_compilation>
+  </sp_theme>
+</record_update>

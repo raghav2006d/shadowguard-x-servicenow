@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+  <sp_widget action="INSERT_OR_UPDATE">
+    <sys_id>2ceee56b61454b2faddb62ae4c037ba9</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_widget_2ceee56b61454b2faddb62ae4c037ba9</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function() { var c = this; c.data = c.data || {}; c.getScoreClass = function(score) { if (score >= 90) return 'score-excellent'; if (score >= 80) return 'score-good'; if (score >= 70) return 'score-warning'; return 'score-critical'; }; };
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[.sgx-compliance { padding: 10px 0; }
+.framework-card { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 15px; }
+.fw-name { color: #8b949e; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.fw-score { font-size: 32px; font-weight: 700; margin-bottom: 4px; }
+.score-excellent { color: #3fb950; }
+.score-good { color: #58a6ff; }
+.score-warning { color: #f0883e; }
+.score-critical { color: #f85149; }
+.fw-trend { font-size: 12px; margin-bottom: 8px; }
+.trend-up { color: #3fb950; }
+.trend-down { color: #f85149; }
+.fw-status { font-size: 11px; padding: 3px 10px; border-radius: 10px; display: inline-block; }
+.status-ok { background: rgba(63,185,80,0.15); color: #3fb950; }
+.status-risk { background: rgba(248,81,73,0.15); color: #f85149; }
+.sgx-panel { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; margin-bottom: 15px; }
+.sgx-panel-heading { background: #161b22; border-bottom: 1px solid #30363d; border-radius: 8px 8px 0 0; padding: 14px 18px; }
+.sgx-panel-heading .panel-title { color: #e6edf3; font-size: 15px; font-weight: 600; margin: 0; }
+.sgx-panel-body { padding: 18px; }
+.sgx-badge-warn { background: #f0883e; color: #0d1117; }
+.violation-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #21262d; font-size: 13px; }
+.violation-item:last-child { border-bottom: none; }
+.v-severity { color: #f85149; font-weight: 600; min-width: 60px; }
+.v-desc { color: #e6edf3; flex: 1; }
+.v-fw { color: #8b949e; min-width: 80px; }
+.v-date { color: #484f58; font-size: 11px; min-width: 100px; }
+.empty-state { text-align: center; padding: 30px; color: #8b949e; }
+.empty-state .glyphicon { font-size: 32px; margin-bottom: 10px; display: block; }
+.success { color: #3fb950; }
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description>Compliance framework scores and policy violations</description>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>x_2099405_shadow_0_compliance</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>SGX Compliance Center</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.frameworks = [
+    { name: 'GDPR', score: 87, trend: '+2%', status: 'compliant' },
+    { name: 'HIPAA', score: 92, trend: '+1%', status: 'compliant' },
+    { name: 'SOC 2', score: 78, trend: '-3%', status: 'at_risk' },
+    { name: 'ISO 27001', score: 84, trend: '+5%', status: 'compliant' }
+  ];
+  data.violations = [];
+  data.totalViolations = 0;
+
+  try {
+    var ga = new GlideAggregate('x_2099405_shadow_0_violation');
+    ga.addQuery('active', true);
+    ga.addAggregate('COUNT');
+    ga.query();
+    if (ga.next()) {
+      data.totalViolations = parseInt(ga.getAggregate('COUNT'), 10) || 0;
+    }
+
+    var gr = new GlideRecord('x_2099405_shadow_0_violation');
+    gr.addQuery('active', true);
+    gr.orderByDesc('sys_created_on');
+    gr.setLimit(10);
+    gr.query();
+    while (gr.next()) {
+      data.violations.push({
+        sys_id: gr.getUniqueValue(),
+        description: gr.getValue('short_description') + '',
+        framework: gr.getDisplayValue('framework') + '',
+        severity: gr.getDisplayValue('severity') + '',
+        created: gr.getDisplayValue('sys_created_on') + ''
+      });
+    }
+  } catch (e) {
+    gs.error('SGX Compliance: ' + e.message);
+  }
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <template><![CDATA[<div class="sgx-compliance">
+  <div class="row">
+    <div class="col-md-3 col-sm-6 col-xs-12" ng-repeat="fw in c.data.frameworks track by $index">
+      <div class="framework-card">
+        <div class="fw-name">{{fw.name}}</div>
+        <div class="fw-score {{c.getScoreClass(fw.score)}}">{{fw.score}}%</div>
+        <div class="fw-trend" ng-class="{'trend-up': fw.trend.indexOf('+') === 0, 'trend-down': fw.trend.indexOf('-') === 0}">{{fw.trend}}</div>
+        <div class="fw-status" ng-class="{'status-ok': fw.status === 'compliant', 'status-risk': fw.status === 'at_risk'}">{{fw.status === 'compliant' ? 'Compliant' : 'At Risk'}}</div>
+      </div>
+    </div>
+  </div>
+  <div class="panel panel-default sgx-panel">
+    <div class="panel-heading sgx-panel-heading">
+      <h4 class="panel-title">Policy Violations <span class="badge sgx-badge-warn">{{c.data.totalViolations}}</span></h4>
+    </div>
+    <div class="panel-body sgx-panel-body">
+      <div class="violation-item" ng-repeat="v in c.data.violations track by v.sys_id">
+        <span class="v-severity">{{v.severity}}</span>
+        <span class="v-desc">{{v.description}}</span>
+        <span class="v-fw">{{v.framework}}</span>
+        <span class="v-date">{{v.created}}</span>
+      </div>
+      <div ng-if="!c.data.violations.length" class="empty-state"><span class="glyphicon glyphicon-ok-circle success"></span><p>No active violations</p></div>
+    </div>
+  </div>
+</div>
+]]></template>
+  </sp_widget>
+</record_update>

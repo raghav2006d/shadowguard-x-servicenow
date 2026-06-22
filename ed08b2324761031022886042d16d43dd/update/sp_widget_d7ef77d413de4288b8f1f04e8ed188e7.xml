@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+  <sp_widget action="INSERT_OR_UPDATE">
+    <sys_id>d7ef77d413de4288b8f1f04e8ed188e7</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_widget_d7ef77d413de4288b8f1f04e8ed188e7</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.data = c.data || {};
+  c.searchTerm = '';
+
+  c.filterApps = function() {
+    var query = '';
+    if (c.searchTerm) {
+      query = 'nameLIKE' + c.searchTerm + '^ORvendorLIKE' + c.searchTerm;
+    }
+    c.server.get({ filter: query }).then(function(r) {
+      c.data.apps = r.data.apps;
+    });
+  };
+
+  c.getStatusClass = function(status) {
+    if (status === 'Approved') return 'status-approved';
+    if (status === 'Denied') return 'status-denied';
+    if (status === 'Pending') return 'status-pending';
+    return 'status-default';
+  };
+
+  c.getRiskClass = function(level) {
+    var map = { critical: 'badge-critical', high: 'badge-warning', medium: 'badge-caution', low: 'badge-success' };
+    return map[level] || 'badge-default';
+  };
+};
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[.sgx-shadow-apps { padding: 10px 0; }
+.sgx-panel { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; }
+.sgx-panel-heading { background: #161b22; border-bottom: 1px solid #30363d; border-radius: 8px 8px 0 0; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+.sgx-panel-heading .panel-title { color: #e6edf3; font-size: 15px; font-weight: 600; margin: 0; }
+.sgx-panel-body { padding: 0; }
+.sgx-badge { background: #58a6ff; color: #0d1117; font-size: 11px; }
+.search-box { width: 250px; }
+.sgx-input { background: #0d1117; border: 1px solid #30363d; color: #e6edf3; border-radius: 6px; font-size: 13px; }
+.sgx-input:focus { border-color: #58a6ff; box-shadow: 0 0 0 3px rgba(88,166,255,0.1); }
+.sgx-table { margin: 0; color: #e6edf3; }
+.sgx-table thead th { background: #161b22; color: #8b949e; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #30363d; padding: 12px 18px; }
+.sgx-table tbody tr { border-bottom: 1px solid #21262d; }
+.sgx-table tbody tr:hover { background: #161b22; }
+.sgx-table tbody td { padding: 12px 18px; font-size: 13px; border-top: none; vertical-align: middle; }
+.row-critical { border-left: 3px solid #f85149; }
+.row-approved { border-left: 3px solid #3fb950; }
+.app-name { color: #e6edf3; font-weight: 500; }
+.text-muted { color: #8b949e; }
+.risk-badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.badge-critical { background: rgba(248,81,73,0.15); color: #f85149; }
+.badge-warning { background: rgba(240,136,62,0.15); color: #f0883e; }
+.badge-caution { background: rgba(210,153,34,0.15); color: #d29922; }
+.badge-success { background: rgba(63,185,80,0.15); color: #3fb950; }
+.status-badge { padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+.status-approved { background: rgba(63,185,80,0.15); color: #3fb950; }
+.status-denied { background: rgba(248,81,73,0.15); color: #f85149; }
+.status-pending { background: rgba(210,153,34,0.15); color: #d29922; }
+.status-default { background: rgba(139,148,158,0.15); color: #8b949e; }
+.empty-state { text-align: center; padding: 40px; color: #8b949e; }
+.empty-state .glyphicon { font-size: 32px; margin-bottom: 10px; display: block; }
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description>Shadow application registry with risk scoring and approval status</description>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>x_2099405_shadow_0_shadow_apps</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>SGX Shadow Apps Registry</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.apps = [];
+  data.totalCount = 0;
+
+  try {
+    var ga = new GlideAggregate('x_2099405_shadow_0_software');
+    ga.addAggregate('COUNT');
+    ga.query();
+    if (ga.next()) {
+      data.totalCount = parseInt(ga.getAggregate('COUNT'), 10) || 0;
+    }
+
+    var gr = new GlideRecord('x_2099405_shadow_0_software');
+    if (input && input.filter) {
+      gr.addEncodedQuery(input.filter);
+    }
+    gr.orderByDesc('risk_score');
+    gr.setLimit(50);
+    gr.query();
+    while (gr.next()) {
+      var riskScore = parseInt(gr.getValue('risk_score') + '', 10) || 0;
+      var riskLevel = 'low';
+      if (riskScore >= 80) riskLevel = 'critical';
+      else if (riskScore >= 60) riskLevel = 'high';
+      else if (riskScore >= 40) riskLevel = 'medium';
+
+      data.apps.push({
+        sys_id: gr.getUniqueValue(),
+        name: gr.getValue('name') + '',
+        vendor: gr.getValue('vendor') + '',
+        risk_score: riskScore,
+        risk_level: riskLevel,
+        approval_status: gr.getDisplayValue('approval_status') + '',
+        detected_on: gr.getDisplayValue('sys_created_on') + '',
+        category: gr.getDisplayValue('category') + ''
+      });
+    }
+  } catch (e) {
+    gs.error('SGX Shadow Apps: ' + e.message);
+  }
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <template><![CDATA[<div class="sgx-shadow-apps">
+  <div class="panel panel-default sgx-panel">
+    <div class="panel-heading sgx-panel-heading">
+      <h4 class="panel-title">Shadow App Registry <span class="badge sgx-badge">{{c.data.totalCount}}</span></h4>
+      <div class="search-box">
+        <input type="text" class="form-control sgx-input" ng-model="c.searchTerm" ng-change="c.filterApps()" placeholder="Search apps...">
+      </div>
+    </div>
+    <div class="panel-body sgx-panel-body">
+      <div class="table-responsive">
+        <table class="table sgx-table">
+          <thead>
+            <tr>
+              <th>App Name</th>
+              <th>Vendor</th>
+              <th>Category</th>
+              <th>Risk Score</th>
+              <th>Approval Status</th>
+              <th>Detected</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="app in c.data.apps track by app.sys_id" ng-class="{'row-critical': app.risk_level === 'critical', 'row-approved': app.approval_status === 'Approved'}">
+              <td class="app-name">{{app.name}}</td>
+              <td>{{app.vendor}}</td>
+              <td>{{app.category}}</td>
+              <td><span class="risk-badge {{c.getRiskClass(app.risk_level)}}">{{app.risk_score}}</span></td>
+              <td><span class="status-badge {{c.getStatusClass(app.approval_status)}}">{{app.approval_status}}</span></td>
+              <td class="text-muted">{{app.detected_on}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div ng-if="!c.data.apps.length" class="empty-state">
+        <span class="glyphicon glyphicon-cloud"></span>
+        <p>No shadow applications detected</p>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+  </sp_widget>
+</record_update>

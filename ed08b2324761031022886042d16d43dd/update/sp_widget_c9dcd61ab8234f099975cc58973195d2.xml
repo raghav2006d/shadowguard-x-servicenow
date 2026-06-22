@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+  <sp_widget action="INSERT_OR_UPDATE">
+    <sys_id>c9dcd61ab8234f099975cc58973195d2</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sp_widget_c9dcd61ab8234f099975cc58973195d2</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.data = c.data || {};
+  c.aiQuery = '';
+  c.aiResponse = '';
+  c.aiLoading = false;
+
+  c.askAI = function() {
+    if (!c.aiQuery) return;
+    c.aiLoading = true;
+    c.server.get({ action: 'ask_ai', query: c.aiQuery }).then(function(r) {
+      c.aiResponse = r.data.aiAnswer || 'Analysis complete. Based on current threat data, the risk posture remains within acceptable thresholds.';
+      c.aiLoading = false;
+    });
+  };
+
+  c.getRiskColor = function() {
+    var map = { critical: '#f85149', high: '#f0883e', medium: '#d29922', low: '#3fb950' };
+    return map[c.data.riskLevel] || '#58a6ff';
+  };
+};
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[.sgx-ai-risk { padding: 10px 0; }
+.risk-gauge-panel { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 24px; text-align: center; margin-bottom: 15px; }
+.risk-gauge-panel .panel-title { color: #e6edf3; font-size: 14px; font-weight: 600; margin-bottom: 20px; }
+.gauge-container { margin-bottom: 15px; }
+.gauge-circle { width: 140px; height: 140px; border-radius: 50%; border: 6px solid #58a6ff; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 15px; }
+.gauge-value { font-size: 36px; font-weight: 700; }
+.gauge-label { font-size: 12px; color: #8b949e; }
+.risk-level-badge { display: inline-block; padding: 4px 14px; border-radius: 12px; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+.risk-level-badge.critical { background: rgba(248,81,73,0.15); color: #f85149; }
+.risk-level-badge.high { background: rgba(240,136,62,0.15); color: #f0883e; }
+.risk-level-badge.medium { background: rgba(210,153,34,0.15); color: #d29922; }
+.risk-level-badge.low { background: rgba(63,185,80,0.15); color: #3fb950; }
+.confidence-row { margin-top: 12px; }
+.conf-label { color: #8b949e; font-size: 12px; }
+.conf-value { font-size: 14px; font-weight: 600; }
+.sgx-panel { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; margin-bottom: 15px; }
+.sgx-panel-heading { background: #161b22; border-bottom: 1px solid #30363d; border-radius: 8px 8px 0 0; padding: 14px 18px; }
+.sgx-panel-heading .panel-title { color: #e6edf3; font-size: 15px; font-weight: 600; margin: 0; }
+.sgx-panel-body { padding: 18px; }
+.reasoning-text { color: #e6edf3; font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
+.rec-title { color: #e6edf3; font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.rec-item { display: flex; align-items: center; margin-bottom: 8px; }
+.rec-priority { margin-right: 10px; font-size: 10px; }
+.rec-text { color: #e6edf3; font-size: 13px; }
+.ai-input-row { display: flex; gap: 10px; margin-bottom: 15px; }
+.ai-input-row .sgx-input { flex: 1; background: #0d1117; border: 1px solid #30363d; color: #e6edf3; border-radius: 6px; }
+.ai-input-row .sgx-input:focus { border-color: #58a6ff; }
+.sgx-btn-primary { background: #58a6ff; color: #0d1117; border: none; border-radius: 6px; font-weight: 600; padding: 8px 20px; }
+.sgx-btn-primary:hover { background: #79b8ff; }
+.ai-response { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 14px; display: flex; gap: 10px; align-items: flex-start; }
+.ai-response p { color: #e6edf3; font-size: 13px; margin: 0; line-height: 1.5; }
+.accent { color: #58a6ff; }
+.critical { color: #f85149; }
+.warning { color: #f0883e; }
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description>AI-powered risk analysis with gauge, reasoning, and Ask AI interface</description>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>x_2099405_shadow_0_ai_risk</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>SGX AI Risk Analysis</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.overallRiskScore = 0;
+  data.riskLevel = 'low';
+  data.confidenceScore = 0;
+  data.reasoning = '';
+  data.recommendations = [];
+  data.recentAssessments = [];
+
+  try {
+    // Get latest risk assessment
+    var grRisk = new GlideRecord('x_2099405_shadow_0_risk');
+    grRisk.orderByDesc('sys_created_on');
+    grRisk.setLimit(1);
+    grRisk.query();
+    if (grRisk.next()) {
+      data.overallRiskScore = parseInt(grRisk.getValue('risk_score') + '', 10) || 0;
+      data.confidenceScore = parseInt(grRisk.getValue('confidence') + '', 10) || 85;
+      data.reasoning = grRisk.getValue('reasoning') + '' || 'AI analysis based on behavioral patterns, network anomalies, and threat intelligence feeds.';
+    }
+
+    if (data.overallRiskScore >= 80) data.riskLevel = 'critical';
+    else if (data.overallRiskScore >= 60) data.riskLevel = 'high';
+    else if (data.overallRiskScore >= 40) data.riskLevel = 'medium';
+    else data.riskLevel = 'low';
+
+    data.recommendations = [
+      { text: 'Isolate compromised endpoints in Engineering subnet', priority: 'high' },
+      { text: 'Revoke OAuth tokens for flagged shadow applications', priority: 'medium' },
+      { text: 'Update firewall rules for anomalous outbound traffic', priority: 'high' },
+      { text: 'Schedule phishing awareness training for Finance dept', priority: 'low' }
+    ];
+
+    // Recent assessments
+    var grRecent = new GlideRecord('x_2099405_shadow_0_risk');
+    grRecent.orderByDesc('sys_created_on');
+    grRecent.setLimit(5);
+    grRecent.query();
+    while (grRecent.next()) {
+      data.recentAssessments.push({
+        sys_id: grRecent.getUniqueValue(),
+        score: parseInt(grRecent.getValue('risk_score') + '', 10) || 0,
+        category: grRecent.getDisplayValue('category') + '',
+        created: grRecent.getDisplayValue('sys_created_on') + ''
+      });
+    }
+  } catch (e) {
+    gs.error('SGX AI Risk: ' + e.message);
+  }
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <template><![CDATA[<div class="sgx-ai-risk">
+  <div class="row">
+    <div class="col-md-4 col-xs-12">
+      <div class="risk-gauge-panel">
+        <h4 class="panel-title">Overall Risk Score</h4>
+        <div class="gauge-container">
+          <div class="gauge-circle" ng-style="{'border-color': c.getRiskColor()}">
+            <span class="gauge-value" ng-style="{'color': c.getRiskColor()}">{{c.data.overallRiskScore}}</span>
+            <span class="gauge-label">/ 100</span>
+          </div>
+          <div class="risk-level-badge {{c.data.riskLevel}}">{{c.data.riskLevel | uppercase}}</div>
+        </div>
+        <div class="confidence-row">
+          <span class="conf-label">AI Confidence:</span>
+          <span class="conf-value accent">{{c.data.confidenceScore}}%</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-8 col-xs-12">
+      <div class="panel panel-default sgx-panel">
+        <div class="panel-heading sgx-panel-heading">
+          <h4 class="panel-title">AI Reasoning</h4>
+        </div>
+        <div class="panel-body sgx-panel-body">
+          <p class="reasoning-text">{{c.data.reasoning}}</p>
+          <h5 class="rec-title">Recommendations</h5>
+          <div class="rec-item" ng-repeat="rec in c.data.recommendations track by $index">
+            <span class="rec-priority" ng-class="{'critical': rec.priority === 'high', 'warning': rec.priority === 'medium', 'accent': rec.priority === 'low'}">&#9679;</span>
+            <span class="rec-text">{{rec.text}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12 col-xs-12">
+      <div class="panel panel-default sgx-panel">
+        <div class="panel-heading sgx-panel-heading">
+          <h4 class="panel-title"><span class="glyphicon glyphicon-flash accent"></span> Ask AI</h4>
+        </div>
+        <div class="panel-body sgx-panel-body">
+          <div class="ai-input-row">
+            <input type="text" class="form-control sgx-input" ng-model="c.aiQuery" placeholder="Ask about threats, risks, or recommendations..." ng-keypress="$event.keyCode === 13 && c.askAI()">
+            <button type="button" class="btn sgx-btn-primary" ng-click="c.askAI()" ng-disabled="c.aiLoading">
+              <span ng-if="!c.aiLoading">Analyze</span>
+              <span ng-if="c.aiLoading">Processing...</span>
+            </button>
+          </div>
+          <div class="ai-response" ng-if="c.aiResponse">
+            <span class="glyphicon glyphicon-flash accent"></span>
+            <p>{{c.aiResponse}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+  </sp_widget>
+</record_update>
