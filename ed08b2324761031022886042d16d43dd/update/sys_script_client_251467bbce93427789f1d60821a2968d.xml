@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_client">
+  <sys_script_client action="INSERT_OR_UPDATE">
+    <sys_id>251467bbce93427789f1d60821a2968d</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_script_client_251467bbce93427789f1d60821a2968d</sys_update_name>
+    <active>true</active>
+    <applies_extended>false</applies_extended>
+    <description>When a software is selected on the exception form, displays risk tier warnings and auto-fills vendor details via info message.</description>
+    <field>software</field>
+    <global>true</global>
+    <isolate_script>false</isolate_script>
+    <messages/>
+    <name>Software Selection Handler - Risk Warning &amp; Vendor Info</name>
+    <script><![CDATA[function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading) return;
+
+    // Clear previous messages when software changes
+    g_form.hideFieldMsg('software', true);
+
+    if (!newValue) {
+        return;
+    }
+
+    // Use g_form.getReference to retrieve the software record
+    g_form.getReference('software', function (softwareRecord) {
+        if (!softwareRecord || !softwareRecord.sys_id) {
+            return;
+        }
+
+        var riskTier = softwareRecord.risk_tier;
+        var approvalStatus = softwareRecord.approval_status;
+        var vendor = softwareRecord.vendor || 'Unknown';
+        var category = softwareRecord.category || 'Unknown';
+        var name = softwareRecord.name || 'Unknown';
+
+        // --- Risk Warning Logic ---
+        if (approvalStatus === 'banned') {
+            g_form.showFieldMsg(
+                'software',
+                'BLOCKED: "' +
+                    name +
+                    '" is banned by organizational policy. This exception request will require executive approval.',
+                'error'
+            );
+        } else if (riskTier === 'tier_4_critical') {
+            g_form.showFieldMsg(
+                'software',
+                'CRITICAL RISK: "' +
+                    name +
+                    '" is classified as Tier 4 (Critical). Significant security concerns exist. A detailed business justification is required.',
+                'error'
+            );
+        } else if (riskTier === 'tier_3_high') {
+            g_form.showFieldMsg(
+                'software',
+                'HIGH RISK: "' +
+                    name +
+                    '" is classified as Tier 3 (High). Security review is mandatory before approval.',
+                'error'
+            );
+        } else if (approvalStatus === 'approved') {
+            g_form.showFieldMsg(
+                'software',
+                '"' + name + '" is an approved application. Standard processing applies.',
+                'info'
+            );
+        }
+
+        // --- Auto-fill Vendor Details ---
+        var riskTierDisplay = riskTier ? riskTier.replace(/_/g, ' ').replace(/tier /i, 'Tier ') : 'N/A';
+        var categoryDisplay = category ? category.replace(/_/g, ' ') : 'N/A';
+        var vendorInfo =
+            'Vendor: ' + vendor + ' | Category: ' + categoryDisplay + ' | Risk Tier: ' + riskTierDisplay;
+        g_form.addInfoMessage(vendorInfo);
+    });
+}
+]]></script>
+    <table>x_2099405_shadow_0_exception</table>
+    <type>onChange</type>
+    <ui_type>10</ui_type>
+    <view/>
+  </sys_script_client>
+</record_update>

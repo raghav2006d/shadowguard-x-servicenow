@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_register">
+  <sysevent_register action="INSERT_OR_UPDATE">
+    <sys_id>ccbe7bf49ffe4652ad802f11d56e86f9</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sysevent_register_ccbe7bf49ffe4652ad802f11d56e86f9</sys_update_name>
+    <description>Fired when compliance violation is identified</description>
+    <event_name>x_2099405_shadow_0.comp_viol</event_name>
+    <fired_by>Business Rule: Compliance Violation Event Fire</fired_by>
+    <priority>50</priority>
+    <suffix>comp_viol</suffix>
+    <table>x_2099405_shadow_0_violation</table>
+  </sysevent_register>
+</record_update>

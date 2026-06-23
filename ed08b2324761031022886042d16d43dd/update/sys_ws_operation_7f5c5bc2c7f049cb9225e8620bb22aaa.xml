@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+  <sys_ws_operation action="INSERT_OR_UPDATE">
+    <sys_id>7f5c5bc2c7f049cb9225e8620bb22aaa</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_ws_operation_7f5c5bc2c7f049cb9225e8620bb22aaa</sys_update_name>
+    <active>true</active>
+    <consumes>application/json</consumes>
+    <consumes_customized>false</consumes_customized>
+    <default_operation_uri>/api/x_2099405_shadow_0/shadowguard_api/agents/status</default_operation_uri>
+    <enforce_acl>cf9d01d3e73003009d6247e603f6a990</enforce_acl>
+    <http_method>GET</http_method>
+    <name>AI Agent Status</name>
+    <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+    try {
+        var agentNames = [
+            'DetectionAgent',
+            'RiskIntelligenceAgent',
+            'ComplianceAgent',
+            'RemediationAgent'
+        ];
+
+        var agents = [];
+
+        // Calculate the timestamp for 24 hours ago
+        var now = new GlideDateTime();
+        var twentyFourHoursAgo = new GlideDateTime();
+        twentyFourHoursAgo.addSeconds(-86400);
+
+        for (var i = 0; i < agentNames.length; i++) {
+            var agentName = agentNames[i];
+
+            // Get last execution time
+            var lastExecGr = new GlideRecord('x_2099405_shadow_0_agent_log');
+            lastExecGr.addQuery('agent_name', agentName);
+            lastExecGr.orderByDesc('executed_at');
+            lastExecGr.setLimit(1);
+            lastExecGr.query();
+
+            var lastExecution = '';
+            if (lastExecGr.next()) {
+                lastExecution = lastExecGr.getValue('executed_at') || '';
+            }
+
+            // Get total actions in last 24 hours
+            var actionsGr = new GlideRecord('x_2099405_shadow_0_agent_log');
+            actionsGr.addQuery('agent_name', agentName);
+            actionsGr.addQuery('executed_at', '>=', twentyFourHoursAgo.toString());
+            actionsGr.query();
+
+            var totalActions24h = 0;
+            var successCount = 0;
+            var totalExecTime = 0;
+
+            while (actionsGr.next()) {
+                totalActions24h++;
+                var status = actionsGr.getValue('status');
+                if (status === 'success' || status === 'completed') {
+                    successCount++;
+                }
+                var execTime = parseInt(actionsGr.getValue('processing_time_ms') || '0', 10);
+                totalExecTime += execTime;
+            }
+
+            var successRate = totalActions24h > 0
+                ? Math.round((successCount / totalActions24h) * 100) / 100
+                : 0;
+
+            var avgExecTime = totalActions24h > 0
+                ? Math.round(totalExecTime / totalActions24h)
+                : 0;
+
+            agents.push({
+                name: agentName,
+                last_execution: lastExecution,
+                total_actions_24h: totalActions24h,
+                success_rate: successRate,
+                avg_execution_time_ms: avgExecTime
+            });
+        }
+
+        response.setStatus(200);
+        response.setBody({
+            agents: agents,
+            timestamp: now.toString(),
+            status: 'success'
+        });
+    } catch (e) {
+        gs.error('ShadowGuard API - Agent Status Error: ' + e.message);
+        response.setStatus(500);
+        response.setBody({
+            error: 'Internal server error',
+            message: e.message,
+            status: 'error'
+        });
+    }
+})(request, response);
+]]></operation_script>
+    <operation_uri>/api/x_2099405_shadow_0/v1/shadowguard_api/agents/status</operation_uri>
+    <produces>application/json</produces>
+    <produces_customized>false</produces_customized>
+    <relative_path>/agents/status</relative_path>
+    <request_example/>
+    <requires_acl_authorization>true</requires_acl_authorization>
+    <requires_authentication>true</requires_authentication>
+    <requires_snc_internal_role>true</requires_snc_internal_role>
+    <short_description>Returns health and performance metrics for all AI agents</short_description>
+    <sys_policy/>
+    <web_service_definition>d739a098a2d54e5fa42bc30df1c06c00</web_service_definition>
+    <web_service_version>d4487a56865f4e949608f4b9d4a6daba</web_service_version>
+  </sys_ws_operation>
+</record_update>

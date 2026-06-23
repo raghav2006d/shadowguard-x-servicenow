@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_client">
+  <sys_script_client action="INSERT_OR_UPDATE">
+    <sys_id>bae4210b24314b1db73e694e1eebb83d</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_script_client_bae4210b24314b1db73e694e1eebb83d</sys_update_name>
+    <active>true</active>
+    <applies_extended>false</applies_extended>
+    <description>Validates exception form on submit: business justification must be at least 50 characters, risk acceptance must be acknowledged, and confirms submission for high-risk software.</description>
+    <field/>
+    <global>true</global>
+    <isolate_script>false</isolate_script>
+    <messages/>
+    <name>Validate Exception Submit</name>
+    <script><![CDATA[function onSubmit() {
+    // Validate business justification length
+    var justification = g_form.getValue('business_justification');
+    if (!justification || justification.length < 50) {
+        g_form.showFieldMsg(
+            'business_justification',
+            'Business justification must be at least 50 characters. Please provide a detailed explanation.',
+            'error'
+        );
+        return false;
+    }
+
+    // Validate risk acceptance
+    var riskAcceptance = g_form.getValue('risk_acceptance');
+    if (riskAcceptance === 'false' || riskAcceptance === '') {
+        g_form.showFieldMsg(
+            'risk_acceptance',
+            'You must acknowledge and accept the risk before submitting this exception request.',
+            'warning'
+        );
+        return false;
+    }
+
+    // Confirm submission for high-risk software
+    var softwareDisplay = g_form.getDisplayValue('software');
+    if (softwareDisplay) {
+        // Check if the software field has a risk-related message (high/critical tier was selected)
+        // We use a confirmation dialog for any exception submission with selected software
+        var confirmed = confirm(
+            'You are submitting an exception request for "' +
+                softwareDisplay +
+                '". This will be reviewed by the security team. Do you want to proceed?'
+        );
+        if (!confirmed) {
+            return false;
+        }
+    }
+
+    return true;
+}
+]]></script>
+    <table>x_2099405_shadow_0_exception</table>
+    <type>onSubmit</type>
+    <ui_type>10</ui_type>
+    <view/>
+  </sys_script_client>
+</record_update>

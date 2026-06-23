@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+  <sys_ws_operation action="INSERT_OR_UPDATE">
+    <sys_id>4de17a662d3d4b47849873339ab09b34</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_ws_operation_4de17a662d3d4b47849873339ab09b34</sys_update_name>
+    <active>true</active>
+    <consumes>application/json</consumes>
+    <consumes_customized>false</consumes_customized>
+    <default_operation_uri>/api/x_2099405_shadow_0/shadowguard_api/dashboard/summary</default_operation_uri>
+    <enforce_acl>cf9d01d3e73003009d6247e603f6a990</enforce_acl>
+    <http_method>GET</http_method>
+    <name>Dashboard Summary</name>
+    <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+    try {
+        // Total detections
+        var detectionAgg = new GlideAggregate('x_2099405_shadow_0_detection');
+        detectionAgg.addAggregate('COUNT');
+        detectionAgg.query();
+        var totalDetections = 0;
+        if (detectionAgg.next()) {
+            totalDetections = parseInt(detectionAgg.getAggregate('COUNT') || '0', 10);
+        }
+
+        // Active incidents (not resolved/closed)
+        var incidentAgg = new GlideAggregate('x_2099405_shadow_0_sec_incident');
+        incidentAgg.addAggregate('COUNT');
+        incidentAgg.addQuery('active', true);
+        incidentAgg.query();
+        var activeIncidents = 0;
+        if (incidentAgg.next()) {
+            activeIncidents = parseInt(incidentAgg.getAggregate('COUNT') || '0', 10);
+        }
+
+        // Critical risks (severity = critical)
+        var riskAgg = new GlideAggregate('x_2099405_shadow_0_risk');
+        riskAgg.addAggregate('COUNT');
+        riskAgg.addQuery('severity', 'critical');
+        riskAgg.query();
+        var criticalRisks = 0;
+        if (riskAgg.next()) {
+            criticalRisks = parseInt(riskAgg.getAggregate('COUNT') || '0', 10);
+        }
+
+        // Compliance violations (active/open status)
+        var violationAgg = new GlideAggregate('x_2099405_shadow_0_violation');
+        violationAgg.addAggregate('COUNT');
+        violationAgg.addQuery('status', '!=', 'resolved');
+        violationAgg.query();
+        var complianceViolations = 0;
+        if (violationAgg.next()) {
+            complianceViolations = parseInt(violationAgg.getAggregate('COUNT') || '0', 10);
+        }
+
+        // Mean Time to Respond (MTTR) - average response_time_minutes from incidents
+        var mttrAgg = new GlideAggregate('x_2099405_shadow_0_sec_incident');
+        mttrAgg.addAggregate('AVG', 'response_time_minutes');
+        mttrAgg.addNotNullQuery('response_time_minutes');
+        mttrAgg.query();
+        var mttrMinutes = 0;
+        if (mttrAgg.next()) {
+            mttrMinutes = Math.round(parseFloat(mttrAgg.getAggregate('AVG', 'response_time_minutes') || '0'));
+        }
+
+        // Mean Time to Detect (MTTD) - avg processing time of detection agents
+        var mttdAgg = new GlideAggregate('x_2099405_shadow_0_agent_log');
+        mttdAgg.addAggregate('AVG', 'processing_time_ms');
+        mttdAgg.addQuery('agent_name', 'DetectionAgent');
+        mttdAgg.query();
+        var mttdMinutes = 0;
+        if (mttdAgg.next()) {
+            var avgMs = parseFloat(mttdAgg.getAggregate('AVG', 'processing_time_ms') || '0');
+            mttdMinutes = Math.round(avgMs / 60000);
+        }
+
+        // False positive rate - detections marked as false positive / total
+        var fpAgg = new GlideAggregate('x_2099405_shadow_0_detection');
+        fpAgg.addAggregate('COUNT');
+        fpAgg.addQuery('status', 'false_positive');
+        fpAgg.query();
+        var falsePositives = 0;
+        if (fpAgg.next()) {
+            falsePositives = parseInt(fpAgg.getAggregate('COUNT') || '0', 10);
+        }
+        var falsePositiveRate = totalDetections > 0
+            ? Math.round((falsePositives / totalDetections) * 10000) / 10000
+            : 0;
+
+        response.setStatus(200);
+        response.setBody({
+            total_detections: totalDetections,
+            active_incidents: activeIncidents,
+            critical_risks: criticalRisks,
+            compliance_violations: complianceViolations,
+            mttr_minutes: mttrMinutes,
+            mttd_minutes: mttdMinutes,
+            false_positive_rate: falsePositiveRate,
+            timestamp: new GlideDateTime().toString(),
+            status: 'success'
+        });
+    } catch (e) {
+        gs.error('ShadowGuard API - Dashboard Summary Error: ' + e.message);
+        response.setStatus(500);
+        response.setBody({
+            error: 'Internal server error',
+            message: e.message,
+            status: 'error'
+        });
+    }
+})(request, response);
+]]></operation_script>
+    <operation_uri>/api/x_2099405_shadow_0/v1/shadowguard_api/dashboard/summary</operation_uri>
+    <produces>application/json</produces>
+    <produces_customized>false</produces_customized>
+    <relative_path>/dashboard/summary</relative_path>
+    <request_example/>
+    <requires_acl_authorization>true</requires_acl_authorization>
+    <requires_authentication>true</requires_authentication>
+    <requires_snc_internal_role>true</requires_snc_internal_role>
+    <short_description>Returns key metrics for the executive security dashboard</short_description>
+    <sys_policy/>
+    <web_service_definition>d739a098a2d54e5fa42bc30df1c06c00</web_service_definition>
+    <web_service_version>d4487a56865f4e949608f4b9d4a6daba</web_service_version>
+  </sys_ws_operation>
+</record_update>

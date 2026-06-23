@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+  <sys_ws_operation action="INSERT_OR_UPDATE">
+    <sys_id>fddca6b4dfd3499cb4e496e928dceec8</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_ws_operation_fddca6b4dfd3499cb4e496e928dceec8</sys_update_name>
+    <active>true</active>
+    <consumes>application/json</consumes>
+    <consumes_customized>false</consumes_customized>
+    <default_operation_uri>/api/x_2099405_shadow_0/shadowguard_api/risk/assess</default_operation_uri>
+    <enforce_acl>cf9d01d3e73003009d6247e603f6a990</enforce_acl>
+    <http_method>POST</http_method>
+    <name>Risk Assessment</name>
+    <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+    try {
+        var body = request.body ? request.body.data : null;
+
+        if (!body) {
+            response.setStatus(400);
+            response.setBody({
+                error: 'Request body is required',
+                status: 'error'
+            });
+            return;
+        }
+
+        var appName = body.app_name;
+        var deviceId = body.device_id || '';
+        var userId = body.user_id || '';
+
+        if (!appName) {
+            response.setStatus(400);
+            response.setBody({
+                error: 'Missing required field: app_name',
+                status: 'error'
+            });
+            return;
+        }
+
+        // Look up the software by name
+        var softwareGr = new GlideRecord('x_2099405_shadow_0_software');
+        softwareGr.addQuery('name', appName);
+        softwareGr.setLimit(1);
+        softwareGr.query();
+
+        var softwareId = '';
+        if (softwareGr.next()) {
+            softwareId = softwareGr.getUniqueValue();
+        }
+
+        // Create a detection record for risk assessment
+        var detectionGr = new GlideRecord('x_2099405_shadow_0_detection');
+        detectionGr.initialize();
+        detectionGr.setValue('detection_type', 'api_scan');
+        detectionGr.setValue('detection_source', 'api');
+        detectionGr.setValue('status', 'new');
+        detectionGr.setValue('detected_at', new GlideDateTime().toString());
+
+        if (softwareId) {
+            detectionGr.setValue('software', softwareId);
+        }
+        if (deviceId) {
+            detectionGr.setValue('device', deviceId);
+        }
+        if (userId) {
+            detectionGr.setValue('user', userId);
+        }
+
+        var detectionId = detectionGr.insert();
+
+        if (!detectionId) {
+            response.setStatus(500);
+            response.setBody({
+                error: 'Failed to create detection record for risk assessment',
+                status: 'error'
+            });
+            return;
+        }
+
+        // Call RiskIntelligenceAgent to assess risk
+        var riskAgent = new x_2099405_shadow_0.RiskIntelligenceAgent();
+        var riskResult = riskAgent.assessRisk(detectionId);
+
+        if (!riskResult) {
+            response.setStatus(500);
+            response.setBody({
+                error: 'Risk assessment failed - no result returned',
+                detection_id: detectionId,
+                status: 'error'
+            });
+            return;
+        }
+
+        response.setStatus(200);
+        response.setBody({
+            risk_score: riskResult.compositeScore || 0,
+            severity: riskResult.severity || 'unknown',
+            confidence: riskResult.confidence || 0,
+            explanation: riskResult.explanation || '',
+            risk_factors: {
+                technical: riskResult.technicalScore || 0,
+                business: riskResult.businessScore || 0,
+                compliance: riskResult.complianceScore || 0,
+                anomaly: riskResult.anomalyScore || 0
+            },
+            detection_id: detectionId,
+            status: 'success'
+        });
+    } catch (e) {
+        gs.error('ShadowGuard API - Risk Assess Error: ' + e.message);
+        response.setStatus(500);
+        response.setBody({
+            error: 'Internal server error',
+            message: e.message,
+            status: 'error'
+        });
+    }
+})(request, response);
+]]></operation_script>
+    <operation_uri>/api/x_2099405_shadow_0/v1/shadowguard_api/risk/assess</operation_uri>
+    <produces>application/json</produces>
+    <produces_customized>false</produces_customized>
+    <relative_path>/risk/assess</relative_path>
+    <request_example>{"app_name": "Dropbox", "device_id": "abc123", "user_id": "def456"}</request_example>
+    <requires_acl_authorization>true</requires_acl_authorization>
+    <requires_authentication>true</requires_authentication>
+    <requires_snc_internal_role>true</requires_snc_internal_role>
+    <short_description>Performs an on-demand risk assessment for a given application</short_description>
+    <sys_policy/>
+    <web_service_definition>d739a098a2d54e5fa42bc30df1c06c00</web_service_definition>
+    <web_service_version>d4487a56865f4e949608f4b9d4a6daba</web_service_version>
+  </sys_ws_operation>
+</record_update>

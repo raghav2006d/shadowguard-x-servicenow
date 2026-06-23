@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+  <sys_ws_operation action="INSERT_OR_UPDATE">
+    <sys_id>1cd2edf1d1e0473e992177a999731dad</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_ws_operation_1cd2edf1d1e0473e992177a999731dad</sys_update_name>
+    <active>true</active>
+    <consumes>application/json</consumes>
+    <consumes_customized>false</consumes_customized>
+    <default_operation_uri>/api/x_2099405_shadow_0/shadowguard_api/events/ingest</default_operation_uri>
+    <enforce_acl>cf9d01d3e73003009d6247e603f6a990</enforce_acl>
+    <http_method>POST</http_method>
+    <name>Event Ingestion</name>
+    <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+    try {
+        var body = request.body ? request.body.data : null;
+
+        if (!body) {
+            response.setStatus(400);
+            response.setBody({
+                error: 'Request body is required',
+                status: 'error'
+            });
+            return;
+        }
+
+        var deviceId = body.device_id;
+        var eventType = body.event_type;
+        var appName = body.app_name;
+        var details = body.details || {};
+
+        // Validate required fields
+        var missingFields = [];
+        if (!deviceId) missingFields.push('device_id');
+        if (!eventType) missingFields.push('event_type');
+        if (!appName) missingFields.push('app_name');
+
+        if (missingFields.length > 0) {
+            response.setStatus(400);
+            response.setBody({
+                error: 'Missing required fields: ' + missingFields.join(', '),
+                status: 'error'
+            });
+            return;
+        }
+
+        // Validate that device exists
+        var deviceGr = new GlideRecord('x_2099405_shadow_0_device');
+        if (!deviceGr.get(deviceId)) {
+            response.setStatus(404);
+            response.setBody({
+                error: 'Device not found',
+                device_id: deviceId,
+                status: 'error'
+            });
+            return;
+        }
+
+        // Look up the software by name
+        var softwareId = '';
+        var softwareGr = new GlideRecord('x_2099405_shadow_0_software');
+        softwareGr.addQuery('name', appName);
+        softwareGr.setLimit(1);
+        softwareGr.query();
+        if (softwareGr.next()) {
+            softwareId = softwareGr.getUniqueValue();
+        }
+
+        // Create the detection record
+        var detectionGr = new GlideRecord('x_2099405_shadow_0_detection');
+        detectionGr.initialize();
+        detectionGr.setValue('device', deviceId);
+        detectionGr.setValue('detection_type', eventType);
+        detectionGr.setValue('detection_source', 'api');
+        detectionGr.setValue('status', 'new');
+        detectionGr.setValue('detected_at', new GlideDateTime().toString());
+        detectionGr.setValue('confidence', '80');
+
+        if (softwareId) {
+            detectionGr.setValue('software', softwareId);
+        }
+
+        // Store event details as raw event data
+        var rawEventData = JSON.stringify({
+            app_name: appName,
+            event_type: eventType,
+            device_id: deviceId,
+            details: details,
+            ingested_at: new GlideDateTime().toString()
+        });
+        detectionGr.setValue('raw_event_data', rawEventData);
+
+        // Get assigned user from device if available
+        var assignedUser = deviceGr.getValue('assigned_user');
+        if (assignedUser) {
+            detectionGr.setValue('user', assignedUser);
+        }
+
+        var detectionId = detectionGr.insert();
+
+        if (!detectionId) {
+            response.setStatus(500);
+            response.setBody({
+                error: 'Failed to create detection record',
+                status: 'error'
+            });
+            return;
+        }
+
+        // Trigger the agent orchestration pipeline
+        try {
+            var orchestrator = new x_2099405_shadow_0.AgentOrchestrator();
+            orchestrator.orchestrate(detectionId);
+        } catch (orchError) {
+            gs.warn('ShadowGuard API - Orchestration trigger warning: ' + orchError.message);
+        }
+
+        response.setStatus(201);
+        response.setBody({
+            detection_id: detectionId,
+            status: 'processing',
+            message: 'Event ingested successfully and processing pipeline triggered'
+        });
+    } catch (e) {
+        gs.error('ShadowGuard API - Event Ingest Error: ' + e.message);
+        response.setStatus(500);
+        response.setBody({
+            error: 'Internal server error',
+            message: e.message,
+            status: 'error'
+        });
+    }
+})(request, response);
+]]></operation_script>
+    <operation_uri>/api/x_2099405_shadow_0/v1/shadowguard_api/events/ingest</operation_uri>
+    <produces>application/json</produces>
+    <produces_customized>false</produces_customized>
+    <relative_path>/events/ingest</relative_path>
+    <request_example>{"device_id": "abc123", "event_type": "new_install", "app_name": "WeTransfer", "details": {"source": "agent_scan"}}</request_example>
+    <requires_acl_authorization>true</requires_acl_authorization>
+    <requires_authentication>true</requires_authentication>
+    <requires_snc_internal_role>true</requires_snc_internal_role>
+    <short_description>Ingests a security event and triggers the detection processing pipeline</short_description>
+    <sys_policy/>
+    <web_service_definition>d739a098a2d54e5fa42bc30df1c06c00</web_service_definition>
+    <web_service_version>d4487a56865f4e949608f4b9d4a6daba</web_service_version>
+  </sys_ws_operation>
+</record_update>

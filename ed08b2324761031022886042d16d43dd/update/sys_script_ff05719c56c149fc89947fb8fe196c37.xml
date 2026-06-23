@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script">
+  <sys_script action="INSERT_OR_UPDATE">
+    <sys_id>ff05719c56c149fc89947fb8fe196c37</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_script_ff05719c56c149fc89947fb8fe196c37</sys_update_name>
+    <abort_action>false</abort_action>
+    <access>package_private</access>
+    <action_delete>false</action_delete>
+    <action_insert>true</action_insert>
+    <action_query>false</action_query>
+    <action_update>false</action_update>
+    <active>true</active>
+    <add_message>false</add_message>
+    <advanced>true</advanced>
+    <change_fields>false</change_fields>
+    <client_callable>false</client_callable>
+    <collection>x_2099405_shadow_0_risk</collection>
+    <condition/>
+    <description/>
+    <execute_function>false</execute_function>
+    <filter_condition>severity=critical</filter_condition>
+    <is_rest>false</is_rest>
+    <message/>
+    <name>Fire Risk Critical Event</name>
+    <order>200</order>
+    <priority>100</priority>
+    <rest_method/>
+    <rest_method_text/>
+    <rest_service/>
+    <rest_service_text/>
+    <rest_variables/>
+    <role_conditions/>
+    <script><![CDATA[(function executeRule(current, previous) {
+    // Fire event: critical risk assessment identified
+    var score = current.getValue('composite_risk_score') || '0';
+    var detectionId = current.getValue('detection') || '';
+
+    gs.eventQueue(
+        'x_2099405_shadow_0.risk_crit',
+        current,
+        'score:' + score,
+        'detection:' + detectionId
+    );
+    gs.info('ShadowGuard: Fired risk.critical event - score: ' + score);
+})(current, previous);
+]]></script>
+    <sys_policy/>
+    <template/>
+    <when>after</when>
+  </sys_script>
+</record_update>

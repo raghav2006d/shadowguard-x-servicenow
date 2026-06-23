@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script">
+  <sys_script action="INSERT_OR_UPDATE">
+    <sys_id>3c6d855b71be4562884018d5c432e2c2</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_script_3c6d855b71be4562884018d5c432e2c2</sys_update_name>
+    <abort_action>false</abort_action>
+    <access>package_private</access>
+    <action_delete>false</action_delete>
+    <action_insert>true</action_insert>
+    <action_query>false</action_query>
+    <action_update>false</action_update>
+    <active>true</active>
+    <add_message>false</add_message>
+    <advanced>true</advanced>
+    <change_fields>false</change_fields>
+    <client_callable>false</client_callable>
+    <collection>x_2099405_shadow_0_sec_incident</collection>
+    <condition/>
+    <description/>
+    <execute_function>false</execute_function>
+    <filter_condition/>
+    <is_rest>false</is_rest>
+    <message/>
+    <name>Prevent Duplicate Incidents</name>
+    <order>50</order>
+    <priority>100</priority>
+    <rest_method/>
+    <rest_method_text/>
+    <rest_service/>
+    <rest_service_text/>
+    <rest_variables/>
+    <role_conditions/>
+    <script><![CDATA[(function executeRule(current, previous) {
+    var detectionId = current.getValue('detection');
+
+    if (!detectionId) {
+        return;
+    }
+
+    // Check if an active incident already exists for the same detection
+    var existingIncident = new GlideRecord('x_2099405_shadow_0_sec_incident');
+    existingIncident.addQuery('detection', detectionId);
+    existingIncident.addQuery('active', 'true');
+    existingIncident.addQuery('sys_id', '!=', current.getUniqueValue());
+    existingIncident.query();
+
+    if (existingIncident.hasNext()) {
+        existingIncident.next();
+        var existingNumber = existingIncident.getValue('number');
+        gs.addErrorMessage('A security incident already exists for this detection (Incident: ' + existingNumber + '). Duplicate incident creation is not allowed.');
+        current.setAbortAction(true);
+    }
+})(current, previous);
+]]></script>
+    <sys_policy/>
+    <template/>
+    <when>before</when>
+  </sys_script>
+</record_update>

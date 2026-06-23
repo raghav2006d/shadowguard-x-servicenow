@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_register">
+  <sysevent_register action="INSERT_OR_UPDATE">
+    <sys_id>cdd2d74126b94692acc8d6dd27c6a5be</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sysevent_register_cdd2d74126b94692acc8d6dd27c6a5be</sys_update_name>
+    <description>Fired when risk score reaches critical level</description>
+    <event_name>x_2099405_shadow_0.risk_crit</event_name>
+    <fired_by>Business Rule: Critical Risk Event Fire</fired_by>
+    <priority>50</priority>
+    <suffix>risk_crit</suffix>
+    <table>x_2099405_shadow_0_risk</table>
+  </sysevent_register>
+</record_update>

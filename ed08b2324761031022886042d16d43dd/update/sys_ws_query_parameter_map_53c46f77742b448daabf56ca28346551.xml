@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_query_parameter_map">
+  <sys_ws_query_parameter_map action="INSERT_OR_UPDATE">
+    <sys_id>53c46f77742b448daabf56ca28346551</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_ws_query_parameter_map_53c46f77742b448daabf56ca28346551</sys_update_name>
+    <web_service_operation>e269d9f388fa456ea4f7a3eedce2ac71</web_service_operation>
+    <web_service_query_parameter>411a0ab7528d4d23ba677cc4e1b94edf</web_service_query_parameter>
+  </sys_ws_query_parameter_map>
+</record_update>

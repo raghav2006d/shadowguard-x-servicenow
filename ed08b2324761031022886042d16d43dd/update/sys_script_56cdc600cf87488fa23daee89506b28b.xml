@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script">
+  <sys_script action="INSERT_OR_UPDATE">
+    <sys_id>56cdc600cf87488fa23daee89506b28b</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_script_56cdc600cf87488fa23daee89506b28b</sys_update_name>
+    <abort_action>false</abort_action>
+    <access>package_private</access>
+    <action_delete>false</action_delete>
+    <action_insert>true</action_insert>
+    <action_query>false</action_query>
+    <action_update>false</action_update>
+    <active>true</active>
+    <add_message>false</add_message>
+    <advanced>true</advanced>
+    <change_fields>false</change_fields>
+    <client_callable>false</client_callable>
+    <collection>x_2099405_shadow_0_risk</collection>
+    <condition/>
+    <description/>
+    <execute_function>false</execute_function>
+    <filter_condition>composite_risk_score&gt;=75</filter_condition>
+    <is_rest>false</is_rest>
+    <message/>
+    <name>Auto Incident Creation</name>
+    <order>200</order>
+    <priority>100</priority>
+    <rest_method/>
+    <rest_method_text/>
+    <rest_service/>
+    <rest_service_text/>
+    <rest_variables/>
+    <role_conditions/>
+    <script><![CDATA[(function executeRule(current, previous) {
+    var compositeScore = parseInt(current.getValue('composite_risk_score'), 10);
+    var detectionId = current.getValue('detection');
+    var riskId = current.getUniqueValue();
+
+    // Check for duplicate incidents before creating
+    var existingIncident = new GlideRecord('x_2099405_shadow_0_sec_incident');
+    existingIncident.addQuery('detection', detectionId);
+    existingIncident.addQuery('active', 'true');
+    existingIncident.query();
+
+    if (existingIncident.hasNext()) {
+        gs.info('ShadowGuard X: Active incident already exists for detection ' + detectionId + '. Skipping creation.');
+        return;
+    }
+
+    // Determine severity based on composite risk score
+    var severityLevel = 'p4_low';
+    if (compositeScore >= 95) {
+        severityLevel = 'p1_critical';
+    } else if (compositeScore >= 85) {
+        severityLevel = 'p2_high';
+    } else if (compositeScore >= 75) {
+        severityLevel = 'p3_medium';
+    }
+
+    var severity = current.getValue('severity');
+
+    // Create the security incident
+    var incident = new GlideRecord('x_2099405_shadow_0_sec_incident');
+    incident.initialize();
+    incident.setValue('detection', detectionId);
+    incident.setValue('risk_assessment', riskId);
+    incident.setValue('severity_level', severityLevel);
+    incident.setValue('short_description', 'Shadow IT Detection - Risk Score: ' + compositeScore + ' (' + severity + ')');
+    incident.setValue('description', 'Auto-generated security incident from Shadow IT detection.\n' +
+        'Composite Risk Score: ' + compositeScore + '\n' +
+        'Severity: ' + severity + '\n' +
+        'AI Explanation: ' + current.getValue('ai_explanation'));
+    incident.setValue('breach_probability', current.getValue('confidence_level'));
+
+    // Set affected user and device from the detection record
+    var detection = new GlideRecord('x_2099405_shadow_0_detection');
+    if (detection.get(detectionId)) {
+        incident.setValue('affected_user', detection.getValue('user'));
+        incident.setValue('affected_device', detection.getValue('device'));
+        incident.setValue('incident_type', detection.getValue('detection_type'));
+    }
+
+    var incidentId = incident.insert();
+
+    if (incidentId) {
+        gs.info('ShadowGuard X: Security incident ' + incidentId + ' created for detection ' + detectionId +
+            ' with severity ' + severityLevel + ' (score: ' + compositeScore + ')');
+    } else {
+        gs.error('ShadowGuard X: Failed to create security incident for detection ' + detectionId);
+    }
+})(current, previous);
+]]></script>
+    <sys_policy/>
+    <template/>
+    <when>after</when>
+  </sys_script>
+</record_update>

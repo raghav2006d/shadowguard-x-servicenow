@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+  <sys_ws_operation action="INSERT_OR_UPDATE">
+    <sys_id>e269d9f388fa456ea4f7a3eedce2ac71</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_ws_operation_e269d9f388fa456ea4f7a3eedce2ac71</sys_update_name>
+    <active>true</active>
+    <consumes>application/json</consumes>
+    <consumes_customized>false</consumes_customized>
+    <default_operation_uri>/api/x_2099405_shadow_0/shadowguard_api/devices/{device_id}/inventory</default_operation_uri>
+    <enforce_acl>cf9d01d3e73003009d6247e603f6a990</enforce_acl>
+    <http_method>GET</http_method>
+    <name>Device Inventory</name>
+    <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+    try {
+        var deviceId = request.pathParams['device_id'];
+
+        if (!deviceId) {
+            response.setStatus(400);
+            response.setBody({
+                error: 'Missing required path parameter: device_id',
+                status: 'error'
+            });
+            return;
+        }
+
+        // Look up the device record
+        var deviceGr = new GlideRecord('x_2099405_shadow_0_device');
+        if (!deviceGr.get(deviceId)) {
+            response.setStatus(404);
+            response.setBody({
+                error: 'Device not found',
+                device_id: deviceId,
+                status: 'error'
+            });
+            return;
+        }
+
+        var device = {
+            sys_id: deviceGr.getUniqueValue(),
+            name: deviceGr.getValue('device_name') || '',
+            hostname: deviceGr.getValue('device_name') || '',
+            ip_address: deviceGr.getValue('ip_address') || '',
+            mac_address: deviceGr.getValue('mac_address') || '',
+            operating_system: deviceGr.getValue('os_platform') || '',
+            department: deviceGr.getDisplayValue('department') || '',
+            assigned_user: deviceGr.getDisplayValue('assigned_user') || '',
+            status: deviceGr.getValue('status') || '',
+            last_scan_date: deviceGr.getValue('last_scan_date') || ''
+        };
+
+        // Query detections for this device and join with software records
+        var installedApps = [];
+        var detectionGr = new GlideRecord('x_2099405_shadow_0_detection');
+        detectionGr.addQuery('device', deviceId);
+        detectionGr.addNotNullQuery('software');
+        detectionGr.query();
+
+        var processedSoftware = {};
+
+        while (detectionGr.next()) {
+            var softwareId = detectionGr.getValue('software');
+
+            // Skip duplicates
+            if (processedSoftware[softwareId]) {
+                continue;
+            }
+            processedSoftware[softwareId] = true;
+
+            var softwareGr = new GlideRecord('x_2099405_shadow_0_software');
+            if (softwareGr.get(softwareId)) {
+                installedApps.push({
+                    sys_id: softwareGr.getUniqueValue(),
+                    name: softwareGr.getValue('name') || '',
+                    vendor: softwareGr.getValue('vendor') || '',
+                    version: softwareGr.getValue('version') || '',
+                    category: softwareGr.getValue('category') || '',
+                    approval_status: softwareGr.getValue('approval_status') || '',
+                    risk_tier: softwareGr.getValue('risk_tier') || ''
+                });
+            }
+        }
+
+        response.setStatus(200);
+        response.setBody({
+            device: device,
+            installed_apps: installedApps,
+            total_apps: installedApps.length,
+            status: 'success'
+        });
+    } catch (e) {
+        gs.error('ShadowGuard API - Device Inventory Error: ' + e.message);
+        response.setStatus(500);
+        response.setBody({
+            error: 'Internal server error',
+            message: e.message,
+            status: 'error'
+        });
+    }
+})(request, response);
+]]></operation_script>
+    <operation_uri>/api/x_2099405_shadow_0/v1/shadowguard_api/devices/{device_id}/inventory</operation_uri>
+    <produces>application/json</produces>
+    <produces_customized>false</produces_customized>
+    <relative_path>/devices/{device_id}/inventory</relative_path>
+    <request_example/>
+    <requires_acl_authorization>true</requires_acl_authorization>
+    <requires_authentication>true</requires_authentication>
+    <requires_snc_internal_role>true</requires_snc_internal_role>
+    <short_description>Returns device info and all detected software for a device</short_description>
+    <sys_policy/>
+    <web_service_definition>d739a098a2d54e5fa42bc30df1c06c00</web_service_definition>
+    <web_service_version>d4487a56865f4e949608f4b9d4a6daba</web_service_version>
+  </sys_ws_operation>
+</record_update>

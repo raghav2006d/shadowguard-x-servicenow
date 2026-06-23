@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_definition">
+  <sys_ws_definition action="INSERT_OR_UPDATE">
+    <sys_id>d739a098a2d54e5fa42bc30df1c06c00</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_ws_definition_d739a098a2d54e5fa42bc30df1c06c00</sys_update_name>
+    <active>true</active>
+    <base_uri>/api/x_2099405_shadow_0/shadowguard_api</base_uri>
+    <consumes>application/json</consumes>
+    <consumes_customized>true</consumes_customized>
+    <default_version>v1</default_version>
+    <doc_link/>
+    <enforce_acl>cf9d01d3e73003009d6247e603f6a990</enforce_acl>
+    <is_versioned>true</is_versioned>
+    <name>ShadowGuard Security API</name>
+    <namespace>x_2099405_shadow_0</namespace>
+    <produces>application/json</produces>
+    <produces_customized>true</produces_customized>
+    <service_id>shadowguard_api</service_id>
+    <short_description>ShadowGuard X security platform API for device inventory, risk assessment, AI agent monitoring, dashboard metrics, and event ingestion</short_description>
+    <sys_policy/>
+  </sys_ws_definition>
+</record_update>
