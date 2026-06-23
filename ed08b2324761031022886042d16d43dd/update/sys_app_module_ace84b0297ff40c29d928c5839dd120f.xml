@@ -6,7 +6,7 @@
     <active>true</active>
     <application>5ca015c025b1487ab57d5582068fd0ff</application>
     <link_type>SEPARATOR</link_type>
-    <order>1400</order>
-    <title>Asset Management</title>
+    <order>200</order>
+    <title>Asset &amp; Inventory</title>
   </sys_app_module>
 </record_update>

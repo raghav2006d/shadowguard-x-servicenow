@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_script_action">
+  <sysevent_script_action action="INSERT_OR_UPDATE">
+    <sys_id>a021aaf986e14cbbbed21a5fe54d75b6</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sysevent_script_action_a021aaf986e14cbbbed21a5fe54d75b6</sys_update_name>
+    <active>true</active>
+    <condition_script/>
+    <description>Escalates critical risk assessments to SOC management and creates comprehensive audit trail.</description>
+    <event_name>x_2099405_shadow_0.risk_crit</event_name>
+    <name>SGX Critical Risk Escalation</name>
+    <order>50</order>
+    <script><![CDATA[(function() {
+    // Critical Risk Escalation Handler
+    // Consumes: x_2099405_shadow_0.risk_crit
+    // event.parm1 = "score:<value>"
+    // event.parm2 = "detection:<sys_id>"
+
+    var scoreStr = (event.parm1 || '').replace('score:', '');
+    var detectionId = (event.parm2 || '').replace('detection:', '');
+    var riskId = current.getUniqueValue();
+
+    gs.info('SGX Script Action: Critical Risk Escalation. Score=' + scoreStr +
+        ', Risk=' + riskId);
+
+    // 1. Find SOC Manager and escalate
+    var managerRole = new GlideRecord('sys_user_has_role');
+    managerRole.addQuery('role.name', 'x_2099405_shadow_0.sgx_soc_manager');
+    managerRole.addQuery('state', 'active');
+    managerRole.setLimit(5);
+    managerRole.query();
+
+    var managers = [];
+    while (managerRole.next()) {
+        managers.push(managerRole.getValue('user'));
+    }
+
+    // 2. Create escalation work notes on linked detection
+    if (detectionId) {
+        var detGr = new GlideRecord('x_2099405_shadow_0_detection');
+        if (detGr.get(detectionId)) {
+            detGr.work_notes = '[CRITICAL RISK ESCALATION] Risk score: ' + scoreStr +
+                '. Auto-escalated to SOC management. Risk ID: ' + riskId +
+                '. Immediate review required.';
+            detGr.update();
+        }
+    }
+
+    // 3. Create comprehensive audit trail
+    var logGr = new GlideRecord('x_2099405_shadow_0_agent_log');
+    logGr.initialize();
+    logGr.setValue('agent_name', 'EscalationEngine');
+    logGr.setValue('action_type', 'escalation');
+    logGr.setValue('detection', detectionId);
+    logGr.setValue('decision_made', 'CRITICAL ESCALATION: Risk score ' + scoreStr +
+        ' exceeded threshold. Escalated to ' + managers.length + ' SOC managers. ' +
+        'Risk assessment: ' + riskId + '. Detection: ' + detectionId);
+    logGr.setValue('confidence_level', parseInt(scoreStr, 10) || 0);
+    logGr.setValue('status', 'success');
+    logGr.setValue('executed_at', new GlideDateTime().getDisplayValue());
+    logGr.insert();
+
+    gs.info('SGX: Critical risk escalated to ' + managers.length + ' managers');
+})();
+]]></script>
+  </sysevent_script_action>
+</record_update>

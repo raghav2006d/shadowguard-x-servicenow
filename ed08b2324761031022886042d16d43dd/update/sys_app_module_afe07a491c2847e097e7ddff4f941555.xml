@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
+  <sys_app_module action="INSERT_OR_UPDATE">
+    <sys_id>afe07a491c2847e097e7ddff4f941555</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_app_module_afe07a491c2847e097e7ddff4f941555</sys_update_name>
+    <active>true</active>
+    <application>5ca015c025b1487ab57d5582068fd0ff</application>
+    <link_type>SEPARATOR</link_type>
+    <order>400</order>
+    <title>Operations</title>
+  </sys_app_module>
+</record_update>

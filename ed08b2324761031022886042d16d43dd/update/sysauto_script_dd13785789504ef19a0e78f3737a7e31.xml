@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+  <sysauto_script action="INSERT_OR_UPDATE">
+    <sys_id>dd13785789504ef19a0e78f3737a7e31</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sysauto_script_dd13785789504ef19a0e78f3737a7e31</sys_update_name>
+    <active>true</active>
+    <advanced>false</advanced>
+    <business_calendar/>
+    <condition/>
+    <conditional>false</conditional>
+    <entered_run_end/>
+    <entered_run_start/>
+    <entered_time>1970-01-01 00:00:00</entered_time>
+    <max_drift/>
+    <name>ShadowGuard - Daily Risk Scan</name>
+    <offset/>
+    <offset_type>0</offset_type>
+    <repeat_every/>
+    <run_as/>
+    <run_as_tz/>
+    <run_dayofmonth>1</run_dayofmonth>
+    <run_dayofweek>1</run_dayofweek>
+    <run_daysofweek/>
+    <run_end/>
+    <run_month>1</run_month>
+    <run_period/>
+    <run_start>2026-06-23 07:06:11</run_start>
+    <run_time>[object Object]</run_time>
+    <run_type>daily</run_type>
+    <run_weekinmonth>1</run_weekinmonth>
+    <script><![CDATA[(function() {
+    gs.info('ShadowGuard Daily Risk Scan: Starting...');
+
+    var scanStartTime = new GlideDateTime();
+    var detectionCount = 0;
+    var riskRecalculated = 0;
+    var staleDetections = 0;
+
+    // 1. Find all unresolved detections and recalculate risk
+    var detGr = new GlideRecord('x_2099405_shadow_0_detection');
+    detGr.addQuery('status', 'IN', 'new,triaging,confirmed');
+    detGr.query();
+
+    while (detGr.next()) {
+        detectionCount++;
+
+        // Check if detection is stale (older than 48 hours without update)
+        var updatedOn = new GlideDateTime(detGr.getValue('sys_updated_on'));
+        var diffMs = GlideDateTime.subtract(updatedOn, scanStartTime).getNumericValue();
+        var diffHours = diffMs / (1000 * 60 * 60);
+
+        if (diffHours > 48) {
+            staleDetections++;
+        }
+
+        // Recalculate risk for confirmed detections
+        if (detGr.getValue('status') === 'confirmed') {
+            try {
+                var riskAgent = new x_2099405_shadow_0.RiskIntelligenceAgent();
+                riskAgent.assessRisk(detGr.getUniqueValue());
+                riskRecalculated++;
+            } catch (e) {
+                gs.error('ShadowGuard Daily Risk Scan: Error recalculating risk for ' +
+                    detGr.getUniqueValue() + ' - ' + e.message);
+            }
+        }
+    }
+
+    // 2. Scan devices for installed app count updates
+    var deviceCount = 0;
+    var devGr = new GlideRecord('x_2099405_shadow_0_device');
+    devGr.addQuery('status', 'active');
+    devGr.query();
+
+    while (devGr.next()) {
+        deviceCount++;
+        // Count detections for this device
+        var countGa = new GlideAggregate('x_2099405_shadow_0_detection');
+        countGa.addQuery('device', devGr.getUniqueValue());
+        countGa.addAggregate('COUNT');
+        countGa.query();
+        if (countGa.next()) {
+            var appCount = countGa.getAggregate('COUNT');
+            if (devGr.getValue('installed_apps_count') !== appCount) {
+                devGr.setValue('installed_apps_count', appCount);
+                devGr.update();
+            }
+        }
+    }
+
+    // 3. Log the scan results
+    var logGr = new GlideRecord('x_2099405_shadow_0_agent_log');
+    logGr.initialize();
+    logGr.setValue('agent_name', 'ScheduledRiskScanner');
+    logGr.setValue('action_type', 'scan');
+    logGr.setValue('decision_made', 'Daily risk scan completed. Detections: ' + detectionCount +
+        ', Risks Recalculated: ' + riskRecalculated +
+        ', Stale: ' + staleDetections +
+        ', Devices Scanned: ' + deviceCount);
+    logGr.setValue('status', 'success');
+    logGr.setValue('executed_at', new GlideDateTime().getDisplayValue());
+    logGr.insert();
+
+    gs.info('ShadowGuard Daily Risk Scan: Complete. ' +
+        'Detections=' + detectionCount +
+        ', Recalculated=' + riskRecalculated +
+        ', Stale=' + staleDetections +
+        ', Devices=' + deviceCount);
+})();
+]]></script>
+    <sys_policy/>
+    <time_zone>UTC</time_zone>
+    <upgrade_safe>false</upgrade_safe>
+  </sysauto_script>
+</record_update>

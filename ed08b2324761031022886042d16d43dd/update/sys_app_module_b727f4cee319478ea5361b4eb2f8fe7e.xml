@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
+  <sys_app_module action="INSERT_OR_UPDATE">
+    <sys_id>b727f4cee319478ea5361b4eb2f8fe7e</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_app_module_b727f4cee319478ea5361b4eb2f8fe7e</sys_update_name>
+    <active>true</active>
+    <application>5ca015c025b1487ab57d5582068fd0ff</application>
+    <hint>User behavior baselines</hint>
+    <link_type>LIST</link_type>
+    <name>x_2099405_shadow_0_behavior</name>
+    <order>330</order>
+    <title>Behavior Profiles</title>
+  </sys_app_module>
+</record_update>

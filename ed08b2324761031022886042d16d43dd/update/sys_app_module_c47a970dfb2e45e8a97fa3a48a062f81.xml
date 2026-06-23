@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
+  <sys_app_module action="INSERT_OR_UPDATE">
+    <sys_id>c47a970dfb2e45e8a97fa3a48a062f81</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_app_module_c47a970dfb2e45e8a97fa3a48a062f81</sys_update_name>
+    <active>true</active>
+    <application>5ca015c025b1487ab57d5582068fd0ff</application>
+    <hint>Binary and application fingerprints</hint>
+    <link_type>LIST</link_type>
+    <name>x_2099405_shadow_0_fingerprint</name>
+    <order>230</order>
+    <title>App Fingerprints</title>
+  </sys_app_module>
+</record_update>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_action_role">
+  <sys_ui_action_role action="INSERT_OR_UPDATE">
+    <sys_id>941ea39374f84d748c77d45d41ebf7dc</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_ui_action_role_941ea39374f84d748c77d45d41ebf7dc</sys_update_name>
+    <sys_ui_action>7e000eda6b2e42898dff3c3de08b2588</sys_ui_action>
+    <sys_user_role name="x_2099405_shadow_0.sgx_analyst">f6721478c34b4623a605d2c6a8c56476</sys_user_role>
+  </sys_ui_action_role>
+</record_update>

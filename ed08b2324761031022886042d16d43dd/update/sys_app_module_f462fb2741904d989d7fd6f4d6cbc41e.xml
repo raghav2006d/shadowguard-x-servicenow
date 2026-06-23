@@ -5,10 +5,10 @@
     <sys_update_name>sys_app_module_f462fb2741904d989d7fd6f4d6cbc41e</sys_update_name>
     <active>true</active>
     <application>5ca015c025b1487ab57d5582068fd0ff</application>
-    <hint>Enterprise device registry</hint>
+    <hint>Enterprise device inventory</hint>
     <link_type>LIST</link_type>
     <name>x_2099405_shadow_0_device</name>
-    <order>1500</order>
-    <title>Device Inventory</title>
+    <order>210</order>
+    <title>Devices</title>
   </sys_app_module>
 </record_update>

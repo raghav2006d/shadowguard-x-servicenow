@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_script_action">
+  <sysevent_script_action action="INSERT_OR_UPDATE">
+    <sys_id>cea7cc4ca88d45a5a46fa82bc2755537</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sysevent_script_action_cea7cc4ca88d45a5a46fa82bc2755537</sys_update_name>
+    <active>true</active>
+    <condition_script/>
+    <description>Processes compliance violations, determines regulatory reporting requirements, and triggers appropriate escalation paths.</description>
+    <event_name>x_2099405_shadow_0.comp_viol</event_name>
+    <name>SGX Compliance Violation Processor</name>
+    <order>75</order>
+    <script><![CDATA[(function() {
+    // Compliance Violation Processor
+    // Consumes: x_2099405_shadow_0.comp_viol
+    // event.parm1 = "framework:<name>"
+    // event.parm2 = "type:<violation_type>"
+
+    var framework = (event.parm1 || '').replace('framework:', '') || 'Unknown';
+    var violationType = (event.parm2 || '').replace('type:', '') || 'policy_violation';
+    var violationId = current.getUniqueValue();
+
+    gs.info('SGX Script Action: Compliance Violation Processor. Framework=' +
+        framework + ', Type=' + violationType);
+
+    // 1. Determine reporting requirements based on framework
+    var reportingDeadline = '';
+    var requiresExternalReport = false;
+    var severity = 'medium';
+
+    switch (framework.toUpperCase()) {
+        case 'GDPR':
+            reportingDeadline = '72 hours';
+            requiresExternalReport = true;
+            severity = 'critical';
+            break;
+        case 'HIPAA':
+            reportingDeadline = '60 days';
+            requiresExternalReport = true;
+            severity = 'high';
+            break;
+        case 'SOC2':
+            reportingDeadline = 'Next audit cycle';
+            requiresExternalReport = false;
+            severity = 'medium';
+            break;
+        case 'ISO27001':
+            reportingDeadline = '30 days';
+            requiresExternalReport = false;
+            severity = 'medium';
+            break;
+        default:
+            reportingDeadline = 'Internal review';
+            requiresExternalReport = false;
+            severity = 'low';
+    }
+
+    // 2. If external reporting required, create high-priority task
+    if (requiresExternalReport) {
+        var taskGr = new GlideRecord('x_2099405_shadow_0_sec_incident');
+        taskGr.initialize();
+        taskGr.setValue('short_description', '[COMPLIANCE] ' + framework +
+            ' violation requires external reporting within ' + reportingDeadline);
+        taskGr.setValue('incident_type', 'policy_violation');
+        taskGr.setValue('severity_level', severity === 'critical' ? 'p1_critical' : 'p2_high');
+        taskGr.setValue('description', 'Automatic escalation: ' + framework +
+            ' compliance violation detected. Type: ' + violationType +
+            '. Regulatory reporting deadline: ' + reportingDeadline +
+            '. Violation ID: ' + violationId);
+        taskGr.insert();
+        gs.info('SGX: Created compliance incident for ' + framework + ' violation');
+    }
+
+    // 3. Log the processing
+    var logGr = new GlideRecord('x_2099405_shadow_0_agent_log');
+    logGr.initialize();
+    logGr.setValue('agent_name', 'ComplianceProcessor');
+    logGr.setValue('action_type', 'compliance_check');
+    logGr.setValue('decision_made', 'Processed ' + framework + ' violation (type: ' +
+        violationType + '). Reporting deadline: ' + reportingDeadline +
+        '. External report required: ' + requiresExternalReport +
+        '. Severity: ' + severity);
+    logGr.setValue('status', 'success');
+    logGr.setValue('executed_at', new GlideDateTime().getDisplayValue());
+    logGr.insert();
+})();
+]]></script>
+  </sysevent_script_action>
+</record_update>

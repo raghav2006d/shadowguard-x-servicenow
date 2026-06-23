@@ -62,10 +62,10 @@
   data.portalTitle = 'ShadowGuard X';
   data.menu = $sp.getValue("sp_rectangle_menu");
   data.user = {};
-  var session = GlideSession.get();
-  data.isLoggedIn = session.isLoggedIn();
+  var user = gs.getUser();
+  data.isLoggedIn = gs.isLoggedIn();
   if (data.isLoggedIn) {
-    data.user.name = session.getSessionToken() ? gs.getUserName() : '';
+    data.user.name = user.getDisplayName() || gs.getUserName();
     data.user.initials = data.user.name ? data.user.name.charAt(0).toUpperCase() : 'U';
   }
 })();

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
+  <sys_app_module action="INSERT_OR_UPDATE">
+    <sys_id>4c68341c25234682baab4f9ec18c56ee</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_app_module_4c68341c25234682baab4f9ec18c56ee</sys_update_name>
+    <active>true</active>
+    <application>5ca015c025b1487ab57d5582068fd0ff</application>
+    <filter>active=true</filter>
+    <hint>Currently open security incidents</hint>
+    <link_type>FILTER</link_type>
+    <name>x_2099405_shadow_0_sec_incident</name>
+    <order>530</order>
+    <title>Open Incidents</title>
+  </sys_app_module>
+</record_update>

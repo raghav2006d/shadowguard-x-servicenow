@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+  <sysauto_script action="INSERT_OR_UPDATE">
+    <sys_id>7987c73b02904d8a991ace889e639694</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sysauto_script_7987c73b02904d8a991ace889e639694</sys_update_name>
+    <active>true</active>
+    <advanced>false</advanced>
+    <business_calendar/>
+    <condition/>
+    <conditional>false</conditional>
+    <entered_run_end/>
+    <entered_run_start/>
+    <entered_time>1970-01-01 00:00:00</entered_time>
+    <max_drift/>
+    <name>ShadowGuard - Weekly Compliance Report</name>
+    <offset/>
+    <offset_type>0</offset_type>
+    <repeat_every/>
+    <run_as/>
+    <run_as_tz/>
+    <run_dayofmonth>1</run_dayofmonth>
+    <run_dayofweek>1</run_dayofweek>
+    <run_daysofweek>1</run_daysofweek>
+    <run_end/>
+    <run_month>1</run_month>
+    <run_period/>
+    <run_start>2026-06-23 07:06:11</run_start>
+    <run_time>[object Object]</run_time>
+    <run_type>weekly</run_type>
+    <run_weekinmonth>1</run_weekinmonth>
+    <script><![CDATA[(function() {
+    gs.info('ShadowGuard Weekly Compliance Report: Starting...');
+
+    var reportDate = new GlideDateTime();
+    var weekAgo = new GlideDateTime();
+    weekAgo.addDaysUTC(-7);
+
+    // 1. Count compliance violations this week
+    var violationGa = new GlideAggregate('x_2099405_shadow_0_violation');
+    violationGa.addQuery('sys_created_on', '>=', weekAgo.getValue());
+    violationGa.addAggregate('COUNT');
+    violationGa.query();
+    var totalViolations = 0;
+    if (violationGa.next()) {
+        totalViolations = parseInt(violationGa.getAggregate('COUNT'), 10);
+    }
+
+    // 2. Count security incidents this week
+    var incidentGa = new GlideAggregate('x_2099405_shadow_0_sec_incident');
+    incidentGa.addQuery('sys_created_on', '>=', weekAgo.getValue());
+    incidentGa.addAggregate('COUNT');
+    incidentGa.query();
+    var totalIncidents = 0;
+    if (incidentGa.next()) {
+        totalIncidents = parseInt(incidentGa.getAggregate('COUNT'), 10);
+    }
+
+    // 3. Count critical risk assessments this week
+    var criticalGa = new GlideAggregate('x_2099405_shadow_0_risk');
+    criticalGa.addQuery('sys_created_on', '>=', weekAgo.getValue());
+    criticalGa.addQuery('severity', 'critical');
+    criticalGa.addAggregate('COUNT');
+    criticalGa.query();
+    var criticalRisks = 0;
+    if (criticalGa.next()) {
+        criticalRisks = parseInt(criticalGa.getAggregate('COUNT'), 10);
+    }
+
+    // 4. Count remediations executed this week
+    var remGa = new GlideAggregate('x_2099405_shadow_0_remediation');
+    remGa.addQuery('sys_created_on', '>=', weekAgo.getValue());
+    remGa.addQuery('status', 'completed');
+    remGa.addAggregate('COUNT');
+    remGa.query();
+    var completedRemediations = 0;
+    if (remGa.next()) {
+        completedRemediations = parseInt(remGa.getAggregate('COUNT'), 10);
+    }
+
+    // 5. Count new detections this week
+    var detGa = new GlideAggregate('x_2099405_shadow_0_detection');
+    detGa.addQuery('sys_created_on', '>=', weekAgo.getValue());
+    detGa.addAggregate('COUNT');
+    detGa.query();
+    var newDetections = 0;
+    if (detGa.next()) {
+        newDetections = parseInt(detGa.getAggregate('COUNT'), 10);
+    }
+
+    // 6. Calculate false positive rate
+    var fpGa = new GlideAggregate('x_2099405_shadow_0_detection');
+    fpGa.addQuery('sys_created_on', '>=', weekAgo.getValue());
+    fpGa.addQuery('status', 'false_positive');
+    fpGa.addAggregate('COUNT');
+    fpGa.query();
+    var falsePositives = 0;
+    if (fpGa.next()) {
+        falsePositives = parseInt(fpGa.getAggregate('COUNT'), 10);
+    }
+    var fpRate = newDetections > 0 ? Math.round((falsePositives / newDetections) * 100) : 0;
+
+    // 7. Build report summary
+    var reportSummary = 'WEEKLY COMPLIANCE REPORT - ' + reportDate.getDisplayValue() + '\n' +
+        '==============================================\n' +
+        'Period: ' + weekAgo.getDisplayValue() + ' to ' + reportDate.getDisplayValue() + '\n\n' +
+        'KEY METRICS:\n' +
+        '  New Detections: ' + newDetections + '\n' +
+        '  Compliance Violations: ' + totalViolations + '\n' +
+        '  Security Incidents: ' + totalIncidents + '\n' +
+        '  Critical Risks: ' + criticalRisks + '\n' +
+        '  Remediations Completed: ' + completedRemediations + '\n' +
+        '  False Positive Rate: ' + fpRate + '%\n\n' +
+        'STATUS: ' + (totalViolations === 0 ? 'COMPLIANT' : 'VIOLATIONS DETECTED');
+
+    // 8. Log the report
+    var logGr = new GlideRecord('x_2099405_shadow_0_agent_log');
+    logGr.initialize();
+    logGr.setValue('agent_name', 'ComplianceReporter');
+    logGr.setValue('action_type', 'report');
+    logGr.setValue('decision_made', reportSummary);
+    logGr.setValue('status', 'success');
+    logGr.setValue('executed_at', new GlideDateTime().getDisplayValue());
+    logGr.insert();
+
+    gs.info('ShadowGuard Weekly Compliance Report: Generated. Violations=' + totalViolations +
+        ', Incidents=' + totalIncidents + ', FP Rate=' + fpRate + '%');
+})();
+]]></script>
+    <sys_policy/>
+    <time_zone>UTC</time_zone>
+    <upgrade_safe>false</upgrade_safe>
+  </sysauto_script>
+</record_update>

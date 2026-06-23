@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
+  <sys_app_module action="INSERT_OR_UPDATE">
+    <sys_id>1a6edefdc1c54dfdaa4b43868732af99</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sys_app_module_1a6edefdc1c54dfdaa4b43868732af99</sys_update_name>
+    <active>true</active>
+    <application>5ca015c025b1487ab57d5582068fd0ff</application>
+    <hint>AI-generated risk assessments</hint>
+    <link_type>LIST</link_type>
+    <name>x_2099405_shadow_0_risk</name>
+    <order>320</order>
+    <title>Risk Assessments</title>
+  </sys_app_module>
+</record_update>

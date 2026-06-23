@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_script_action">
+  <sysevent_script_action action="INSERT_OR_UPDATE">
+    <sys_id>5b82040e8dab4a12a746a5ea3457ecd5</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sysevent_script_action_5b82040e8dab4a12a746a5ea3457ecd5</sys_update_name>
+    <active>true</active>
+    <condition_script/>
+    <description>Creates detailed audit records when remediations complete for compliance evidence and SOC reporting.</description>
+    <event_name>x_2099405_shadow_0.remediated</event_name>
+    <name>SGX Remediation Audit Logger</name>
+    <order>100</order>
+    <script><![CDATA[(function() {
+    // Remediation Audit Logger
+    // Consumes: x_2099405_shadow_0.remediated
+    // event.parm1 = "action:<type>"
+    // event.parm2 = "detection:<sys_id>"
+
+    var actionType = (event.parm1 || '').replace('action:', '') || 'unknown';
+    var detectionId = (event.parm2 || '').replace('detection:', '') || '';
+    var remediationId = current.getUniqueValue();
+
+    gs.info('SGX Script Action: Remediation Audit. Action=' + actionType +
+        ', Remediation=' + remediationId);
+
+    // 1. Gather full context for audit record
+    var remGr = new GlideRecord('x_2099405_shadow_0_remediation');
+    var executedBy = 'system';
+    var autoExecuted = false;
+    if (remGr.get(remediationId)) {
+        executedBy = remGr.getValue('executed_by') || 'system';
+        autoExecuted = remGr.getValue('auto_executed') === '1';
+    }
+
+    // 2. Get detection context
+    var softwareName = 'Unknown';
+    var deviceName = 'Unknown';
+    var userName = 'Unknown';
+    if (detectionId) {
+        var detGr = new GlideRecord('x_2099405_shadow_0_detection');
+        if (detGr.get(detectionId)) {
+            if (detGr.getValue('software')) {
+                var swGr = new GlideRecord('x_2099405_shadow_0_software');
+                if (swGr.get(detGr.getValue('software'))) {
+                    softwareName = swGr.getValue('name') || 'Unknown';
+                }
+            }
+            if (detGr.getValue('device')) {
+                var devGr = new GlideRecord('x_2099405_shadow_0_device');
+                if (devGr.get(detGr.getValue('device'))) {
+                    deviceName = devGr.getValue('name') || devGr.getValue('hostname') || 'Unknown';
+                }
+            }
+            if (detGr.getValue('user')) {
+                var userGr = new GlideRecord('sys_user');
+                if (userGr.get(detGr.getValue('user'))) {
+                    userName = userGr.getDisplayValue();
+                }
+            }
+        }
+    }
+
+    // 3. Build compliance-ready audit record
+    var auditSummary = 'REMEDIATION COMPLETED | ' +
+        'Action: ' + actionType + ' | ' +
+        'Auto-executed: ' + autoExecuted + ' | ' +
+        'Executed by: ' + executedBy + ' | ' +
+        'Software: ' + softwareName + ' | ' +
+        'Device: ' + deviceName + ' | ' +
+        'User: ' + userName + ' | ' +
+        'Timestamp: ' + new GlideDateTime().getDisplayValue();
+
+    // 4. Create audit log entry
+    var logGr = new GlideRecord('x_2099405_shadow_0_agent_log');
+    logGr.initialize();
+    logGr.setValue('agent_name', 'AuditLogger');
+    logGr.setValue('action_type', 'audit');
+    logGr.setValue('detection', detectionId);
+    logGr.setValue('decision_made', auditSummary);
+    logGr.setValue('status', 'success');
+    logGr.setValue('executed_at', new GlideDateTime().getDisplayValue());
+    logGr.insert();
+
+    // 5. Update remediation with result notes if not already set
+    if (remGr.isValidRecord() && !remGr.getValue('result_notes')) {
+        remGr.setValue('result_notes', 'Audit logged. Action: ' + actionType +
+            '. Target: ' + softwareName + ' on ' + deviceName);
+        remGr.update();
+    }
+
+    gs.info('SGX: Remediation audit complete. Action=' + actionType +
+        ', Software=' + softwareName + ', Device=' + deviceName);
+})();
+]]></script>
+  </sysevent_script_action>
+</record_update>

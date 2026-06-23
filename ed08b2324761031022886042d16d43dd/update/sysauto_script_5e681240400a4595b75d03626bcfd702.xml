@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+  <sysauto_script action="INSERT_OR_UPDATE">
+    <sys_id>5e681240400a4595b75d03626bcfd702</sys_id>
+    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
+    <sys_update_name>sysauto_script_5e681240400a4595b75d03626bcfd702</sys_update_name>
+    <active>true</active>
+    <advanced>false</advanced>
+    <business_calendar/>
+    <condition/>
+    <conditional>false</conditional>
+    <entered_run_end/>
+    <entered_run_start/>
+    <entered_time>1970-01-01 00:00:00</entered_time>
+    <max_drift/>
+    <name>ShadowGuard - Anomaly Baseline Refresh</name>
+    <offset/>
+    <offset_type>0</offset_type>
+    <repeat_every/>
+    <run_as/>
+    <run_as_tz/>
+    <run_dayofmonth>1</run_dayofmonth>
+    <run_dayofweek>1</run_dayofweek>
+    <run_daysofweek>7</run_daysofweek>
+    <run_end/>
+    <run_month>1</run_month>
+    <run_period/>
+    <run_start>2026-06-23 07:06:11</run_start>
+    <run_time>[object Object]</run_time>
+    <run_type>weekly</run_type>
+    <run_weekinmonth>1</run_weekinmonth>
+    <script><![CDATA[(function() {
+    gs.info('ShadowGuard Anomaly Baseline Refresh: Starting...');
+
+    var refreshCount = 0;
+    var createdCount = 0;
+
+    // Get all active users who have detections
+    var userGa = new GlideAggregate('x_2099405_shadow_0_detection');
+    userGa.addQuery('user', 'ISNOTEMPTY', '');
+    userGa.groupBy('user');
+    userGa.addAggregate('COUNT');
+    userGa.query();
+
+    while (userGa.next()) {
+        var userId = userGa.getValue('user');
+        var detectionCount = parseInt(userGa.getAggregate('COUNT'), 10);
+
+        // Calculate baseline metrics for this user
+        var thirtyDaysAgo = new GlideDateTime();
+        thirtyDaysAgo.addDaysUTC(-30);
+
+        // Count recent logins (detections in last 30 days)
+        var recentGa = new GlideAggregate('x_2099405_shadow_0_detection');
+        recentGa.addQuery('user', userId);
+        recentGa.addQuery('sys_created_on', '>=', thirtyDaysAgo.getValue());
+        recentGa.addAggregate('COUNT');
+        recentGa.query();
+        var recentDetections = 0;
+        if (recentGa.next()) {
+            recentDetections = parseInt(recentGa.getAggregate('COUNT'), 10);
+        }
+
+        // Count unique software for this user
+        var swGa = new GlideAggregate('x_2099405_shadow_0_detection');
+        swGa.addQuery('user', userId);
+        swGa.addQuery('software', 'ISNOTEMPTY', '');
+        swGa.groupBy('software');
+        swGa.addAggregate('COUNT');
+        swGa.query();
+        var uniqueApps = 0;
+        while (swGa.next()) {
+            uniqueApps++;
+        }
+
+        // Determine risk tolerance based on detection history
+        var riskTolerance = 'medium';
+        if (detectionCount > 10) {
+            riskTolerance = 'high'; // Frequent users - higher tolerance
+        } else if (detectionCount <= 2) {
+            riskTolerance = 'low'; // Rare users - lower tolerance
+        }
+
+        // Update or create behavior profile
+        var behaviorGr = new GlideRecord('x_2099405_shadow_0_behavior');
+        behaviorGr.addQuery('user', userId);
+        behaviorGr.orderByDesc('sys_created_on');
+        behaviorGr.setLimit(1);
+        behaviorGr.query();
+
+        if (behaviorGr.next()) {
+            // Update existing baseline
+            behaviorGr.setValue('baseline_app_count', uniqueApps.toString());
+            behaviorGr.setValue('baseline_login_frequency', recentDetections.toString());
+            behaviorGr.setValue('current_app_count', uniqueApps.toString());
+            behaviorGr.setValue('current_login_frequency', recentDetections.toString());
+            behaviorGr.setValue('risk_tolerance', riskTolerance);
+            behaviorGr.update();
+            refreshCount++;
+        } else {
+            // Create new baseline
+            var newBehavior = new GlideRecord('x_2099405_shadow_0_behavior');
+            newBehavior.initialize();
+            newBehavior.setValue('user', userId);
+            newBehavior.setValue('baseline_app_count', uniqueApps.toString());
+            newBehavior.setValue('baseline_login_frequency', recentDetections.toString());
+            newBehavior.setValue('current_app_count', uniqueApps.toString());
+            newBehavior.setValue('current_login_frequency', recentDetections.toString());
+            newBehavior.setValue('risk_tolerance', riskTolerance);
+            newBehavior.insert();
+            createdCount++;
+        }
+    }
+
+    // Log results
+    var logGr = new GlideRecord('x_2099405_shadow_0_agent_log');
+    logGr.initialize();
+    logGr.setValue('agent_name', 'AnomalyBaselineEngine');
+    logGr.setValue('action_type', 'baseline_refresh');
+    logGr.setValue('decision_made', 'Baseline refresh complete. Updated: ' + refreshCount +
+        ', Created: ' + createdCount);
+    logGr.setValue('status', 'success');
+    logGr.setValue('executed_at', new GlideDateTime().getDisplayValue());
+    logGr.insert();
+
+    gs.info('ShadowGuard Anomaly Baseline Refresh: Complete. Updated=' + refreshCount +
+        ', Created=' + createdCount);
+})();
+]]></script>
+    <sys_policy/>
+    <time_zone>UTC</time_zone>
+    <upgrade_safe>false</upgrade_safe>
+  </sysauto_script>
+</record_update>
