@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_action_role">
-  <sys_ui_action_role action="INSERT_OR_UPDATE">
-    <sys_id>d93308098cca4bdfab3fb71401247d41</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sys_ui_action_role_d93308098cca4bdfab3fb71401247d41</sys_update_name>
-    <sys_ui_action>8dfc3236ce90406f9829c9078ce60a0c</sys_ui_action>
-    <sys_user_role name="x_2099405_shadow_0.sgx_soc_manager">2517a35d956e40c1a01aa08d7790b1e7</sys_user_role>
-  </sys_ui_action_role>
+    <sys_ui_action_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_ui_action_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:07:07</sys_created_on>
+        <sys_id>d93308098cca4bdfab3fb71401247d41</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Quarantine Device.</sys_name>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_ui_action display_value="Quarantine Device">8dfc3236ce90406f9829c9078ce60a0c</sys_ui_action>
+        <sys_update_name>sys_ui_action_role_d93308098cca4bdfab3fb71401247d41</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:07:07</sys_updated_on>
+        <sys_user_role display_value="">2517a35d956e40c1a01aa08d7790b1e7</sys_user_role>
+    </sys_ui_action_role>
 </record_update>

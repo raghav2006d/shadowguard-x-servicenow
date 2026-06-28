@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_query_parameter">
-  <sys_ws_query_parameter action="INSERT_OR_UPDATE">
-    <sys_id>411a0ab7528d4d23ba677cc4e1b94edf</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sys_ws_query_parameter_411a0ab7528d4d23ba677cc4e1b94edf</sys_update_name>
-    <example_value/>
-    <name>device_id</name>
-    <required>true</required>
-    <short_description>The sys_id of the device to retrieve inventory for</short_description>
-    <web_service_definition>d739a098a2d54e5fa42bc30df1c06c00</web_service_definition>
-  </sys_ws_query_parameter>
+    <sys_ws_query_parameter action="INSERT_OR_UPDATE">
+        <example_value/>
+        <name>device_id</name>
+        <required>true</required>
+        <short_description>The sys_id of the device to retrieve inventory for</short_description>
+        <sys_class_name>sys_ws_query_parameter</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 06:17:06</sys_created_on>
+        <sys_id>411a0ab7528d4d23ba677cc4e1b94edf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>device_id</sys_name>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sys_ws_query_parameter_411a0ab7528d4d23ba677cc4e1b94edf</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 06:17:06</sys_updated_on>
+        <web_service_definition display_value="ShadowGuard Security API">d739a098a2d54e5fa42bc30df1c06c00</web_service_definition>
+    </sys_ws_query_parameter>
 </record_update>

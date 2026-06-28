@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
-  <sp_widget action="INSERT_OR_UPDATE">
-    <sys_id>881adca44d8e4c3ea0525806e0834f52</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sp_widget_881adca44d8e4c3ea0525806e0834f52</sys_update_name>
-    <category>custom</category>
-    <client_script><![CDATA[api.controller = function() { var c = this; c.data = c.data || {}; };
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() { var c = this; c.data = c.data || {}; };
 ]]></client_script>
-    <controller_as>c</controller_as>
-    <css><![CDATA[.sgx-reports { padding: 10px 0; }
+        <controller_as>c</controller_as>
+        <css>.sgx-reports { padding: 10px 0; }
 .report-kpi { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 18px; text-align: center; margin-bottom: 15px; }
 .kpi-icon { font-size: 20px; margin-bottom: 8px; display: block; }
 .kpi-val { font-size: 26px; font-weight: 700; }
@@ -29,22 +26,22 @@
 .dept-score { color: #f0883e; font-size: 12px; font-weight: 600; min-width: 30px; text-align: right; }
 .accent { color: #58a6ff; }
 .success { color: #3fb950; }
-]]></css>
-    <data_table>sp_instance</data_table>
-    <demo_data/>
-    <description>Executive analytics and reporting dashboard</description>
-    <docs/>
-    <field_list/>
-    <has_preview>false</has_preview>
-    <id>x_2099405_shadow_0_reports</id>
-    <internal>false</internal>
-    <link>function link(scope, element, attrs, controller) {
-}</link>
-    <name>SGX Reports Analytics</name>
-    <option_schema/>
-    <public>false</public>
-    <roles/>
-    <script><![CDATA[(function() {
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Executive analytics and reporting dashboard</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_2099405_shadow_0_reports</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>SGX Reports Analytics</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
   data.kpis = [
     { label: 'Cost Avoided', value: '$2.4M', icon: 'usd', color: 'success' },
     { label: 'Breaches Prevented', value: '47', icon: 'shield', color: 'accent' },
@@ -64,8 +61,20 @@
   ];
 })();
 ]]></script>
-    <servicenow>false</servicenow>
-    <template><![CDATA[<div class="sgx-reports">
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 09:41:26</sys_created_on>
+        <sys_id>881adca44d8e4c3ea0525806e0834f52</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SGX Reports Analytics</sys_name>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sp_widget_881adca44d8e4c3ea0525806e0834f52</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 09:41:26</sys_updated_on>
+        <template><![CDATA[<div class="sgx-reports">
   <div class="row">
     <div class="col-md-3 col-sm-6 col-xs-12" ng-repeat="kpi in c.data.kpis track by $index">
       <div class="report-kpi"><span class="glyphicon glyphicon-{{kpi.icon}} kpi-icon {{kpi.color}}"></span><div class="kpi-val {{kpi.color}}">{{kpi.value}}</div><div class="kpi-lbl">{{kpi.label}}</div></div>
@@ -102,5 +111,5 @@
   </div>
 </div>
 ]]></template>
-  </sp_widget>
+    </sp_widget>
 </record_update>

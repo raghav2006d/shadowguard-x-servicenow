@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_number">
-  <sys_number action="INSERT_OR_UPDATE">
-    <sys_id>e69bb1beabf94651bde17db7d5658547</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sys_number_e69bb1beabf94651bde17db7d5658547</sys_update_name>
-    <category>x_2099405_shadow_0_agent_log</category>
-    <maximum_digits>7</maximum_digits>
-    <number>1000</number>
-    <prefix>AGT</prefix>
-  </sys_number>
+    <sys_number action="INSERT_OR_UPDATE">
+        <category display_value="" name="x_2099405_shadow_0_agent_log">x_2099405_shadow_0_agent_log</category>
+        <maximum_digits>7</maximum_digits>
+        <number>1000</number>
+        <prefix>AGT</prefix>
+        <sys_class_name>sys_number</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 05:35:48</sys_created_on>
+        <sys_id>e69bb1beabf94651bde17db7d5658547</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AGT</sys_name>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sys_number_e69bb1beabf94651bde17db7d5658547</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 05:35:48</sys_updated_on>
+    </sys_number>
 </record_update>

@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_action_role">
-  <sys_ui_action_role action="INSERT_OR_UPDATE">
-    <sys_id>acaf2355e14f42a8b128f708e9a17fde</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sys_ui_action_role_acaf2355e14f42a8b128f708e9a17fde</sys_update_name>
-    <sys_ui_action>d15b292222724e7b92322e47bed7a50c</sys_ui_action>
-    <sys_user_role name="x_2099405_shadow_0.sgx_admin">fb16097dfe944f1b9fd1c9b3eed665d4</sys_user_role>
-  </sys_ui_action_role>
+    <sys_ui_action_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_ui_action_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:07:07</sys_created_on>
+        <sys_id>acaf2355e14f42a8b128f708e9a17fde</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Approve Exception.</sys_name>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_ui_action display_value="Approve Exception">d15b292222724e7b92322e47bed7a50c</sys_ui_action>
+        <sys_update_name>sys_ui_action_role_acaf2355e14f42a8b128f708e9a17fde</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:07:07</sys_updated_on>
+        <sys_user_role display_value="">fb16097dfe944f1b9fd1c9b3eed665d4</sys_user_role>
+    </sys_ui_action_role>
 </record_update>

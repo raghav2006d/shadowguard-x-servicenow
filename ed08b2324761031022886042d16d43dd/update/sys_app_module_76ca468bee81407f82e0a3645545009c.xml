@@ -1,14 +1,46 @@
-<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
-  <sys_app_module action="INSERT_OR_UPDATE">
-    <sys_id>76ca468bee81407f82e0a3645545009c</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sys_app_module_76ca468bee81407f82e0a3645545009c</sys_update_name>
-    <active>true</active>
-    <application>5ca015c025b1487ab57d5582068fd0ff</application>
-    <hint>Actions taken by agents and analysts</hint>
-    <link_type>LIST</link_type>
-    <name>x_2099405_shadow_0_remediation</name>
-    <order>410</order>
-    <title>Remediation Actions</title>
-  </sys_app_module>
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_app_module">
+    <sys_app_module action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <application display_value="ShadowGuard X">5ca015c025b1487ab57d5582068fd0ff</application>
+        <assessment/>
+        <device_type/>
+        <filter/>
+        <hint>Actions taken by agents and analysts</hint>
+        <homepage/>
+        <image/>
+        <link_type>LIST</link_type>
+        <map_page/>
+        <mobile_title/>
+        <mobile_view_name/>
+        <name>x_2099405_shadow_0_remediation</name>
+        <order>410</order>
+        <override_menu_roles>false</override_menu_roles>
+        <query/>
+        <report/>
+        <require_confirmation>false</require_confirmation>
+        <roles/>
+        <route/>
+        <screen/>
+        <sys_class_name>sys_app_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:06:42</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>76ca468bee81407f82e0a3645545009c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Remediation Actions</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sys_app_module_76ca468bee81407f82e0a3645545009c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:06:42</sys_updated_on>
+        <timeline_page/>
+        <title>Remediation Actions</title>
+        <uncancelable>false</uncancelable>
+        <ux_list/>
+        <view_name/>
+        <window_name/>
+    </sys_app_module>
 </record_update>

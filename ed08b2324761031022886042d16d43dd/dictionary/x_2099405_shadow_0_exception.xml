@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="e490b0bb6cdb4fb1853e5fbfb1284c74" extends="task" label="Exception Request" name="x_2099405_shadow_0_exception" type="collection">
+        <element label="Business Justification" mandatory="true" max_length="4000" name="business_justification" type="string"/>
+        <element label="Approval Date" max_length="40" name="approval_date" type="glide_date_time"/>
+        <element choice="3" default="pending" label="Exception Status" max_length="40" name="exception_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="expired" value="expired"/>
+                <element inactive_on_update="false" label="approved" value="approved"/>
+                <element inactive_on_update="false" label="pending" value="pending"/>
+                <element inactive_on_update="false" label="denied" value="denied"/>
+                <element inactive_on_update="false" label="revoked" value="revoked"/>
+            </choice>
+        </element>
+        <element label="Software" mandatory="true" max_length="32" name="software" reference="x_2099405_shadow_0_software" type="reference"/>
+        <element label="Approved By" max_length="32" name="approved_by" reference="sys_user" type="reference"/>
+        <element label="Expiration Date" max_length="40" name="expiration_date" type="glide_date"/>
+        <element label="Risk Accepted" max_length="40" name="risk_acceptance" type="boolean"/>
+        <element label="Conditions/Restrictions" max_length="2000" name="conditions" type="string"/>
+        <element label="Requesting User" max_length="32" name="requesting_user" reference="sys_user" type="reference"/>
+    </element>
+</database>

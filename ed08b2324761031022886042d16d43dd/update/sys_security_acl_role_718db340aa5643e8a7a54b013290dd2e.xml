@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
-  <sys_security_acl_role action="INSERT_OR_UPDATE">
-    <sys_id>718db340aa5643e8a7a54b013290dd2e</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sys_security_acl_role_718db340aa5643e8a7a54b013290dd2e</sys_update_name>
-    <sys_security_acl>36d15cc3c2fc40c79b5f417cc3114d1c</sys_security_acl>
-    <sys_user_role name="x_2099405_shadow_0.soc_analyst">8f552aeaad4843f58bae089069feaa2b</sys_user_role>
-  </sys_security_acl_role>
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 05:35:52</sys_created_on>
+        <sys_id>718db340aa5643e8a7a54b013290dd2e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2099405_shadow_0_sec_incident.</sys_name>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_security_acl display_value="x_2099405_shadow_0_sec_incident">36d15cc3c2fc40c79b5f417cc3114d1c</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_718db340aa5643e8a7a54b013290dd2e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 05:35:52</sys_updated_on>
+        <sys_user_role display_value="x_2099405_shadow_0.soc_analyst" name="x_2099405_shadow_0.soc_analyst">8f552aeaad4843f58bae089069feaa2b</sys_user_role>
+    </sys_security_acl_role>
 </record_update>

@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
-  <sp_widget action="INSERT_OR_UPDATE">
-    <sys_id>fc1ebf5e8c2f4496ae0a5731cb174af1</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sp_widget_fc1ebf5e8c2f4496ae0a5731cb174af1</sys_update_name>
-    <category>custom</category>
-    <client_script><![CDATA[api.controller = function() {
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
   var c = this;
   c.data = c.data || {};
   c.searchTerm = '';
@@ -25,8 +22,8 @@
   };
 };
 ]]></client_script>
-    <controller_as>c</controller_as>
-    <css><![CDATA[.sgx-device-list { padding: 10px 0; }
+        <controller_as>c</controller_as>
+        <css>.sgx-device-list { padding: 10px 0; }
 .sgx-panel { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; }
 .sgx-panel-heading { background: #161b22; border-bottom: 1px solid #30363d; border-radius: 8px 8px 0 0; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
 .sgx-panel-heading .panel-title { color: #e6edf3; font-size: 15px; font-weight: 600; margin: 0; }
@@ -49,22 +46,22 @@
 .badge-success { background: rgba(63,185,80,0.15); color: #3fb950; }
 .empty-state { text-align: center; padding: 40px; color: #8b949e; }
 .empty-state .glyphicon { font-size: 32px; margin-bottom: 10px; display: block; }
-]]></css>
-    <data_table>sp_instance</data_table>
-    <demo_data/>
-    <description>Device inventory table with risk scoring and search</description>
-    <docs/>
-    <field_list/>
-    <has_preview>false</has_preview>
-    <id>x_2099405_shadow_0_device_list</id>
-    <internal>false</internal>
-    <link>function link(scope, element, attrs, controller) {
-}</link>
-    <name>SGX Device List</name>
-    <option_schema/>
-    <public>false</public>
-    <roles/>
-    <script><![CDATA[(function() {
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Device inventory table with risk scoring and search</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_2099405_shadow_0_device_list</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>SGX Device List</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
   data.devices = [];
   data.totalCount = 0;
   data.filter = '';
@@ -107,8 +104,20 @@
   }
 })();
 ]]></script>
-    <servicenow>false</servicenow>
-    <template><![CDATA[<div class="sgx-device-list">
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 09:41:27</sys_created_on>
+        <sys_id>fc1ebf5e8c2f4496ae0a5731cb174af1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SGX Device List</sys_name>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sp_widget_fc1ebf5e8c2f4496ae0a5731cb174af1</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 09:41:27</sys_updated_on>
+        <template><![CDATA[<div class="sgx-device-list">
   <div class="panel panel-default sgx-panel">
     <div class="panel-heading sgx-panel-heading">
       <h4 class="panel-title">Device Inventory <span class="badge sgx-badge">{{c.data.totalCount}}</span></h4>
@@ -149,5 +158,5 @@
   </div>
 </div>
 ]]></template>
-  </sp_widget>
+    </sp_widget>
 </record_update>

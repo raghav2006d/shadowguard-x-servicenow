@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="protocol" table="x_2099405_shadow_0_telemetry" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>protocol</element>
+            <name>x_2099405_shadow_0_telemetry</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-22 05:35:06</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>protocol</sys_name>
+            <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+            <sys_update_name>sys_choice_x_2099405_shadow_0_telemetry_protocol</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-22 05:35:06</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>protocol</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>custom</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_telemetry</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:58</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:58</sys_updated_on>
+            <value>custom</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>protocol</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>dns</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_telemetry</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:58</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:58</sys_updated_on>
+            <value>dns</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>protocol</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>ftp</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_telemetry</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:58</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:58</sys_updated_on>
+            <value>ftp</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>protocol</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>http</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_telemetry</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:58</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:58</sys_updated_on>
+            <value>http</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>protocol</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>https</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_telemetry</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:58</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:58</sys_updated_on>
+            <value>https</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>protocol</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>smtp</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_telemetry</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:58</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:58</sys_updated_on>
+            <value>smtp</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>protocol</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>ssh</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_telemetry</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:58</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:58</sys_updated_on>
+            <value>ssh</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

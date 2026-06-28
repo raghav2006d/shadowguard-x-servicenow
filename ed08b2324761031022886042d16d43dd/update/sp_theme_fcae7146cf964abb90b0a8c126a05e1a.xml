@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_theme">
-  <sp_theme action="INSERT_OR_UPDATE">
-    <sys_id>fcae7146cf964abb90b0a8c126a05e1a</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sp_theme_fcae7146cf964abb90b0a8c126a05e1a</sys_update_name>
-    <css_variables>
+    <sp_theme action="INSERT_OR_UPDATE">
+        <css_variables>
     // ShadowGuard X - Dark Cybersecurity Theme
     // Background colors
     $brand-primary:         #58a6ff !default;
@@ -70,15 +67,28 @@
     $dropdown-link-hover-bg: #161b22 !default;
     $dropdown-divider-bg:   #30363d !default;
   </css_variables>
-    <footer/>
-    <footer_fixed>true</footer_fixed>
-    <header>bb579c9756d741888935cd54ddc16a86</header>
-    <icon/>
-    <logo/>
-    <logo_alt_text/>
-    <matching_now_experience_theme/>
-    <name>ShadowGuard X Dark Theme</name>
-    <navbar_fixed>true</navbar_fixed>
-    <turn_off_scss_compilation>false</turn_off_scss_compilation>
-  </sp_theme>
+        <footer/>
+        <footer_fixed>true</footer_fixed>
+        <header display_value="SGX Portal Header">bb579c9756d741888935cd54ddc16a86</header>
+        <icon/>
+        <logo/>
+        <logo_alt_text/>
+        <matching_now_experience_theme/>
+        <name>ShadowGuard X Dark Theme</name>
+        <navbar_fixed>true</navbar_fixed>
+        <sys_class_name>sp_theme</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 09:41:26</sys_created_on>
+        <sys_id>fcae7146cf964abb90b0a8c126a05e1a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ShadowGuard X Dark Theme</sys_name>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sp_theme_fcae7146cf964abb90b0a8c126a05e1a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 09:41:26</sys_updated_on>
+        <turn_off_scss_compilation>false</turn_off_scss_compilation>
+    </sp_theme>
+    <sys_translated_text action="delete_multiple" query="documentkey=fcae7146cf964abb90b0a8c126a05e1a"/>
 </record_update>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="4d02faa9592c4389898d70cb1dd013ee" label="Network Telemetry" name="x_2099405_shadow_0_telemetry" type="collection">
+        <element label="Geolocation" max_length="100" name="geolocation" type="string"/>
+        <element label="Device" mandatory="true" max_length="32" name="device" reference="x_2099405_shadow_0_device" type="reference"/>
+        <element choice="1" label="Protocol" max_length="40" name="protocol" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="ssh" value="ssh"/>
+                <element inactive_on_update="false" label="dns" value="dns"/>
+                <element inactive_on_update="false" label="https" value="https"/>
+                <element inactive_on_update="false" label="ftp" value="ftp"/>
+                <element inactive_on_update="false" label="custom" value="custom"/>
+                <element inactive_on_update="false" label="smtp" value="smtp"/>
+                <element inactive_on_update="false" label="http" value="http"/>
+            </choice>
+        </element>
+        <element label="Transfer Volume (MB)" max_length="20" name="transfer_volume_mb" type="decimal"/>
+        <element label="Timestamp" max_length="40" name="timestamp" type="glide_date_time"/>
+        <element label="Software" max_length="32" name="software" reference="x_2099405_shadow_0_software" type="reference"/>
+        <element label="Destination IP" max_length="45" name="destination_ip" type="string"/>
+        <element label="Anomalous" max_length="40" name="is_anomalous" type="boolean"/>
+        <element choice="1" label="Direction" max_length="40" name="direction" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="outbound" value="outbound"/>
+                <element inactive_on_update="false" label="inbound" value="inbound"/>
+            </choice>
+        </element>
+        <element display="true" label="Destination Domain" max_length="255" name="destination_domain" type="string"/>
+        <index name="index">
+            <element name="device"/>
+        </index>
+        <index name="index2">
+            <element name="software"/>
+        </index>
+    </element>
+</database>

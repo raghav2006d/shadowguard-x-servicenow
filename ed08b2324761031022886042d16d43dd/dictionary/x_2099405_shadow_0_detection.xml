@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="5786e063df5f441fabc7cc9b35cf3d1a" label="Shadow IT Detection" name="x_2099405_shadow_0_detection" type="collection">
+        <element label="Detected At" max_length="40" name="detected_at" type="glide_date_time"/>
+        <element label="Device" mandatory="true" max_length="32" name="device" reference="x_2099405_shadow_0_device" type="reference"/>
+        <element choice="1" label="Detection Source" max_length="40" name="detection_source" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="network_monitor" value="network_monitor"/>
+                <element inactive_on_update="false" label="cmdb_scan" value="cmdb_scan"/>
+                <element inactive_on_update="false" label="endpoint_agent" value="endpoint_agent"/>
+                <element inactive_on_update="false" label="user_report" value="user_report"/>
+                <element inactive_on_update="false" label="siem" value="siem"/>
+            </choice>
+        </element>
+        <element label="Raw Event Data" max_length="4000" name="raw_event_data" type="string"/>
+        <element choice="3" default="new" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="confirmed" value="confirmed"/>
+                <element inactive_on_update="false" label="triaging" value="triaging"/>
+                <element inactive_on_update="false" label="false_positive" value="false_positive"/>
+                <element inactive_on_update="false" label="new" value="new"/>
+                <element inactive_on_update="false" label="resolved" value="resolved"/>
+            </choice>
+        </element>
+        <element choice="1" label="Assigned Agent" max_length="40" name="assigned_agent" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="risk_agent" value="risk_agent"/>
+                <element inactive_on_update="false" label="remediation_agent" value="remediation_agent"/>
+                <element inactive_on_update="false" label="compliance_agent" value="compliance_agent"/>
+                <element inactive_on_update="false" label="detection_agent" value="detection_agent"/>
+            </choice>
+        </element>
+        <element label="User" max_length="32" name="user" reference="sys_user" type="reference"/>
+        <element label="Detected Software" max_length="32" name="software" reference="x_2099405_shadow_0_software" type="reference"/>
+        <element label="AI Confidence %" max_length="40" name="confidence" type="integer"/>
+        <element choice="3" display="true" label="Detection Type" mandatory="true" max_length="40" name="detection_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="unauthorized_access" value="unauthorized_access"/>
+                <element inactive_on_update="false" label="saas_login" value="saas_login"/>
+                <element inactive_on_update="false" label="installation" value="installation"/>
+                <element inactive_on_update="false" label="cloud_api" value="cloud_api"/>
+                <element inactive_on_update="false" label="browser_extension" value="browser_extension"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="device"/>
+        </index>
+        <index name="index2">
+            <element name="software"/>
+        </index>
+        <index name="index3">
+            <element name="user"/>
+        </index>
+    </element>
+</database>

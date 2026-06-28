@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="da6ecfd63840482485b8fe801a7df673" label="App Fingerprint" name="x_2099405_shadow_0_fingerprint" type="collection">
+        <element label="Binary Signature" max_length="500" name="binary_signature" type="string"/>
+        <element label="Certificate Issuer" max_length="200" name="certificate_issuer" type="string"/>
+        <element label="Software" mandatory="true" max_length="32" name="software" reference="x_2099405_shadow_0_software" type="reference"/>
+        <element label="Known Malicious" max_length="40" name="known_malicious" type="boolean"/>
+        <element label="First Seen" max_length="40" name="first_seen" type="glide_date_time"/>
+        <element label="Reputation Score" max_length="40" name="reputation_score" type="integer"/>
+        <element label="Digitally Signed" max_length="40" name="is_signed" type="boolean"/>
+        <element display="true" label="SHA-256 Hash" max_length="64" name="hash_sha256" type="string"/>
+        <index name="index">
+            <element name="software"/>
+        </index>
+    </element>
+</database>

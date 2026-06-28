@@ -1,17 +1,16 @@
-<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_client">
-  <sys_script_client action="INSERT_OR_UPDATE">
-    <sys_id>116521bbc16d46f994d3f4cdc5ef6462</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sys_script_client_116521bbc16d46f994d3f4cdc5ef6462</sys_update_name>
-    <active>true</active>
-    <applies_extended>false</applies_extended>
-    <description>On load of detection form: shows info message for high-confidence confirmed detections and hides assigned_agent field for new detections.</description>
-    <field/>
-    <global>true</global>
-    <isolate_script>false</isolate_script>
-    <messages/>
-    <name>Detection Form onLoad</name>
-    <script><![CDATA[function onLoad() {
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description>On load of detection form: shows info message for high-confidence confirmed detections and hides assigned_agent field for new detections.</description>
+        <field/>
+        <global>true</global>
+        <isolate_script>false</isolate_script>
+        <messages/>
+        <name>Detection Form onLoad</name>
+        <order/>
+        <script><![CDATA[function onLoad() {
     var status = g_form.getValue('status');
     var confidence = parseInt(g_form.getValue('confidence'), 10);
 
@@ -26,9 +25,24 @@
     }
 }
 ]]></script>
-    <table>x_2099405_shadow_0_detection</table>
-    <type>onLoad</type>
-    <ui_type>10</ui_type>
-    <view/>
-  </sys_script_client>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 06:16:58</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>116521bbc16d46f994d3f4cdc5ef6462</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Detection Form onLoad</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sys_script_client_116521bbc16d46f994d3f4cdc5ef6462</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 06:16:58</sys_updated_on>
+        <table>x_2099405_shadow_0_detection</table>
+        <type>onLoad</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
 </record_update>

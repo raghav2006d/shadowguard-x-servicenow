@@ -1,15 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_column">
-  <sp_column action="INSERT_OR_UPDATE">
-    <sys_id>1ba404a4910a4ef1861968a5910ae5bc</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sp_column_1ba404a4910a4ef1861968a5910ae5bc</sys_update_name>
-    <class_name/>
-    <order>1</order>
-    <semantic_tag/>
-    <size>12</size>
-    <size_lg/>
-    <size_sm>12</size_sm>
-    <size_xs/>
-    <sp_row>017d3144e4df4e858648862d4d312b1f</sp_row>
-  </sp_column>
+    <sp_column action="INSERT_OR_UPDATE">
+        <aria_label/>
+        <class_name/>
+        <order>1</order>
+        <semantic_tag/>
+        <size>12</size>
+        <size_lg/>
+        <size_sm>12</size_sm>
+        <size_xs/>
+        <sp_row display_value="1">017d3144e4df4e858648862d4d312b1f</sp_row>
+        <sys_class_name>sp_column</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 09:41:24</sys_created_on>
+        <sys_id>1ba404a4910a4ef1861968a5910ae5bc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>1</sys_name>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sp_column_1ba404a4910a4ef1861968a5910ae5bc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 09:41:24</sys_updated_on>
+    </sp_column>
 </record_update>

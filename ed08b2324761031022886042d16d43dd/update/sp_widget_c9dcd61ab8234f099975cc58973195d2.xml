@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
-  <sp_widget action="INSERT_OR_UPDATE">
-    <sys_id>c9dcd61ab8234f099975cc58973195d2</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sp_widget_c9dcd61ab8234f099975cc58973195d2</sys_update_name>
-    <category>custom</category>
-    <client_script><![CDATA[api.controller = function() {
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
   var c = this;
   c.data = c.data || {};
   c.aiQuery = '';
@@ -26,8 +23,8 @@
   };
 };
 ]]></client_script>
-    <controller_as>c</controller_as>
-    <css><![CDATA[.sgx-ai-risk { padding: 10px 0; }
+        <controller_as>c</controller_as>
+        <css>.sgx-ai-risk { padding: 10px 0; }
 .risk-gauge-panel { background: #1c2128; border: 1px solid #30363d; border-radius: 8px; padding: 24px; text-align: center; margin-bottom: 15px; }
 .risk-gauge-panel .panel-title { color: #e6edf3; font-size: 14px; font-weight: 600; margin-bottom: 20px; }
 .gauge-container { margin-bottom: 15px; }
@@ -61,22 +58,22 @@
 .accent { color: #58a6ff; }
 .critical { color: #f85149; }
 .warning { color: #f0883e; }
-]]></css>
-    <data_table>sp_instance</data_table>
-    <demo_data/>
-    <description>AI-powered risk analysis with gauge, reasoning, and Ask AI interface</description>
-    <docs/>
-    <field_list/>
-    <has_preview>false</has_preview>
-    <id>x_2099405_shadow_0_ai_risk</id>
-    <internal>false</internal>
-    <link>function link(scope, element, attrs, controller) {
-}</link>
-    <name>SGX AI Risk Analysis</name>
-    <option_schema/>
-    <public>false</public>
-    <roles/>
-    <script><![CDATA[(function() {
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>AI-powered risk analysis with gauge, reasoning, and Ask AI interface</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_2099405_shadow_0_ai_risk</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>SGX AI Risk Analysis</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
   data.overallRiskScore = 0;
   data.riskLevel = 'low';
   data.confidenceScore = 0;
@@ -126,8 +123,20 @@
   }
 })();
 ]]></script>
-    <servicenow>false</servicenow>
-    <template><![CDATA[<div class="sgx-ai-risk">
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 09:41:27</sys_created_on>
+        <sys_id>c9dcd61ab8234f099975cc58973195d2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SGX AI Risk Analysis</sys_name>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sp_widget_c9dcd61ab8234f099975cc58973195d2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 09:41:27</sys_updated_on>
+        <template><![CDATA[<div class="sgx-ai-risk">
   <div class="row">
     <div class="col-md-4 col-xs-12">
       <div class="risk-gauge-panel">
@@ -185,5 +194,5 @@
   </div>
 </div>
 ]]></template>
-  </sp_widget>
+    </sp_widget>
 </record_update>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="3e4c8d77178f4332adc548014f712ceb" label="AI Agent Log" name="x_2099405_shadow_0_agent_log" type="collection">
+        <element choice="3" display="true" label="Agent Name" mandatory="true" max_length="40" name="agent_name" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="remediation_agent" value="remediation_agent"/>
+                <element inactive_on_update="false" label="risk_intelligence_agent" value="risk_intelligence_agent"/>
+                <element inactive_on_update="false" label="orchestrator" value="orchestrator"/>
+                <element inactive_on_update="false" label="detection_agent" value="detection_agent"/>
+                <element inactive_on_update="false" label="compliance_agent" value="compliance_agent"/>
+            </choice>
+        </element>
+        <element label="Confidence Score" max_length="40" name="confidence_score" type="integer"/>
+        <element choice="3" label="Action Type" max_length="40" name="action_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="execute" value="execute"/>
+                <element inactive_on_update="false" label="recommend" value="recommend"/>
+                <element inactive_on_update="false" label="analyze" value="analyze"/>
+                <element inactive_on_update="false" label="score" value="score"/>
+                <element inactive_on_update="false" label="escalate" value="escalate"/>
+                <element inactive_on_update="false" label="communicate" value="communicate"/>
+            </choice>
+        </element>
+        <element label="Processing Time (ms)" max_length="40" name="processing_time_ms" type="integer"/>
+        <element label="Executed At" max_length="40" name="executed_at" type="glide_date_time"/>
+        <element label="Decision" max_length="500" name="decision_made" type="string"/>
+        <element label="Related Detection" max_length="32" name="detection" reference="x_2099405_shadow_0_detection" type="reference"/>
+        <element choice="3" default="success" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="success" value="success"/>
+                <element inactive_on_update="false" label="timeout" value="timeout"/>
+                <element inactive_on_update="false" label="failed" value="failed"/>
+                <element inactive_on_update="false" label="pending_review" value="pending_review"/>
+            </choice>
+        </element>
+        <element label="Output Payload" max_length="4000" name="output_payload" type="string"/>
+        <element label="Input Payload" max_length="4000" name="input_payload" type="string"/>
+        <index name="index">
+            <element name="detection"/>
+        </index>
+    </element>
+</database>

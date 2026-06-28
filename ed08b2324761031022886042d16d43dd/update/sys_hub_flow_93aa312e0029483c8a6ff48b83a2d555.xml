@@ -1,168 +1,292 @@
-<?xml version="1.0" encoding="UTF-8"?><record_update>
-  <sys_hub_flow action="INSERT_OR_UPDATE">
-    <sys_id>93aa312e0029483c8a6ff48b83a2d555</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sys_hub_flow_93aa312e0029483c8a6ff48b83a2d555</sys_update_name>
-    <access>public</access>
-    <active>false</active>
-    <annotation/>
-    <category/>
-    <description>Handles approval routing for new shadow IT exception requests</description>
-    <flow_priority>MEDIUM</flow_priority>
-    <generation_source>fluent</generation_source>
-    <internal_name>shadowguard_exception_approval_workflow</internal_name>
-    <label_cache>[{"name":"Created_1.current","label":"Trigger - Record Created➛x_2099405_shadow_0_exception Record","type":"reference","base_type":"reference","usedInstances":{"54c58aa2-af0b-4a83-bc3e-806ded2650ec":["record"],"d5025947-65a5-4e60-999b-a2da2d544903":["record"],"5a6565d0-d8a4-44a3-be38-fb9f5bbd503c":["record"]},"attributes":{}},{"name":"54c58aa2-af0b-4a83-bc3e-806ded2650ec.approval_state","label":"54c58aa2-af0b-4a83-bc3e-806ded2650ec➛approval_state","type":"choice","base_type":"choice","usedInstances":{"ceec7d05-ae57-482a-bd4f-16224bd6f1c9":["condition"]},"attributes":{}}]</label_cache>
-    <name>ShadowGuard - Exception Approval Workflow</name>
-    <run_as>user</run_as>
-    <run_with_roles/>
-    <show_draft_actions>false</show_draft_actions>
-    <status>draft</status>
-    <sys_policy/>
-    <type>flow</type>
-    <version>2</version>
-  <version_record/>
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>false</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes/>
+        <authored_on_release_version/>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <compiler_build/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>Handles approval routing for new shadow IT exception requests</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source>fluent</generation_source>
+        <internal_name>shadowguard_exception_approval_workflow</internal_name>
+        <label_cache>[{"name":"Created_1.current","label":"Trigger - Record Created➛x_2099405_shadow_0_exception Record","type":"reference","base_type":"reference","usedInstances":{"54c58aa2-af0b-4a83-bc3e-806ded2650ec":["record"],"d5025947-65a5-4e60-999b-a2da2d544903":["record"],"5a6565d0-d8a4-44a3-be38-fb9f5bbd503c":["record"]},"attributes":{}},{"name":"54c58aa2-af0b-4a83-bc3e-806ded2650ec.approval_state","label":"54c58aa2-af0b-4a83-bc3e-806ded2650ec➛approval_state","type":"choice","base_type":"choice","usedInstances":{"ceec7d05-ae57-482a-bd4f-16224bd6f1c9":["condition"]},"attributes":{}}]</label_cache>
+        <latest_snapshot/>
+        <master_snapshot/>
+        <master_snapshot_digest/>
+        <name>ShadowGuard - Exception Approval Workflow</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>draft</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:07:02</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>93aa312e0029483c8a6ff48b83a2d555</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ShadowGuard - Exception Approval Workflow</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sys_hub_flow_93aa312e0029483c8a6ff48b83a2d555</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:07:02</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record/>
     </sys_hub_flow>
-  <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=93aa312e0029483c8a6ff48b83a2d555^sys_idNOT IN4ac8192592974c18a0665bbc4db4ce58"/>
-  <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>4ac8192592974c18a0665bbc4db4ce58</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <category/>
-    <comment/>
-    <flow>93aa312e0029483c8a6ff48b83a2d555</flow>
-    <name>Created</name>
-    <trigger_definition>798916a0c31322002841b63b12d3ae7c</trigger_definition>
-    <trigger_inputs>H4sIAAAAAAAAA71WUWvbMBD+K0JPG3iQje2hedvWDQLdCmu7PYwiFOsciymnIJ2TmJL/PuTYqew4TUPcPgWflLvvvvtOd38fODk9m4GboCeJKdyUfqL4mPOEGzkFw8f8Vk4N8IRrJHAozW25AD7mFMwC5TycKVgAKkDa/jXNrU7hSnvi47/3CZ9LVJKsK/mYXAEJt06B4+P3o1HCKxe1P57wpTRF+F6LD6OLi4+jT8LnUtmVGAlYp7AgbTFE1H5hZPn7pNvfNZg6O586vaDPKekl8HEmjYeAWxvlALeoF9LJOVAA+sCpJ+sO8jZhm03yHHZ/FciukX1bUyBQserPfp/uLaVHqH7gWUNI4JknPLuK4lhkaeEcIDGJikETk5qY2WQuZ7B1nN2AgZRA7djJ7nz89UN7r3FWG0K2u+CVZT+6KWMIDW3nBG1rq77UIy5XoLAomowjmTVQO3rqmM8Xzq5+BxEdVYQkcnpaEPjgV6plkJRqar05QXB/ckB2A95rG36JAqVnS25qKe8WPbOOfbGUs0nwLSvWKvH9tPguttVohlQhWhT6MUQM7TposcF3AMqASJ6D4s6DY8PDOKVDVjmg8Ds5LNt17XRI2/oyDdIB9AwJD9cjmbErNsHz20JiudcVwbdGJrFkqUWCNQ2otqlM/82cLVAdivt4g71RkMnC0Nshn3/r4GkA7RuvJO8QXGiMlR0z1dV3z9nLqPwRV7/+htH0V4tK1+tQV9HNkT9plTvMdhrFarjeZ3hQXuMUelD0sdDmdSWRvCArpFIicrdbpeZWgbmM2Kk5FxoXBXm+ibgTFqPFsPAgIlqDv1OHdTUdBpvUfU+SddVzVHhwAz4FFkHYrHfo6YzVBIBi05JRDiyzxtiVxlmFY9hlIBSlC+bSMrTE3KvAOXkUh6A983hbvU4ztYwvOI07mI4JdeCdtfJe6XmvB2ZGKxBmezbEI9ZOuXY8xGtW+YiyPF6NVm5PwXuSsKO1uP8PlCeFFBAQAAA=</trigger_inputs>
-    <trigger_outputs/>
-    <trigger_type>record_create</trigger_type>
-  </sys_hub_trigger_instance_v2>
-  <sys_hub_action_instance_v2 action="delete_multiple" query="flow=93aa312e0029483c8a6ff48b83a2d555^sys_idNOT INb33de1e04d134952b82d94ad6c57a5aa,54c58aa2af0b4a83bc3e806ded2650ec,d502594765a54e60999ba2da2d544903,496354f7405648c09e33ba161c2bc0a5,5a6565d0d8a444a3be38fb9f5bbd503c,ac5c69b81f7a4cb9887816e91a26e6fd"/>
-  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>b33de1e04d134952b82d94ad6c57a5aa</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <action_type>5bc1bcc6531003003bf1d9109ec587d4</action_type>
-    <action_type_parent>5bc1bcc6531003003bf1d9109ec587d4</action_type_parent>
-    <active>true</active>
-    <comment>Log new exception request</comment>
-    <display_text/>
-    <flow>93aa312e0029483c8a6ff48b83a2d555</flow>
-    <generation_source/>
-    <order>1</order>
-    <parent_ui_id/>
-    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
-    <ui_id>b33de1e0-4d13-4952-b82d-94ad6c57a5aa</ui_id>
-    <updation_source/>
-    <values>H4sIAAAAAAAAA6WPQQrCMBRErxL+ul6gOy/g0o2IfNJp/ZgmMflNLSV3l+4sbgS3j2HezGUlzyOoJReGm0OBo4YKu2lj4vtADXWSo+PlvKfZJol6tCoF1PbsMhqKnHiEIlG7ki5xy9t7EAuqtdnJRuTMAz50J8wGL4uoErxJeE7IahIspKAzByNeVFjFD4ZjTKGwM3NIj96F+Xvnv3U/H8yaxA9U6/UNAwnsUE8BAAA=</values>
-  </sys_hub_action_instance_v2>
-  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>54c58aa2af0b4a83bc3e806ded2650ec</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <action_type>f8f2e9920b10030085c083eb37673abd</action_type>
-    <action_type_parent>f8f2e9920b10030085c083eb37673abd</action_type_parent>
-    <active>true</active>
-    <comment>Request approval for exception</comment>
-    <display_text/>
-    <flow>93aa312e0029483c8a6ff48b83a2d555</flow>
-    <generation_source/>
-    <order>2</order>
-    <parent_ui_id/>
-    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
-    <ui_id>54c58aa2-af0b-4a83-bc3e-806ded2650ec</ui_id>
-    <updation_source/>
-    <values>H4sIAAAAAAAAA82SPU/DMBCG/0p0c4TK19BsFRMDCyAWgqyrfVAjxzFnuzSK8t9R3DYNahFhY7L83nun5z6eW7BYERSgIgmFgSCHNZrYS20JKIOubQlFCUzvJEMJeQm9T4TGUQqgDBHNEEha223/kXFX4HL0PeQqbHxyerkiFc1W/aYIg0syO72DHJT2zmDz9L8pvWTtwkIGvSYoXtF4ysEhY0WBGIoW+vJQHCpseXVF0HX5sBd0jus1GiFrq3TP5UcrWqQo+fvUtl/Y5u54QqdNkwEHAo6G/De4gEszvpiNuJjN51eza+FXqOpPMRO0keR67GOuX9yTAROFSEhjOCZZsxrfc3vDhIGUOD+TkZls6E4d1A+2yTyqlrEiG4RWp1fJhD61uCd7SP1nt4/ZMICM6SOSD+nVTD7bpx8T/zV9+m0G1vYNuu7lC2joFPgpBAAA</values>
-  </sys_hub_action_instance_v2>
-  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>d502594765a54e60999ba2da2d544903</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <action_type>f9d01dd2c31332002841b63b12d3aea1</action_type>
-    <action_type_parent>f9d01dd2c31332002841b63b12d3aea1</action_type_parent>
-    <active>true</active>
-    <comment>Update exception to approved</comment>
-    <display_text/>
-    <flow>93aa312e0029483c8a6ff48b83a2d555</flow>
-    <generation_source/>
-    <order>4</order>
-    <parent_ui_id>ceec7d05-ae57-482a-bd4f-16224bd6f1c9</parent_ui_id>
-    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
-    <ui_id>d5025947-65a5-4e60-999b-a2da2d544903</ui_id>
-    <updation_source/>
-    <values>H4sIAAAAAAAAA43QwWrDMAyA4XfROYysrIcEdhilD7BLL2UTmq1SgxMbWckSgt99LIOQrZTlKPEfPuk8QUsNQw1KH55xHgroyXffywF3ZVU9lXtMV7LhE0vkwXBUF1oowLoUPY2nbXUy4qK+GHU9Q30hn7iASEINKwvUE+gY/1ByLhahsAliV7ppOgiTssXHB9OJcKs537LuZZs9Npiu4VbR2V+g2ZFWoOVaTErapWeKUULP9v34euv6p97+Lm6iJ2X8YeT89gWnzpV01gEAAA==</values>
-  </sys_hub_action_instance_v2>
-  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>496354f7405648c09e33ba161c2bc0a5</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <action_type>5bc1bcc6531003003bf1d9109ec587d4</action_type>
-    <action_type_parent>5bc1bcc6531003003bf1d9109ec587d4</action_type_parent>
-    <active>true</active>
-    <comment>Log exception approved</comment>
-    <display_text/>
-    <flow>93aa312e0029483c8a6ff48b83a2d555</flow>
-    <generation_source/>
-    <order>5</order>
-    <parent_ui_id>ceec7d05-ae57-482a-bd4f-16224bd6f1c9</parent_ui_id>
-    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
-    <ui_id>496354f7-4056-48c0-9e33-ba161c2bc0a5</ui_id>
-    <updation_source/>
-    <values>H4sIAAAAAAAAA42OvQoCMRAGX0W+Ok+QzsJXsBGRJbcXF/KzJDF4HHn34zoPLWyHgZnbikSRYRGyfwTuHGDQKbx2JmnOMJikaqDleqTVFdF2dk06w84UKhsoFYrcuMCuaIvuvntmcYwxzCEWuVby/JG7vB1rk5xOpFpy5+k7/tP5e6W2IsljjPsGb1qdVfkAAAA=</values>
-  </sys_hub_action_instance_v2>
-  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>5a6565d0d8a444a3be38fb9f5bbd503c</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <action_type>f9d01dd2c31332002841b63b12d3aea1</action_type>
-    <action_type_parent>f9d01dd2c31332002841b63b12d3aea1</action_type_parent>
-    <active>true</active>
-    <comment>Update exception to denied</comment>
-    <display_text/>
-    <flow>93aa312e0029483c8a6ff48b83a2d555</flow>
-    <generation_source/>
-    <order>7</order>
-    <parent_ui_id>2d1757be-85bd-4cda-a527-dc3fee7903d5</parent_ui_id>
-    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
-    <ui_id>5a6565d0-d8a4-44a3-be38-fb9f5bbd503c</ui_id>
-    <updation_source/>
-    <values>H4sIAAAAAAAAA43QwWoCMRDG8XeZ8yJr0YMLPZTSB+jFi+gwJl9pIJsNyeyqLHl30YJopWWPM/wPv5nNSEFaUEMqew++DhUN4vvL8sgv9Wq1qJecv8V2B64ZR4OorgtUkXU5ejmtp9XZJBf1zagbQM2X+IyKoiRpoUjUjKSn+ItSSnUTJpgu2TvdOL4niMLyfGb6lBC0lGfWX9lkj+1M3yIoO/sAujryHeh2LWcV7fOrRXCwu4/PZ9W/7fRXoY1eFPxDKGV7Bum2qgXSAQAA</values>
-  </sys_hub_action_instance_v2>
-  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>ac5c69b81f7a4cb9887816e91a26e6fd</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <action_type>5bc1bcc6531003003bf1d9109ec587d4</action_type>
-    <action_type_parent>5bc1bcc6531003003bf1d9109ec587d4</action_type_parent>
-    <active>true</active>
-    <comment>Log exception denied</comment>
-    <display_text/>
-    <flow>93aa312e0029483c8a6ff48b83a2d555</flow>
-    <generation_source/>
-    <order>8</order>
-    <parent_ui_id>2d1757be-85bd-4cda-a527-dc3fee7903d5</parent_ui_id>
-    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
-    <ui_id>ac5c69b8-1f7a-4cb9-8878-16e91a26e6fd</ui_id>
-    <updation_source/>
-    <values>H4sIAAAAAAAAA42OQQrCMBQFryJvnRNk58IruBGRT/JaP6RJSGKxlNy9dGfRhdthYOa2IspEWIQ0PgJnBhjMEl470zgkGHitOchyPdLqiuZ2dk1nwg4SKg2yFJnYWGBXtCXvvnsmdUTv5hCbWKuM/Mhd3o65aYonz6j03+kfxt8btRWNI3q/b94UStr1AAAA</values>
-  </sys_hub_action_instance_v2>
-  <sys_hub_alias_mapping action="delete_multiple" query="source_id=b33de1e04d134952b82d94ad6c57a5aa"/>
-  <sys_hub_alias_mapping action="delete_multiple" query="source_id=54c58aa2af0b4a83bc3e806ded2650ec"/>
-  <sys_hub_alias_mapping action="delete_multiple" query="source_id=d502594765a54e60999ba2da2d544903"/>
-  <sys_hub_alias_mapping action="delete_multiple" query="source_id=496354f7405648c09e33ba161c2bc0a5"/>
-  <sys_hub_alias_mapping action="delete_multiple" query="source_id=5a6565d0d8a444a3be38fb9f5bbd503c"/>
-  <sys_hub_alias_mapping action="delete_multiple" query="source_id=ac5c69b81f7a4cb9887816e91a26e6fd"/>
-  <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=93aa312e0029483c8a6ff48b83a2d555^sys_idNOT INceec7d05ae57482abd4f16224bd6f1c9,2d1757be85bd4cdaa527dc3fee7903d5"/>
-  <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>ceec7d05ae57482abd4f16224bd6f1c9</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <comment/>
-    <flow>93aa312e0029483c8a6ff48b83a2d555</flow>
-    <logic_definition>af4e1945c3e232002841b63b12d3ae3e</logic_definition>
-    <order>3</order>
-    <ui_id>ceec7d05-ae57-482a-bd4f-16224bd6f1c9</ui_id>
-    <values>H4sIAAAAAAAAA63QwWrDMAwG4HfRORmhbUoI9NBj72WXUYYiK6uoYxvLSSnG7z5CO+gD7CZ9v5BAGfycwpz07I+q8uOg/7pUsGAUHCzrszVMouLdebWTW+dfwcPhJPROdx9vo/X3d5O/OoPDiaEH8s5IEu9gPWbn1XJud9R2iJsax2aod9ht64G2XHfN3rDZ7NuG6QNDiH5B+60JE5dyeAIbqMCIBouPz//bSFexJvLrLwEjTpw4Qp9LBUpRQjpSkoWhH9Eql0v5BfK7gNBUAQAA</values>
-  </sys_hub_flow_logic_instance_v2>
-  <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>2d1757be85bd4cdaa527dc3fee7903d5</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <comment/>
-    <flow>93aa312e0029483c8a6ff48b83a2d555</flow>
-    <logic_definition>1f781bf3c32232002841b63b12d3aee6</logic_definition>
-    <order>6</order>
-    <ui_id>2d1757be-85bd-4cda-a527-dc3fee7903d5</ui_id>
-    <values>H4sIAAAAAAAAA6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRKkssykxMykkthnBTUpMzizPz80JAYp55IPVQicq8xNzMZGSh8vyi7LSc/HJksUw4uxYAKGKfk3EAAAA=</values>
-  </sys_hub_flow_logic_instance_v2>
+    <sys_translated_text action="delete_multiple" query="documentkey=93aa312e0029483c8a6ff48b83a2d555"/>
+    <sys_variable_value action="delete_multiple" query="document_key=93aa312e0029483c8a6ff48b83a2d555"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=93aa312e0029483c8a6ff48b83a2d555"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=93aa312e0029483c8a6ff48b83a2d555"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=93aa312e0029483c8a6ff48b83a2d555"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=93aa312e0029483c8a6ff48b83a2d555"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=93aa312e0029483c8a6ff48b83a2d555"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=93aa312e0029483c8a6ff48b83a2d555^sys_idNOT IN4ac8192592974c18a0665bbc4db4ce58"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Exception Approval Workflow">93aa312e0029483c8a6ff48b83a2d555</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:07:02</sys_created_on>
+        <sys_id>4ac8192592974c18a0665bbc4db4ce58</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:07:02</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAAA71WUWvbMBD+K0JPG3iQje2hedvWDQLdCmu7PYwiFOsciymnIJ2TmJL/PuTYqew4TUPcPgWflLvvvvtOd38fODk9m4GboCeJKdyUfqL4mPOEGzkFw8f8Vk4N8IRrJHAozW25AD7mFMwC5TycKVgAKkDa/jXNrU7hSnvi47/3CZ9LVJKsK/mYXAEJt06B4+P3o1HCKxe1P57wpTRF+F6LD6OLi4+jT8LnUtmVGAlYp7AgbTFE1H5hZPn7pNvfNZg6O586vaDPKekl8HEmjYeAWxvlALeoF9LJOVAA+sCpJ+sO8jZhm03yHHZ/FciukX1bUyBQserPfp/uLaVHqH7gWUNI4JknPLuK4lhkaeEcIDGJikETk5qY2WQuZ7B1nN2AgZRA7djJ7nz89UN7r3FWG0K2u+CVZT+6KWMIDW3nBG1rq77UIy5XoLAomowjmTVQO3rqmM8Xzq5+BxEdVYQkcnpaEPjgV6plkJRqar05QXB/ckB2A95rG36JAqVnS25qKe8WPbOOfbGUs0nwLSvWKvH9tPguttVohlQhWhT6MUQM7TposcF3AMqASJ6D4s6DY8PDOKVDVjmg8Ds5LNt17XRI2/oyDdIB9AwJD9cjmbErNsHz20JiudcVwbdGJrFkqUWCNQ2otqlM/82cLVAdivt4g71RkMnC0Nshn3/r4GkA7RuvJO8QXGiMlR0z1dV3z9nLqPwRV7/+htH0V4tK1+tQV9HNkT9plTvMdhrFarjeZ3hQXuMUelD0sdDmdSWRvCArpFIicrdbpeZWgbmM2Kk5FxoXBXm+ibgTFqPFsPAgIlqDv1OHdTUdBpvUfU+SddVzVHhwAz4FFkHYrHfo6YzVBIBi05JRDiyzxtiVxlmFY9hlIBSlC+bSMrTE3KvAOXkUh6A983hbvU4ztYwvOI07mI4JdeCdtfJe6XmvB2ZGKxBmezbEI9ZOuXY8xGtW+YiyPF6NVm5PwXuSsKO1uP8PlCeFFBAQAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=93aa312e0029483c8a6ff48b83a2d555^sys_idNOT IN496354f7405648c09e33ba161c2bc0a5,54c58aa2af0b4a83bc3e806ded2650ec,5a6565d0d8a444a3be38fb9f5bbd503c,ac5c69b81f7a4cb9887816e91a26e6fd,b33de1e04d134952b82d94ad6c57a5aa,d502594765a54e60999ba2da2d544903"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Log">5bc1bcc6531003003bf1d9109ec587d4</action_type>
+        <action_type_parent display_value="">5bc1bcc6531003003bf1d9109ec587d4</action_type_parent>
+        <attributes/>
+        <comment>Log exception approved</comment>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Exception Approval Workflow">93aa312e0029483c8a6ff48b83a2d555</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>ceec7d05-ae57-482a-bd4f-16224bd6f1c9</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:07:02</sys_created_on>
+        <sys_id>496354f7405648c09e33ba161c2bc0a5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:07:02</sys_updated_on>
+        <ui_id>496354f7-4056-48c0-9e33-ba161c2bc0a5</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAAA42OvQoCMRAGX0W+Ok+QzsJXsBGRJbcXF/KzJDF4HHn34zoPLWyHgZnbikSRYRGyfwTuHGDQKbx2JmnOMJikaqDleqTVFdF2dk06w84UKhsoFYrcuMCuaIvuvntmcYwxzCEWuVby/JG7vB1rk5xOpFpy5+k7/tP5e6W2IsljjPsGb1qdVfkAAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=496354f7405648c09e33ba161c2bc0a5"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Ask For Approval">f8f2e9920b10030085c083eb37673abd</action_type>
+        <action_type_parent display_value="">f8f2e9920b10030085c083eb37673abd</action_type_parent>
+        <attributes/>
+        <comment>Request approval for exception</comment>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Exception Approval Workflow">93aa312e0029483c8a6ff48b83a2d555</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:07:02</sys_created_on>
+        <sys_id>54c58aa2af0b4a83bc3e806ded2650ec</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:07:02</sys_updated_on>
+        <ui_id>54c58aa2-af0b-4a83-bc3e-806ded2650ec</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAAA82SPU/DMBCG/0p0c4TK19BsFRMDCyAWgqyrfVAjxzFnuzSK8t9R3DYNahFhY7L83nun5z6eW7BYERSgIgmFgSCHNZrYS20JKIOubQlFCUzvJEMJeQm9T4TGUQqgDBHNEEha223/kXFX4HL0PeQqbHxyerkiFc1W/aYIg0syO72DHJT2zmDz9L8pvWTtwkIGvSYoXtF4ysEhY0WBGIoW+vJQHCpseXVF0HX5sBd0jus1GiFrq3TP5UcrWqQo+fvUtl/Y5u54QqdNkwEHAo6G/De4gEszvpiNuJjN51eza+FXqOpPMRO0keR67GOuX9yTAROFSEhjOCZZsxrfc3vDhIGUOD+TkZls6E4d1A+2yTyqlrEiG4RWp1fJhD61uCd7SP1nt4/ZMICM6SOSD+nVTD7bpx8T/zV9+m0G1vYNuu7lC2joFPgpBAAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=54c58aa2af0b4a83bc3e806ded2650ec"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="">f9d01dd2c31332002841b63b12d3aea1</action_type_parent>
+        <attributes/>
+        <comment>Update exception to denied</comment>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Exception Approval Workflow">93aa312e0029483c8a6ff48b83a2d555</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>2d1757be-85bd-4cda-a527-dc3fee7903d5</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:07:02</sys_created_on>
+        <sys_id>5a6565d0d8a444a3be38fb9f5bbd503c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:07:02</sys_updated_on>
+        <ui_id>5a6565d0-d8a4-44a3-be38-fb9f5bbd503c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAAA43QwWoCMRDG8XeZ8yJr0YMLPZTSB+jFi+gwJl9pIJsNyeyqLHl30YJopWWPM/wPv5nNSEFaUEMqew++DhUN4vvL8sgv9Wq1qJecv8V2B64ZR4OorgtUkXU5ejmtp9XZJBf1zagbQM2X+IyKoiRpoUjUjKSn+ItSSnUTJpgu2TvdOL4niMLyfGb6lBC0lGfWX9lkj+1M3yIoO/sAujryHeh2LWcV7fOrRXCwu4/PZ9W/7fRXoY1eFPxDKGV7Bum2qgXSAQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=5a6565d0d8a444a3be38fb9f5bbd503c"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Log">5bc1bcc6531003003bf1d9109ec587d4</action_type>
+        <action_type_parent display_value="">5bc1bcc6531003003bf1d9109ec587d4</action_type_parent>
+        <attributes/>
+        <comment>Log exception denied</comment>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Exception Approval Workflow">93aa312e0029483c8a6ff48b83a2d555</flow>
+        <generation_source/>
+        <order>8</order>
+        <parent_ui_id>2d1757be-85bd-4cda-a527-dc3fee7903d5</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:07:02</sys_created_on>
+        <sys_id>ac5c69b81f7a4cb9887816e91a26e6fd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:07:02</sys_updated_on>
+        <ui_id>ac5c69b8-1f7a-4cb9-8878-16e91a26e6fd</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAAA42OQQrCMBQFryJvnRNk58IruBGRT/JaP6RJSGKxlNy9dGfRhdthYOa2IspEWIQ0PgJnBhjMEl470zgkGHitOchyPdLqiuZ2dk1nwg4SKg2yFJnYWGBXtCXvvnsmdUTv5hCbWKuM/Mhd3o65aYonz6j03+kfxt8btRWNI3q/b94UStr1AAAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ac5c69b81f7a4cb9887816e91a26e6fd"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Log">5bc1bcc6531003003bf1d9109ec587d4</action_type>
+        <action_type_parent display_value="">5bc1bcc6531003003bf1d9109ec587d4</action_type_parent>
+        <attributes/>
+        <comment>Log new exception request</comment>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Exception Approval Workflow">93aa312e0029483c8a6ff48b83a2d555</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:07:02</sys_created_on>
+        <sys_id>b33de1e04d134952b82d94ad6c57a5aa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:07:02</sys_updated_on>
+        <ui_id>b33de1e0-4d13-4952-b82d-94ad6c57a5aa</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAAA6WPQQrCMBRErxL+ul6gOy/g0o2IfNJp/ZgmMflNLSV3l+4sbgS3j2HezGUlzyOoJReGm0OBo4YKu2lj4vtADXWSo+PlvKfZJol6tCoF1PbsMhqKnHiEIlG7ki5xy9t7EAuqtdnJRuTMAz50J8wGL4uoErxJeE7IahIspKAzByNeVFjFD4ZjTKGwM3NIj96F+Xvnv3U/H8yaxA9U6/UNAwnsUE8BAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=b33de1e04d134952b82d94ad6c57a5aa"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="">f9d01dd2c31332002841b63b12d3aea1</action_type_parent>
+        <attributes/>
+        <comment>Update exception to approved</comment>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Exception Approval Workflow">93aa312e0029483c8a6ff48b83a2d555</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>ceec7d05-ae57-482a-bd4f-16224bd6f1c9</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:07:02</sys_created_on>
+        <sys_id>d502594765a54e60999ba2da2d544903</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:07:02</sys_updated_on>
+        <ui_id>d5025947-65a5-4e60-999b-a2da2d544903</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAAA43QwWrDMAyA4XfROYysrIcEdhilD7BLL2UTmq1SgxMbWckSgt99LIOQrZTlKPEfPuk8QUsNQw1KH55xHgroyXffywF3ZVU9lXtMV7LhE0vkwXBUF1oowLoUPY2nbXUy4qK+GHU9Q30hn7iASEINKwvUE+gY/1ByLhahsAliV7ppOgiTssXHB9OJcKs537LuZZs9Npiu4VbR2V+g2ZFWoOVaTErapWeKUULP9v34euv6p97+Lm6iJ2X8YeT89gWnzpV01gEAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d502594765a54e60999ba2da2d544903"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=93aa312e0029483c8a6ff48b83a2d555"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=93aa312e0029483c8a6ff48b83a2d555^sys_idNOT IN2d1757be85bd4cdaa527dc3fee7903d5,ceec7d05ae57482abd4f16224bd6f1c9"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block/>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Exception Approval Workflow">93aa312e0029483c8a6ff48b83a2d555</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else">1f781bf3c32232002841b63b12d3aee6</logic_definition>
+        <order>6</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:07:02</sys_created_on>
+        <sys_id>2d1757be85bd4cdaa527dc3fee7903d5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:07:02</sys_updated_on>
+        <ui_id>2d1757be-85bd-4cda-a527-dc3fee7903d5</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAAA6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRKkssykxMykkthnBTUpMzizPz80JAYp55IPVQicq8xNzMZGSh8vyi7LSc/HJksUw4uxYAKGKfk3EAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block/>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Exception Approval Workflow">93aa312e0029483c8a6ff48b83a2d555</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>3</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:07:02</sys_created_on>
+        <sys_id>ceec7d05ae57482abd4f16224bd6f1c9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:07:02</sys_updated_on>
+        <ui_id>ceec7d05-ae57-482a-bd4f-16224bd6f1c9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAAA63QwWrDMAwG4HfRORmhbUoI9NBj72WXUYYiK6uoYxvLSSnG7z5CO+gD7CZ9v5BAGfycwpz07I+q8uOg/7pUsGAUHCzrszVMouLdebWTW+dfwcPhJPROdx9vo/X3d5O/OoPDiaEH8s5IEu9gPWbn1XJud9R2iJsax2aod9ht64G2XHfN3rDZ7NuG6QNDiH5B+60JE5dyeAIbqMCIBouPz//bSFexJvLrLwEjTpw4Qp9LBUpRQjpSkoWhH9Eql0v5BfK7gNBUAQAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=93aa312e0029483c8a6ff48b83a2d555"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=93aa312e0029483c8a6ff48b83a2d555"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_93aa312e0029483c8a6ff48b83a2d555"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_93aa312e0029483c8a6ff48b83a2d555"/>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=93aa312e0029483c8a6ff48b83a2d555"/>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=93aa312e0029483c8a6ff48b83a2d555"/>
 </record_update>

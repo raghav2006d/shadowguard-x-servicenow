@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="severity_level" table="x_2099405_shadow_0_sec_incident" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>severity_level</element>
+            <name>x_2099405_shadow_0_sec_incident</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-22 05:35:06</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>severity_level</sys_name>
+            <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+            <sys_update_name>sys_choice_x_2099405_shadow_0_sec_incident_severity_level</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-22 05:35:06</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>severity_level</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>p1_critical</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_sec_incident</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:58</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:58</sys_updated_on>
+            <value>p1_critical</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>severity_level</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>p2_high</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_sec_incident</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:58</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:58</sys_updated_on>
+            <value>p2_high</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>severity_level</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>p3_medium</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_sec_incident</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:58</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:58</sys_updated_on>
+            <value>p3_medium</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>severity_level</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>p4_low</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_sec_incident</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:58</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:58</sys_updated_on>
+            <value>p4_low</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

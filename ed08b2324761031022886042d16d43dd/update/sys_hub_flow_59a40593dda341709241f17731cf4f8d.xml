@@ -1,111 +1,190 @@
-<?xml version="1.0" encoding="UTF-8"?><record_update>
-  <sys_hub_flow action="INSERT_OR_UPDATE">
-    <sys_id>59a40593dda341709241f17731cf4f8d</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sys_hub_flow_59a40593dda341709241f17731cf4f8d</sys_update_name>
-    <access>public</access>
-    <active>false</active>
-    <annotation/>
-    <category/>
-    <description>Routes detections requiring human review to SOC analysts for investigation</description>
-    <flow_priority>MEDIUM</flow_priority>
-    <generation_source>fluent</generation_source>
-    <internal_name>shadowguard_human_in_the_loop_review</internal_name>
-    <label_cache>[]</label_cache>
-    <name>ShadowGuard - Human-in-the-Loop Review</name>
-    <run_as>user</run_as>
-    <run_with_roles/>
-    <show_draft_actions>false</show_draft_actions>
-    <status>draft</status>
-    <sys_policy/>
-    <type>flow</type>
-    <version>2</version>
-  <version_record/>
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>false</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes/>
+        <authored_on_release_version/>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <compiler_build/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>Routes detections requiring human review to SOC analysts for investigation</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source>fluent</generation_source>
+        <internal_name>shadowguard_human_in_the_loop_review</internal_name>
+        <label_cache>[]</label_cache>
+        <latest_snapshot/>
+        <master_snapshot/>
+        <master_snapshot_digest/>
+        <name>ShadowGuard - Human-in-the-Loop Review</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>draft</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 05:35:47</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>59a40593dda341709241f17731cf4f8d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ShadowGuard - Human-in-the-Loop Review</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sys_hub_flow_59a40593dda341709241f17731cf4f8d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 05:35:47</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record/>
     </sys_hub_flow>
-  <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=59a40593dda341709241f17731cf4f8d^sys_idNOT INee1318e4a3374fea9f7cc4d5e0658ea9"/>
-  <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>ee1318e4a3374fea9f7cc4d5e0658ea9</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <category/>
-    <comment/>
-    <flow>59a40593dda341709241f17731cf4f8d</flow>
-    <name>Updated</name>
-    <trigger_definition>bb695e60c31322002841b63b12d3aea5</trigger_definition>
-    <trigger_inputs>H4sIAAAAAAAAA71XTW/bMAz9K4JOG5AB2bAdGmCHbV2BAN0KrO12KApBsWhbqEKlEp3UKPLfB/mjtR23TRsnpyA0TT4+Pkr01T0np5ME3BQ9SYzgPPdTxSecj7iRMzB8wi/kzAAfcY0EDqW5yBfAJ5yCWaCch2cKFoAKkMpXo9TqCE61Jz65uh7xuUQlybqcT8hlMOLWKXB88nE8HvEiRBWPj/hSmiz8vxOfxkdHn8dfhE+lsisxFk77m5BM+4WR+d9tHU80mKomHzm9oG8R6SXwSSyNh4BWG+UAS6wL6eQcKMC759RTawdvm6b1erQNp38yZP9SQHbpwbGCqA2CE6MVCFM+257gqqgehl2GYpUCisyDqwPXdG/yuj2BRYxGlS8T2qrtOXjPEiaJnJ5lBD6ElmoZ2A4Ygsj4+rW9OAfvtQ2/RBqTzY6UrL/QjXse1wwWr8uSqxGPT6uEZ2hyFrLG1pX1TB8daxThhelcJlUn4nMwEFGoriI9vvTNf7+09wF0aQiVP8BAi2IbKL8tftgvkpmltJm+zvzdUtoiQaJ6Co7fEc+rp8U/yGHZLqMzL23r7ofOg9qeBrSFhIebkdjYFZvi7mMhMd8QQYitkUnMWWSR4I4GlF1sHSTOZqieytv2GErtMrp5Pu2jB3unIJaZofcHlHeAITQ2ld2E3NV3z7P9qPwRV7/+htP0GbKfdxREq1hxgfvd5V2A6DTcIosy5wCpONqgzkl1zsGkHiyb2U3ehFCvLofSmUVRV9zQWg21I7OOeT8KayN6URHDCO6HRaWpvFG7Gqsf+YF2vaiRqybcwW2mHXiRZnOJwsFSw+prJddOF7bxHaA1zbJ7kPcx1+7FSiJ5QVZIpUQj3MMYzq0Cc9xgtOqT0LjIyPN1g29hsbHYZx5EoxUh3pu2+8HWyb5707rizgwr84CniEUQNu5dFHXMKgJAsVnOKAUWW2PsSmNS4BjyOEMbmtIFc2wZWmLuIHDe9nW1uTSW3euMWcu4x5Wxg+kloQ53wV6UXruLP0N9m4GIUolJeWPWajixjoGMUla6sNJl0GmIOh9N0ZDhYQku3ygoGFm2UJKGzCXNSuZ+Y7B1XAxUtR+YPIwWllI4xOjUR7InJwmSvDE1FfedsWlbh5+bHkB9ol6vr/8Dz+sn6UITAAA=</trigger_inputs>
-    <trigger_outputs/>
-    <trigger_type>record_update</trigger_type>
-  </sys_hub_trigger_instance_v2>
-  <sys_hub_action_instance_v2 action="delete_multiple" query="flow=59a40593dda341709241f17731cf4f8d^sys_idNOT IN6c7a4242aa0a439cb96ba8966de4a36d,5c46690c38ec40c4a4395e715a3b3e9e,44ca5f07425f435ea9922ba4fd127ca3,51d8dc48b90a4f9ab8ef0cf3e77e43b0"/>
-  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>6c7a4242aa0a439cb96ba8966de4a36d</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <action_type>5bc1bcc6531003003bf1d9109ec587d4</action_type>
-    <action_type_parent>5bc1bcc6531003003bf1d9109ec587d4</action_type_parent>
-    <active>true</active>
-    <comment>Log human review required</comment>
-    <display_text/>
-    <flow>59a40593dda341709241f17731cf4f8d</flow>
-    <generation_source/>
-    <order>1</order>
-    <parent_ui_id/>
-    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
-    <ui_id>6c7a4242-aa0a-439c-b96b-a8966de4a36d</ui_id>
-    <updation_source/>
-    <values>H4sIAAAAAAAAA5WPOwoCQRBErzJ0PF5gMzExMxBMRKSZ7R0b5mfPR5Zl7i6buZho+qjiVV0XCOgJBnDR3h01cqChoasr4zBF0DByTg7ny5ZmI5zK3hRuBMOELpOGhIKeCgkMC5Q5rXnziGwIetcbmaec0dKH7lg9BiXUmF5K6FlZaFQ7JbEWDlaVqM6ng8KAbs7le9jf/Z8v5CIcLPR+ewNCDClsMQEAAA==</values>
-  </sys_hub_action_instance_v2>
-  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>5c46690c38ec40c4a4395e715a3b3e9e</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <action_type>2de05916c31332002841b63b12d3aee1</action_type>
-    <action_type_parent>2de05916c31332002841b63b12d3aee1</action_type_parent>
-    <active>true</active>
-    <comment>Create exception request</comment>
-    <display_text/>
-    <flow>59a40593dda341709241f17731cf4f8d</flow>
-    <generation_source/>
-    <order>2</order>
-    <parent_ui_id/>
-    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
-    <ui_id>5c46690c-38ec-40c4-a439-5e715a3b3e9e</ui_id>
-    <updation_source/>
-    <values>H4sIAAAAAAAAA+1STU/DMAz9K1bOZZoQHDZphwk4IHGAIXFBtDKJ21pKk5C47aap/x21gzHBZT+Amz+fn5/9ulcOG1JLJfhuqZicTHVo2zG4LS7ni8XV/LpINRrfF/OCtpqCsHcqU4ZTsLh7Oa866chB1lq4I7Us0SbKVMCIDQlFtdwr2YVfVIYhOzKcSKUTdqn2UQpDB2D2bvVMuo0sO9hQx9TDhj5ajmTgAh58DzfelWzIaYJbEtJjT37av74HrMhJgtJiVZEBqTmB+S6G0keo2wYdxMME0xKIB+t70D/oSftIM3i0hImAXUdJuEIhQGcmuNiwI8AQog+Rp8w0YZYfJSuSoLRpFcgZdlUeIvtxudVl3saKnB6tu6e/d/jX5UuX8z+OmmBRqDi81jC8fQIjn/rbGQMAAA==</values>
-  </sys_hub_action_instance_v2>
-  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>44ca5f07425f435ea9922ba4fd127ca3</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <action_type>2de05916c31332002841b63b12d3aee1</action_type>
-    <action_type_parent>2de05916c31332002841b63b12d3aee1</action_type_parent>
-    <active>true</active>
-    <comment>Create agent log</comment>
-    <display_text/>
-    <flow>59a40593dda341709241f17731cf4f8d</flow>
-    <generation_source/>
-    <order>3</order>
-    <parent_ui_id/>
-    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
-    <ui_id>44ca5f07-425f-435e-a992-2ba4fd127ca3</ui_id>
-    <updation_source/>
-    <values>H4sIAAAAAAAAA9WRwUrEMBCGX6XkpFBkET1soQfBfQBBvIgNY/JvG0mTkpm2uyx9d8lWRPSyV4/zzfDzzczrSQXqoSol9O6hz0WpJvJjhgd9u9lu7zb3mjuycdYbTS2CaB9bVSrrePB0fLlsmk1ygzwYcRNUtSfPKNVAiXoIkqpOSo7DL5VlKb8Nz1L8w24Nz906JtOBJZHE1JARF4POaTXYkCdBY2EcZ9yTRb37wraQWHRjT6FImBzmwo7IzMe5MDHsnUUwaFhIRq55NAbMDQ4wo8BqkvqDJlpXq1q+CXF+JMGz63F13eye/l7pn1hf/i30Q5bS61uW5e0Tsjtr/1UCAAA=</values>
-  </sys_hub_action_instance_v2>
-  <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
-    <sys_id>51d8dc48b90a4f9ab8ef0cf3e77e43b0</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <action_type>5bc1bcc6531003003bf1d9109ec587d4</action_type>
-    <action_type_parent>5bc1bcc6531003003bf1d9109ec587d4</action_type_parent>
-    <active>true</active>
-    <comment>Log human review request created</comment>
-    <display_text/>
-    <flow>59a40593dda341709241f17731cf4f8d</flow>
-    <generation_source/>
-    <order>4</order>
-    <parent_ui_id/>
-    <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
-    <ui_id>51d8dc48-b90a-4f9a-b8ef-0cf3e77e43b0</ui_id>
-    <updation_source/>
-    <values>H4sIAAAAAAAAA5WOQQrCMBBFrxJmnRN0584TuBGRIf2tgUkaM0mklNxdurO40e3jf967bhQ5gAaSZb4LGoQsNZa6Mx+nhSyNXpPwejlSddmncnLFN9AwsSgsJc4cUJBp2Kisad+7x+IdqHd7kAWo8owP3bkGjiajebxMxrNCi3EZXDAarc5Bdaoi63fTP9efw7VkH2fq/fYGTsquqicBAAA=</values>
-  </sys_hub_action_instance_v2>
-  <sys_hub_alias_mapping action="delete_multiple" query="source_id=6c7a4242aa0a439cb96ba8966de4a36d"/>
-  <sys_hub_alias_mapping action="delete_multiple" query="source_id=5c46690c38ec40c4a4395e715a3b3e9e"/>
-  <sys_hub_alias_mapping action="delete_multiple" query="source_id=44ca5f07425f435ea9922ba4fd127ca3"/>
-  <sys_hub_alias_mapping action="delete_multiple" query="source_id=51d8dc48b90a4f9ab8ef0cf3e77e43b0"/>
+    <sys_translated_text action="delete_multiple" query="documentkey=59a40593dda341709241f17731cf4f8d"/>
+    <sys_variable_value action="delete_multiple" query="document_key=59a40593dda341709241f17731cf4f8d"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=59a40593dda341709241f17731cf4f8d"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=59a40593dda341709241f17731cf4f8d"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=59a40593dda341709241f17731cf4f8d"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=59a40593dda341709241f17731cf4f8d"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=59a40593dda341709241f17731cf4f8d"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=59a40593dda341709241f17731cf4f8d^sys_idNOT INee1318e4a3374fea9f7cc4d5e0658ea9"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Human-in-the-Loop Review">59a40593dda341709241f17731cf4f8d</flow>
+        <generation_source/>
+        <name>Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 05:35:47</sys_created_on>
+        <sys_id>ee1318e4a3374fea9f7cc4d5e0658ea9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 05:35:47</sys_updated_on>
+        <trigger_definition display_value="Updated">bb695e60c31322002841b63b12d3aea5</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAAA71XTW/bMAz9K4JOG5AB2bAdGmCHbV2BAN0KrO12KApBsWhbqEKlEp3UKPLfB/mjtR23TRsnpyA0TT4+Pkr01T0np5ME3BQ9SYzgPPdTxSecj7iRMzB8wi/kzAAfcY0EDqW5yBfAJ5yCWaCch2cKFoAKkMpXo9TqCE61Jz65uh7xuUQlybqcT8hlMOLWKXB88nE8HvEiRBWPj/hSmiz8vxOfxkdHn8dfhE+lsisxFk77m5BM+4WR+d9tHU80mKomHzm9oG8R6SXwSSyNh4BWG+UAS6wL6eQcKMC759RTawdvm6b1erQNp38yZP9SQHbpwbGCqA2CE6MVCFM+257gqqgehl2GYpUCisyDqwPXdG/yuj2BRYxGlS8T2qrtOXjPEiaJnJ5lBD6ElmoZ2A4Ygsj4+rW9OAfvtQ2/RBqTzY6UrL/QjXse1wwWr8uSqxGPT6uEZ2hyFrLG1pX1TB8daxThhelcJlUn4nMwEFGoriI9vvTNf7+09wF0aQiVP8BAi2IbKL8tftgvkpmltJm+zvzdUtoiQaJ6Co7fEc+rp8U/yGHZLqMzL23r7ofOg9qeBrSFhIebkdjYFZvi7mMhMd8QQYitkUnMWWSR4I4GlF1sHSTOZqieytv2GErtMrp5Pu2jB3unIJaZofcHlHeAITQ2ld2E3NV3z7P9qPwRV7/+htP0GbKfdxREq1hxgfvd5V2A6DTcIosy5wCpONqgzkl1zsGkHiyb2U3ehFCvLofSmUVRV9zQWg21I7OOeT8KayN6URHDCO6HRaWpvFG7Gqsf+YF2vaiRqybcwW2mHXiRZnOJwsFSw+prJddOF7bxHaA1zbJ7kPcx1+7FSiJ5QVZIpUQj3MMYzq0Cc9xgtOqT0LjIyPN1g29hsbHYZx5EoxUh3pu2+8HWyb5707rizgwr84CniEUQNu5dFHXMKgJAsVnOKAUWW2PsSmNS4BjyOEMbmtIFc2wZWmLuIHDe9nW1uTSW3euMWcu4x5Wxg+kloQ53wV6UXruLP0N9m4GIUolJeWPWajixjoGMUla6sNJl0GmIOh9N0ZDhYQku3ygoGFm2UJKGzCXNSuZ+Y7B1XAxUtR+YPIwWllI4xOjUR7InJwmSvDE1FfedsWlbh5+bHkB9ol6vr/8Dz+sn6UITAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=59a40593dda341709241f17731cf4f8d^sys_idNOT IN44ca5f07425f435ea9922ba4fd127ca3,51d8dc48b90a4f9ab8ef0cf3e77e43b0,5c46690c38ec40c4a4395e715a3b3e9e,6c7a4242aa0a439cb96ba8966de4a36d"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Create Record">2de05916c31332002841b63b12d3aee1</action_type>
+        <action_type_parent display_value="">2de05916c31332002841b63b12d3aee1</action_type_parent>
+        <attributes/>
+        <comment>Create agent log</comment>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Human-in-the-Loop Review">59a40593dda341709241f17731cf4f8d</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 05:35:47</sys_created_on>
+        <sys_id>44ca5f07425f435ea9922ba4fd127ca3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 05:35:47</sys_updated_on>
+        <ui_id>44ca5f07-425f-435e-a992-2ba4fd127ca3</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAAA9WRwUrEMBCGX6XkpFBkET1soQfBfQBBvIgNY/JvG0mTkpm2uyx9d8lWRPSyV4/zzfDzzczrSQXqoSol9O6hz0WpJvJjhgd9u9lu7zb3mjuycdYbTS2CaB9bVSrrePB0fLlsmk1ygzwYcRNUtSfPKNVAiXoIkqpOSo7DL5VlKb8Nz1L8w24Nz906JtOBJZHE1JARF4POaTXYkCdBY2EcZ9yTRb37wraQWHRjT6FImBzmwo7IzMe5MDHsnUUwaFhIRq55NAbMDQ4wo8BqkvqDJlpXq1q+CXF+JMGz63F13eye/l7pn1hf/i30Q5bS61uW5e0Tsjtr/1UCAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=44ca5f07425f435ea9922ba4fd127ca3"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Log">5bc1bcc6531003003bf1d9109ec587d4</action_type>
+        <action_type_parent display_value="">5bc1bcc6531003003bf1d9109ec587d4</action_type_parent>
+        <attributes/>
+        <comment>Log human review request created</comment>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Human-in-the-Loop Review">59a40593dda341709241f17731cf4f8d</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 05:35:47</sys_created_on>
+        <sys_id>51d8dc48b90a4f9ab8ef0cf3e77e43b0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 05:35:47</sys_updated_on>
+        <ui_id>51d8dc48-b90a-4f9a-b8ef-0cf3e77e43b0</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAAA5WOQQrCMBBFrxJmnRN0584TuBGRIf2tgUkaM0mklNxdurO40e3jf967bhQ5gAaSZb4LGoQsNZa6Mx+nhSyNXpPwejlSddmncnLFN9AwsSgsJc4cUJBp2Kisad+7x+IdqHd7kAWo8owP3bkGjiajebxMxrNCi3EZXDAarc5Bdaoi63fTP9efw7VkH2fq/fYGTsquqicBAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=51d8dc48b90a4f9ab8ef0cf3e77e43b0"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Create Record">2de05916c31332002841b63b12d3aee1</action_type>
+        <action_type_parent display_value="">2de05916c31332002841b63b12d3aee1</action_type_parent>
+        <attributes/>
+        <comment>Create exception request</comment>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Human-in-the-Loop Review">59a40593dda341709241f17731cf4f8d</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 05:35:47</sys_created_on>
+        <sys_id>5c46690c38ec40c4a4395e715a3b3e9e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 05:35:47</sys_updated_on>
+        <ui_id>5c46690c-38ec-40c4-a439-5e715a3b3e9e</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAAA+1STU/DMAz9K1bOZZoQHDZphwk4IHGAIXFBtDKJ21pKk5C47aap/x21gzHBZT+Amz+fn5/9ulcOG1JLJfhuqZicTHVo2zG4LS7ni8XV/LpINRrfF/OCtpqCsHcqU4ZTsLh7Oa866chB1lq4I7Us0SbKVMCIDQlFtdwr2YVfVIYhOzKcSKUTdqn2UQpDB2D2bvVMuo0sO9hQx9TDhj5ajmTgAh58DzfelWzIaYJbEtJjT37av74HrMhJgtJiVZEBqTmB+S6G0keo2wYdxMME0xKIB+t70D/oSftIM3i0hImAXUdJuEIhQGcmuNiwI8AQog+Rp8w0YZYfJSuSoLRpFcgZdlUeIvtxudVl3saKnB6tu6e/d/jX5UuX8z+OmmBRqDi81jC8fQIjn/rbGQMAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=5c46690c38ec40c4a4395e715a3b3e9e"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Log">5bc1bcc6531003003bf1d9109ec587d4</action_type>
+        <action_type_parent display_value="">5bc1bcc6531003003bf1d9109ec587d4</action_type_parent>
+        <attributes/>
+        <comment>Log human review required</comment>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="ShadowGuard - Human-in-the-Loop Review">59a40593dda341709241f17731cf4f8d</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 05:35:47</sys_created_on>
+        <sys_id>6c7a4242aa0a439cb96ba8966de4a36d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 05:35:47</sys_updated_on>
+        <ui_id>6c7a4242-aa0a-439c-b96b-a8966de4a36d</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAAA5WPOwoCQRBErzJ0PF5gMzExMxBMRKSZ7R0b5mfPR5Zl7i6buZho+qjiVV0XCOgJBnDR3h01cqChoasr4zBF0DByTg7ny5ZmI5zK3hRuBMOELpOGhIKeCgkMC5Q5rXnziGwIetcbmaec0dKH7lg9BiXUmF5K6FlZaFQ7JbEWDlaVqM6ng8KAbs7le9jf/Z8v5CIcLPR+ewNCDClsMQEAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=6c7a4242aa0a439cb96ba8966de4a36d"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=59a40593dda341709241f17731cf4f8d"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=59a40593dda341709241f17731cf4f8d"/>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=59a40593dda341709241f17731cf4f8d"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=59a40593dda341709241f17731cf4f8d"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_59a40593dda341709241f17731cf4f8d"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_59a40593dda341709241f17731cf4f8d"/>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=59a40593dda341709241f17731cf4f8d"/>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=59a40593dda341709241f17731cf4f8d"/>
 </record_update>

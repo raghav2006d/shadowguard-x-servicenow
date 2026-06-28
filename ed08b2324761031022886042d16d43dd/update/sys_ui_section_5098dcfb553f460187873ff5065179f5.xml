@@ -1,152 +1,239 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update>
-  <sys_ui_section caption="General" section_id="5098dcfb553f460187873ff5065179f5" sys_domain="global" table="x_2099405_shadow_0_risk" view="Default view">
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>.begin_split</element>
-      <position>0</position>
-      <sys_id>8e277b23256e4432ad0341ad7e2bc6ae</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type>.begin_split</type>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>detection</element>
-      <position>1</position>
-      <sys_id>89fdf445c636455c81c6bebc1a22e1fd</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>technical_risk_score</element>
-      <position>2</position>
-      <sys_id>042c648fac3a44f0846c76b7ac59e2a1</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>business_risk_score</element>
-      <position>3</position>
-      <sys_id>47c5d502cd134d568d9e1fb9f9e269c2</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>compliance_risk_score</element>
-      <position>4</position>
-      <sys_id>c0458b07f035499cbd1e79885674ce61</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>anomaly_score</element>
-      <position>5</position>
-      <sys_id>d2569faa08ad40a5a13fbe0e90b44b3a</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>composite_risk_score</element>
-      <position>6</position>
-      <sys_id>9af357f78f074ca992180f91849c7c2d</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>.split</element>
-      <position>7</position>
-      <sys_id>a98e058af1f747b3a024df37e47a8355</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type>.split</type>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>severity</element>
-      <position>8</position>
-      <sys_id>85c6563d3cb6419d89580a299a02f04c</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>confidence_level</element>
-      <position>9</position>
-      <sys_id>d8bd4fff32a04dcdbcd4f83f67753ff3</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>assessed_at</element>
-      <position>10</position>
-      <sys_id>6b4caeff4571422480bdbfeaf2649e1e</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>requires_human_review</element>
-      <position>11</position>
-      <sys_id>3a83d1bfd401460dacb5e5eb65ad3a96</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>.end_split</element>
-      <position>12</position>
-      <sys_id>3b1489b2056642f7a979258b7840c3f3</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type>.end_split</type>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>risk_factors</element>
-      <position>13</position>
-      <sys_id>73b20be6d89c4c16a29874d27a99e6d2</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>ai_explanation</element>
-      <position>14</position>
-      <sys_id>22d162a2eee94a0fbc20ab8ffefb51f2</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_section action="INSERT_OR_UPDATE">
-      <caption>General</caption>
-      <header>false</header>
-      <name>x_2099405_shadow_0_risk</name>
-      <roles/>
-      <sys_domain>global</sys_domain>
-      <sys_id>5098dcfb553f460187873ff5065179f5</sys_id>
-      <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-      <sys_user/>
-      <title>false</title>
-      <view_name/>
-      <view>Default view</view>
+    <sys_ui_section caption="General" section_id="5098dcfb553f460187873ff5065179f5" sys_domain="global" table="x_2099405_shadow_0_risk" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>8e277b23256e4432ad0341ad7e2bc6ae</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>detection</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>89fdf445c636455c81c6bebc1a22e1fd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>technical_risk_score</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>042c648fac3a44f0846c76b7ac59e2a1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>business_risk_score</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>47c5d502cd134d568d9e1fb9f9e269c2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>compliance_risk_score</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>c0458b07f035499cbd1e79885674ce61</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>anomaly_score</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>d2569faa08ad40a5a13fbe0e90b44b3a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>composite_risk_score</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>9af357f78f074ca992180f91849c7c2d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>a98e058af1f747b3a024df37e47a8355</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>severity</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>85c6563d3cb6419d89580a299a02f04c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>confidence_level</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>d8bd4fff32a04dcdbcd4f83f67753ff3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>assessed_at</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>6b4caeff4571422480bdbfeaf2649e1e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>requires_human_review</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>3a83d1bfd401460dacb5e5eb65ad3a96</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>12</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>3b1489b2056642f7a979258b7840c3f3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>risk_factors</element>
+            <position>13</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>73b20be6d89c4c16a29874d27a99e6d2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>ai_explanation</element>
+            <position>14</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:11:20</sys_created_on>
+            <sys_id>22d162a2eee94a0fbc20ab8ffefb51f2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="General" display_value="General" name="x_2099405_shadow_0_risk" sys_domain="global" view="Default view">5098dcfb553f460187873ff5065179f5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:11:20</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>General</caption>
+            <header>false</header>
+            <name>x_2099405_shadow_0_risk</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-22 05:35:57</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5098dcfb553f460187873ff5065179f5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2099405_shadow_0_risk</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+            <sys_update_name>sys_ui_section_5098dcfb553f460187873ff5065179f5</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-22 05:35:57</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
     </sys_ui_section>
-  </sys_ui_section>
 </record_update>

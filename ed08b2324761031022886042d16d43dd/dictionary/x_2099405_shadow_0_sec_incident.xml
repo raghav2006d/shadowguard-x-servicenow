@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="2ffe3cd998c749c1ac2aa0dbd4ee0572" extends="task" label="Security Incident" name="x_2099405_shadow_0_sec_incident" type="collection">
+        <element label="Affected User" max_length="32" name="affected_user" reference="sys_user" type="reference"/>
+        <element choice="3" label="Incident Type" max_length="40" name="incident_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="data_leak" value="data_leak"/>
+                <element inactive_on_update="false" label="shadow_it" value="shadow_it"/>
+                <element inactive_on_update="false" label="malware" value="malware"/>
+                <element inactive_on_update="false" label="unauthorized_access" value="unauthorized_access"/>
+                <element inactive_on_update="false" label="policy_violation" value="policy_violation"/>
+                <element inactive_on_update="false" label="other" value="other"/>
+            </choice>
+        </element>
+        <element label="Risk Assessment" max_length="32" name="risk_assessment" reference="x_2099405_shadow_0_risk" type="reference"/>
+        <element label="Resolution Notes" max_length="4000" name="resolution_notes" type="string"/>
+        <element label="Breach Probability %" max_length="20" name="breach_probability" type="decimal"/>
+        <element choice="3" label="Severity Level" max_length="40" name="severity_level" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="p1_critical" value="p1_critical"/>
+                <element inactive_on_update="false" label="p2_high" value="p2_high"/>
+                <element inactive_on_update="false" label="p3_medium" value="p3_medium"/>
+                <element inactive_on_update="false" label="p4_low" value="p4_low"/>
+            </choice>
+        </element>
+        <element label="Related Detection" max_length="32" name="detection" reference="x_2099405_shadow_0_detection" type="reference"/>
+        <element label="Affected Device" max_length="32" name="affected_device" reference="x_2099405_shadow_0_device" type="reference"/>
+        <element label="Response Time (min)" max_length="40" name="response_time_minutes" type="integer"/>
+        <element label="Auto-Remediated" max_length="40" name="auto_remediated" type="boolean"/>
+    </element>
+</database>

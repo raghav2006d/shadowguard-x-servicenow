@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="113ae84a663042d4ba66b7e6a6d4ce0c" label="Device Inventory" name="x_2099405_shadow_0_device" type="collection">
+        <element display="true" label="Device Name" mandatory="true" max_length="100" name="device_name" type="string"/>
+        <element label="Assigned User" max_length="32" name="assigned_user" reference="sys_user" type="reference"/>
+        <element label="Last Scan Date" max_length="40" name="last_scan_date" type="glide_date_time"/>
+        <element label="Department" max_length="32" name="department" reference="cmn_department" type="reference"/>
+        <element label="OS Platform" max_length="80" name="os_platform" type="string"/>
+        <element choice="3" default="active" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="quarantined" value="quarantined"/>
+                <element inactive_on_update="false" label="inactive" value="inactive"/>
+                <element inactive_on_update="false" label="active" value="active"/>
+                <element inactive_on_update="false" label="decommissioned" value="decommissioned"/>
+            </choice>
+        </element>
+        <element label="MAC Address" max_length="17" name="mac_address" type="string"/>
+        <element choice="1" default="low" label="Risk Level" max_length="40" name="risk_level" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="low" value="low"/>
+                <element inactive_on_update="false" label="critical" value="critical"/>
+                <element inactive_on_update="false" label="high" value="high"/>
+                <element inactive_on_update="false" label="medium" value="medium"/>
+            </choice>
+        </element>
+        <element label="IP Address" max_length="45" name="ip_address" type="string"/>
+        <element choice="1" label="Device Type" max_length="40" name="device_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="laptop" value="laptop"/>
+                <element inactive_on_update="false" label="desktop" value="desktop"/>
+                <element inactive_on_update="false" label="server" value="server"/>
+                <element inactive_on_update="false" label="iot" value="iot"/>
+                <element inactive_on_update="false" label="mobile" value="mobile"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="assigned_user"/>
+        </index>
+        <index name="index2">
+            <element name="department"/>
+        </index>
+    </element>
+</database>

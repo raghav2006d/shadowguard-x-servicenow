@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="conditions" label="Conditions/Restrictions" language="en" table="x_2099405_shadow_0_exception">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>conditions</element>
+            <help/>
+            <hint/>
+            <label>Conditions/Restrictions</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_exception</name>
+            <plural>Conditions/Restrictions</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-22 05:35:19</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Conditions/Restrictions</sys_name>
+            <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+            <sys_update_name>sys_documentation_x_2099405_shadow_0_exception_conditions_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-22 05:35:19</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

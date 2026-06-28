@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="85b07d8ea10b4480b4c26cc2deb8f5fe" label="User Behavior Profile" name="x_2099405_shadow_0_behavior" type="collection">
+        <element label="Last Baseline Update" max_length="40" name="last_baseline_update" type="glide_date_time"/>
+        <element label="Current Deviation Score" max_length="20" name="deviation_score" type="decimal"/>
+        <element choice="3" default="learning" label="Profile Status" max_length="40" name="profile_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="established" value="established"/>
+                <element inactive_on_update="false" label="learning" value="learning"/>
+                <element inactive_on_update="false" label="alert" value="alert"/>
+            </choice>
+        </element>
+        <element label="Typical Work Hours" max_length="50" name="typical_work_hours" type="string"/>
+        <element label="Avg Daily Upload (MB)" max_length="20" name="avg_daily_upload_mb" type="decimal"/>
+        <element display="true" label="User" mandatory="true" max_length="32" name="user" reference="sys_user" type="reference"/>
+        <element label="Avg Sessions/Day" max_length="40" name="avg_sessions_per_day" type="integer"/>
+        <element label="Baseline Applications" max_length="2000" name="baseline_apps" type="string"/>
+        <element label="Anomaly Threshold" max_length="20" name="anomaly_threshold" type="decimal"/>
+        <element label="Normal Tools Count" max_length="40" name="normal_tools_count" type="integer"/>
+        <index name="index">
+            <element name="user"/>
+        </index>
+    </element>
+</database>

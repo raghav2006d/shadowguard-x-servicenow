@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="9a84ff613e0a496492ebc4ee5c3bc7a2" label="Risk Assessment" name="x_2099405_shadow_0_risk" type="collection">
+        <element label="Confidence Level %" max_length="40" name="confidence_level" type="integer"/>
+        <element label="Technical Risk (T)" max_length="20" name="technical_risk_score" type="decimal"/>
+        <element label="Detection" mandatory="true" max_length="32" name="detection" reference="x_2099405_shadow_0_detection" type="reference"/>
+        <element label="Assessed At" max_length="40" name="assessed_at" type="glide_date_time"/>
+        <element label="Risk Factors" max_length="4000" name="risk_factors" type="string"/>
+        <element label="AI Explanation" max_length="4000" name="ai_explanation" type="string"/>
+        <element label="Requires Human Review" max_length="40" name="requires_human_review" type="boolean"/>
+        <element choice="3" label="Severity" mandatory="true" max_length="40" name="severity" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="critical" value="critical"/>
+                <element inactive_on_update="false" label="informational" value="informational"/>
+                <element inactive_on_update="false" label="medium" value="medium"/>
+                <element inactive_on_update="false" label="low" value="low"/>
+                <element inactive_on_update="false" label="high" value="high"/>
+            </choice>
+        </element>
+        <element display="true" label="Composite Risk Score" max_length="20" name="composite_risk_score" type="decimal"/>
+        <element label="Business Risk (B)" max_length="20" name="business_risk_score" type="decimal"/>
+        <element label="Compliance Risk (C)" max_length="20" name="compliance_risk_score" type="decimal"/>
+        <element label="Anomaly Score (A)" max_length="20" name="anomaly_score" type="decimal"/>
+        <index name="index">
+            <element name="detection"/>
+        </index>
+    </element>
+</database>

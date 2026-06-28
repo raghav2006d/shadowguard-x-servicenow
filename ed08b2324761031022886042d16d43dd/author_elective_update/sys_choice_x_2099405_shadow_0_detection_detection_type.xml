@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="detection_type" table="x_2099405_shadow_0_detection" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>detection_type</element>
+            <name>x_2099405_shadow_0_detection</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-22 05:35:05</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>detection_type</sys_name>
+            <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+            <sys_update_name>sys_choice_x_2099405_shadow_0_detection_detection_type</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-22 05:35:05</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>detection_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>browser_extension</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_detection</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:56</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:56</sys_updated_on>
+            <value>browser_extension</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>detection_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>cloud_api</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_detection</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:56</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:56</sys_updated_on>
+            <value>cloud_api</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>detection_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>installation</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_detection</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:56</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:56</sys_updated_on>
+            <value>installation</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>detection_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>saas_login</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_detection</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:56</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:56</sys_updated_on>
+            <value>saas_login</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>detection_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>unauthorized_access</label>
+            <language>en</language>
+            <name>x_2099405_shadow_0_detection</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-06-23 09:10:56</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-06-23 09:10:56</sys_updated_on>
+            <value>unauthorized_access</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

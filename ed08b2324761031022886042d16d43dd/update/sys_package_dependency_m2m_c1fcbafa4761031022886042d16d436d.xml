@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_package_dependency_m2m">
+    <sys_package_dependency_m2m action="INSERT_OR_UPDATE">
+        <dependency display_value="Task table schema" source="com.glide.task">a8f89235086003100a22e9371c04a485</dependency>
+        <min_version>1.0.0</min_version>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 05:35:19</sys_created_on>
+        <sys_id>c1fcbafa4761031022886042d16d436d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 05:35:19</sys_updated_on>
+    </sys_package_dependency_m2m>
+</record_update>

@@ -1,15 +1,12 @@
-<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_script_action">
-  <sysevent_script_action action="INSERT_OR_UPDATE">
-    <sys_id>a021aaf986e14cbbbed21a5fe54d75b6</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sysevent_script_action_a021aaf986e14cbbbed21a5fe54d75b6</sys_update_name>
-    <active>true</active>
-    <condition_script/>
-    <description>Escalates critical risk assessments to SOC management and creates comprehensive audit trail.</description>
-    <event_name>x_2099405_shadow_0.risk_crit</event_name>
-    <name>SGX Critical Risk Escalation</name>
-    <order>50</order>
-    <script><![CDATA[(function() {
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sysevent_script_action">
+    <sysevent_script_action action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition_script/>
+        <description>Escalates critical risk assessments to SOC management and creates comprehensive audit trail.</description>
+        <event_name>x_2099405_shadow_0.risk_crit</event_name>
+        <name>SGX Critical Risk Escalation</name>
+        <order>50</order>
+        <script><![CDATA[(function() {
     // Critical Risk Escalation Handler
     // Consumes: x_2099405_shadow_0.risk_crit
     // event.parm1 = "score:<value>"
@@ -62,5 +59,21 @@
     gs.info('SGX: Critical risk escalated to ' + managers.length + ' managers');
 })();
 ]]></script>
-  </sysevent_script_action>
+        <synchronous>false</synchronous>
+        <sys_class_name>sysevent_script_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 07:07:12</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>a021aaf986e14cbbbed21a5fe54d75b6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SGX Critical Risk Escalation</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sysevent_script_action_a021aaf986e14cbbbed21a5fe54d75b6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 07:07:12</sys_updated_on>
+    </sysevent_script_action>
 </record_update>

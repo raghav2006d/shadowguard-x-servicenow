@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="f15c94d6601f42829a72c7e3be023bc8" label="Software Registry" name="x_2099405_shadow_0_software" type="collection">
+        <element display="true" label="Software Name" mandatory="true" max_length="200" name="name" type="string"/>
+        <element choice="1" label="Risk Tier" max_length="40" name="risk_tier" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="tier_1_safe" value="tier_1_safe"/>
+                <element inactive_on_update="false" label="tier_3_high" value="tier_3_high"/>
+                <element inactive_on_update="false" label="tier_4_critical" value="tier_4_critical"/>
+                <element inactive_on_update="false" label="tier_2_moderate" value="tier_2_moderate"/>
+            </choice>
+        </element>
+        <element choice="1" label="Data Classification" max_length="40" name="data_classification" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="confidential" value="confidential"/>
+                <element inactive_on_update="false" label="public" value="public"/>
+                <element inactive_on_update="false" label="internal" value="internal"/>
+                <element inactive_on_update="false" label="restricted" value="restricted"/>
+            </choice>
+        </element>
+        <element choice="3" default="pending" label="Approval Status" max_length="40" name="approval_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="approved" value="approved"/>
+                <element inactive_on_update="false" label="banned" value="banned"/>
+                <element inactive_on_update="false" label="denied" value="denied"/>
+                <element inactive_on_update="false" label="pending" value="pending"/>
+            </choice>
+        </element>
+        <element label="Vendor" max_length="200" name="vendor" type="string"/>
+        <element label="Version" max_length="50" name="version" type="string"/>
+        <element label="Description" max_length="1000" name="description" type="string"/>
+        <element choice="1" label="Category" max_length="40" name="category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="ai_tool" value="ai_tool"/>
+                <element inactive_on_update="false" label="communication" value="communication"/>
+                <element inactive_on_update="false" label="development" value="development"/>
+                <element inactive_on_update="false" label="browser_extension" value="browser_extension"/>
+                <element inactive_on_update="false" label="productivity" value="productivity"/>
+                <element inactive_on_update="false" label="cloud_storage" value="cloud_storage"/>
+                <element inactive_on_update="false" label="security" value="security"/>
+                <element inactive_on_update="false" label="other" value="other"/>
+            </choice>
+        </element>
+    </element>
+</database>

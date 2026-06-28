@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
-  <sp_widget action="INSERT_OR_UPDATE">
-    <sys_id>fb64b045b9a843c78ec2ac95d55eb084</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sp_widget_fb64b045b9a843c78ec2ac95d55eb084</sys_update_name>
-    <category>custom</category>
-    <client_script><![CDATA[api.controller = function($location) {
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($location) {
   var c = this;
   c.data = c.data || {};
   c.navigate = function(page) {
@@ -12,8 +9,8 @@
   };
 };
 ]]></client_script>
-    <controller_as>c</controller_as>
-    <css><![CDATA[.sgx-quick-nav {
+        <controller_as>c</controller_as>
+        <css>.sgx-quick-nav {
   padding: 20px 0;
 }
 .section-title {
@@ -66,22 +63,22 @@
 .critical { color: #f85149; }
 .warning { color: #f0883e; }
 .success { color: #3fb950; }
-]]></css>
-    <data_table>sp_instance</data_table>
-    <demo_data/>
-    <description>Quick navigation cards for ShadowGuard X portal sections</description>
-    <docs/>
-    <field_list/>
-    <has_preview>false</has_preview>
-    <id>x_2099405_shadow_0_quick_nav</id>
-    <internal>false</internal>
-    <link>function link(scope, element, attrs, controller) {
-}</link>
-    <name>SGX Quick Navigation</name>
-    <option_schema/>
-    <public>false</public>
-    <roles/>
-    <script><![CDATA[(function() {
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Quick navigation cards for ShadowGuard X portal sections</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_2099405_shadow_0_quick_nav</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>SGX Quick Navigation</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
   data.navItems = [
     { title: 'Threat Dashboard', description: 'Real-time threat monitoring and SOC overview', icon: 'dashboard', page: 'sgx_threat_dashboard', color: 'critical' },
     { title: 'Device Inventory', description: 'Monitor all endpoints and their risk posture', icon: 'hdd', page: 'sgx_devices', color: 'accent' },
@@ -92,8 +89,20 @@
   ];
 })();
 ]]></script>
-    <servicenow>false</servicenow>
-    <template><![CDATA[<div class="sgx-quick-nav">
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 09:41:27</sys_created_on>
+        <sys_id>fb64b045b9a843c78ec2ac95d55eb084</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SGX Quick Navigation</sys_name>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sp_widget_fb64b045b9a843c78ec2ac95d55eb084</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 09:41:27</sys_updated_on>
+        <template><![CDATA[<div class="sgx-quick-nav">
   <h3 class="section-title">Quick Navigation</h3>
   <div class="row">
     <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="item in c.data.navItems track by $index">
@@ -107,5 +116,5 @@
   </div>
 </div>
 ]]></template>
-  </sp_widget>
+    </sp_widget>
 </record_update>

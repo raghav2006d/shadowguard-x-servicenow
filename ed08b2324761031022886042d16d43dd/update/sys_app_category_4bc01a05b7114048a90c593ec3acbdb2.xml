@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_category">
-  <sys_app_category action="INSERT_OR_UPDATE">
-    <sys_id>4bc01a05b7114048a90c593ec3acbdb2</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sys_app_category_4bc01a05b7114048a90c593ec3acbdb2</sys_update_name>
-    <name>shadowguard_x</name>
-    <style>border-color: #e74c3c; background-color: #1a1a2e;</style>
-  </sys_app_category>
+    <sys_app_category action="INSERT_OR_UPDATE">
+        <default_order/>
+        <name>shadowguard_x</name>
+        <style>border-color: #e74c3c; background-color: #1a1a2e;</style>
+        <sys_class_name>sys_app_category</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 05:35:03</sys_created_on>
+        <sys_id>4bc01a05b7114048a90c593ec3acbdb2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>shadowguard_x</sys_name>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sys_app_category_4bc01a05b7114048a90c593ec3acbdb2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 05:35:03</sys_updated_on>
+    </sys_app_category>
 </record_update>

@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
-  <sp_widget action="INSERT_OR_UPDATE">
-    <sys_id>f352e0b1aa5c422a8ca13f066842ddac</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sp_widget_f352e0b1aa5c422a8ca13f066842ddac</sys_update_name>
-    <category>custom</category>
-    <client_script><![CDATA[api.controller = function() {
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
   var c = this;
   c.data = c.data || {};
 };
 ]]></client_script>
-    <controller_as>c</controller_as>
-    <css><![CDATA[.sgx-hero {
+        <controller_as>c</controller_as>
+        <css>.sgx-hero {
   padding: 60px 20px 40px;
   text-align: center;
   background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
@@ -80,22 +77,22 @@
 .critical { color: #f85149; }
 .warning { color: #f0883e; }
 .success { color: #3fb950; }
-]]></css>
-    <data_table>sp_instance</data_table>
-    <demo_data/>
-    <description>ShadowGuard X hero banner with animated stats</description>
-    <docs/>
-    <field_list/>
-    <has_preview>false</has_preview>
-    <id>x_2099405_shadow_0_hero</id>
-    <internal>false</internal>
-    <link>function link(scope, element, attrs, controller) {
-}</link>
-    <name>SGX Hero Banner</name>
-    <option_schema/>
-    <public>false</public>
-    <roles/>
-    <script><![CDATA[(function() {
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>ShadowGuard X hero banner with animated stats</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_2099405_shadow_0_hero</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>SGX Hero Banner</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
   data.title = 'ShadowGuard X \u2013 Autonomous AI Security Platform';
   data.subtitle = 'Detect. Reason. Predict. Remediate.';
   data.stats = [];
@@ -147,8 +144,20 @@
   }
 })();
 ]]></script>
-    <servicenow>false</servicenow>
-    <template><![CDATA[<div class="sgx-hero">
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-22 09:41:27</sys_created_on>
+        <sys_id>f352e0b1aa5c422a8ca13f066842ddac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SGX Hero Banner</sys_name>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sp_widget_f352e0b1aa5c422a8ca13f066842ddac</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-22 09:41:27</sys_updated_on>
+        <template><![CDATA[<div class="sgx-hero">
   <div class="hero-content text-center">
     <h1 class="hero-title">{{c.data.title}}</h1>
     <p class="hero-subtitle">{{c.data.subtitle}}</p>
@@ -165,5 +174,5 @@
   </div>
 </div>
 ]]></template>
-  </sp_widget>
+    </sp_widget>
 </record_update>

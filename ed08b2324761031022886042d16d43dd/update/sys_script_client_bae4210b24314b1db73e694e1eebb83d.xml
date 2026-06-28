@@ -1,17 +1,16 @@
-<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_client">
-  <sys_script_client action="INSERT_OR_UPDATE">
-    <sys_id>bae4210b24314b1db73e694e1eebb83d</sys_id>
-    <sys_scope display_value="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_scope>
-    <sys_update_name>sys_script_client_bae4210b24314b1db73e694e1eebb83d</sys_update_name>
-    <active>true</active>
-    <applies_extended>false</applies_extended>
-    <description>Validates exception form on submit: business justification must be at least 50 characters, risk acceptance must be acknowledged, and confirms submission for high-risk software.</description>
-    <field/>
-    <global>true</global>
-    <isolate_script>false</isolate_script>
-    <messages/>
-    <name>Validate Exception Submit</name>
-    <script><![CDATA[function onSubmit() {
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description>Validates exception form on submit: business justification must be at least 50 characters, risk acceptance must be acknowledged, and confirms submission for high-risk software.</description>
+        <field/>
+        <global>true</global>
+        <isolate_script>false</isolate_script>
+        <messages/>
+        <name>Validate Exception Submit</name>
+        <order/>
+        <script><![CDATA[function onSubmit() {
     // Validate business justification length
     var justification = g_form.getValue('business_justification');
     if (!justification || justification.length < 50) {
@@ -52,9 +51,24 @@
     return true;
 }
 ]]></script>
-    <table>x_2099405_shadow_0_exception</table>
-    <type>onSubmit</type>
-    <ui_type>10</ui_type>
-    <view/>
-  </sys_script_client>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-06-23 06:16:58</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>bae4210b24314b1db73e694e1eebb83d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Validate Exception Submit</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ShadowGuard X" source="x_2099405_shadow_0">ed08b2324761031022886042d16d43dd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ShadowGuard X">ed08b2324761031022886042d16d43dd</sys_scope>
+        <sys_update_name>sys_script_client_bae4210b24314b1db73e694e1eebb83d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-06-23 06:16:58</sys_updated_on>
+        <table>x_2099405_shadow_0_exception</table>
+        <type>onSubmit</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
 </record_update>

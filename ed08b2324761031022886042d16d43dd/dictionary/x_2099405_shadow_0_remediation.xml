@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="9652023ba69945e392372c70d5f9bd44" label="Remediation Log" name="x_2099405_shadow_0_remediation" type="collection">
+        <element choice="3" label="Execution Mode" max_length="40" name="execution_mode" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="human_approved" value="human_approved"/>
+                <element inactive_on_update="false" label="autonomous" value="autonomous"/>
+                <element inactive_on_update="false" label="manual" value="manual"/>
+            </choice>
+        </element>
+        <element choice="3" display="true" label="Action Taken" mandatory="true" max_length="40" name="action_taken" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="isolate_device" value="isolate_device"/>
+                <element inactive_on_update="false" label="block_domain" value="block_domain"/>
+                <element inactive_on_update="false" label="notify_user" value="notify_user"/>
+                <element inactive_on_update="false" label="notify_manager" value="notify_manager"/>
+                <element inactive_on_update="false" label="revoke_token" value="revoke_token"/>
+                <element inactive_on_update="false" label="kill_process" value="kill_process"/>
+                <element inactive_on_update="false" label="create_incident" value="create_incident"/>
+                <element inactive_on_update="false" label="disable_account" value="disable_account"/>
+                <element inactive_on_update="false" label="block_app" value="block_app"/>
+                <element inactive_on_update="false" label="monitor" value="monitor"/>
+            </choice>
+        </element>
+        <element default="true" label="Successful" max_length="40" name="success" type="boolean"/>
+        <element label="Security Incident" max_length="32" name="incident" reference="x_2099405_shadow_0_sec_incident" type="reference"/>
+        <element label="Target User" max_length="32" name="target_user" reference="sys_user" type="reference"/>
+        <element choice="3" label="Executed By" max_length="40" name="executed_by" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="ai_agent" value="ai_agent"/>
+                <element inactive_on_update="false" label="soc_analyst" value="soc_analyst"/>
+                <element inactive_on_update="false" label="system_auto" value="system_auto"/>
+            </choice>
+        </element>
+        <element label="Notes" max_length="2000" name="notes" type="string"/>
+        <element label="Target Device" max_length="32" name="target_device" reference="x_2099405_shadow_0_device" type="reference"/>
+        <element label="Executed At" max_length="40" name="executed_at" type="glide_date_time"/>
+        <element label="Detection" mandatory="true" max_length="32" name="detection" reference="x_2099405_shadow_0_detection" type="reference"/>
+        <element label="Rollback Available" max_length="40" name="rollback_available" type="boolean"/>
+        <index name="index">
+            <element name="detection"/>
+        </index>
+        <index name="index2">
+            <element name="incident"/>
+        </index>
+        <index name="index3">
+            <element name="target_device"/>
+        </index>
+        <index name="index4">
+            <element name="target_user"/>
+        </index>
+    </element>
+</database>

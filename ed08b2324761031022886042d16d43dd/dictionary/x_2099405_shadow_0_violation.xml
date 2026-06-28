@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="98406f1d6ac94c759c84a74bf3fe0598" label="Compliance Violation" name="x_2099405_shadow_0_violation" type="collection">
+        <element choice="3" label="Severity" max_length="40" name="severity" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="minor" value="minor"/>
+                <element inactive_on_update="false" label="moderate" value="moderate"/>
+                <element inactive_on_update="false" label="critical" value="critical"/>
+                <element inactive_on_update="false" label="major" value="major"/>
+            </choice>
+        </element>
+        <element choice="3" default="open" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="open" value="open"/>
+                <element inactive_on_update="false" label="in_progress" value="in_progress"/>
+                <element inactive_on_update="false" label="accepted_risk" value="accepted_risk"/>
+                <element inactive_on_update="false" label="remediated" value="remediated"/>
+                <element inactive_on_update="false" label="escalated" value="escalated"/>
+            </choice>
+        </element>
+        <element label="Evidence" max_length="4000" name="evidence" type="string"/>
+        <element label="Detection" mandatory="true" max_length="32" name="detection" reference="x_2099405_shadow_0_detection" type="reference"/>
+        <element default="true" label="Remediation Required" max_length="40" name="remediation_required" type="boolean"/>
+        <element choice="3" display="true" label="Regulatory Framework" mandatory="true" max_length="40" name="framework" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="other" value="other"/>
+                <element inactive_on_update="false" label="hipaa" value="hipaa"/>
+                <element inactive_on_update="false" label="iso_27001" value="iso_27001"/>
+                <element inactive_on_update="false" label="internal_policy" value="internal_policy"/>
+                <element inactive_on_update="false" label="pci_dss" value="pci_dss"/>
+                <element inactive_on_update="false" label="gdpr" value="gdpr"/>
+                <element inactive_on_update="false" label="soc2" value="soc2"/>
+            </choice>
+        </element>
+        <element label="Violation Description" max_length="4000" name="description" type="string"/>
+        <element label="Remediation Deadline" max_length="40" name="remediation_deadline" type="glide_date_time"/>
+        <element label="Policy Reference" max_length="500" name="policy_reference" type="string"/>
+        <element label="Violation Type" max_length="200" name="violation_type" type="string"/>
+        <index name="index">
+            <element name="detection"/>
+        </index>
+    </element>
+</database>
